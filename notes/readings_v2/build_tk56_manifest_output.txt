@@ -1,0 +1,100 @@
+== A-b1 (S0C0, seed 11, block 1)
+   training         found   run-arm-S0C0-s11-b8192-v3-3743529; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S0C0-s11-math5000-3691654; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S0C0-s11-3691655; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s0c0-s11-int8kv-3691656; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s0c0-s11-bf16-triton-3691657; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S0C0-s11-step44-3743880; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S0C0-s11-step22-3743883; checked: scorer, folder, weights = step-22 sidecar
+== AT-b1 (S0T0, seed 11, block 1)
+   training         found   run-arm-S0T0-s11-b8192-v3-3743529; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S0T0-s11-math5000-3691659; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S0T0-s11-3691660; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s0t0-s11-int8kv-3691661; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s0t0-s11-bf16-triton-3691662; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S0T0-s11-step44-3743881; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S0T0-s11-step22-3743884; checked: scorer, folder, weights = step-22 sidecar
+== B-b1 (S2C0, seed 11, block 1)
+   training         found   run-arm-S2C0-s11-b8192-v3-3743529; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S2C0-s11-math5000-3691649; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S2C0-s11-3691650; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s2c0-s11-int8kv-3691651; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s2c0-s11-bf16-triton-3691652; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S2C0-s11-step44-3743879; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S2C0-s11-step22-3743882; checked: scorer, folder, weights = step-22 sidecar
+== C-b1 (S2C1, seed 11, block 1)
+   training         found   run-arm-S2C1-s11-b8192-v3-3690747; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256
+   E4k              found   baseline-v3-S2C1-s11-math5000-3690749; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S2C1-s11-3743903 (rerun of 3690750); checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, rerun_of, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s2c1-s11-int8kv-3690751; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s2c1-s11-bf16-triton-3690752; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S2C1-s11-step44-3743852; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S2C1-s11-step22-3743876; checked: scorer, folder, weights = step-22 sidecar
+== A-b2 (S0C0, seed 12, block 2)
+   training         found   run-arm-S0C0-s12-b8192-v3-3743530; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S0C0-s12-math5000-3691669; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S0C0-s12-3691670; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s0c0-s12-int8kv-3691671; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s0c0-s12-bf16-triton-3691672; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S0C0-s12-step44-3743887; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S0C0-s12-step22-3743888; checked: scorer, folder, weights = step-22 sidecar
+== AT-b2 (S0T0, seed 12, block 2)
+   training         found   run-arm-S0T0-s12-b8192-v3-3743530; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S0T0-s12-math5000-3691679; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S0T0-s12-3691680; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s0t0-s12-int8kv-3691681; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s0t0-s12-bf16-triton-3691682; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S0T0-s12-step44-3743891; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S0T0-s12-step22-3743892; checked: scorer, folder, weights = step-22 sidecar
+== B-b2 (S2C0, seed 12, block 2)
+   training         found   run-arm-S2C0-s12-b8192-v3-3743530; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S2C0-s12-math5000-3691674; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S2C0-s12-3691675; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s2c0-s12-int8kv-3691676; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s2c0-s12-bf16-triton-3691677; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S2C0-s12-step44-3743889; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S2C0-s12-step22-3743890; checked: scorer, folder, weights = step-22 sidecar
+== C-b2 (S2C1, seed 12, block 2)
+   training         found   run-arm-S2C1-s12-b8192-v3-3743530; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S2C1-s12-math5000-3691664; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S2C1-s12-3691665; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s2c1-s12-int8kv-3691666; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s2c1-s12-bf16-triton-3691667; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S2C1-s12-step44-3743885; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S2C1-s12-step22-3743886; checked: scorer, folder, weights = step-22 sidecar
+== A-b3 (S0C0, seed 13, block 3)
+   training         found   run-arm-S0C0-s13-b8192-v3-3743531; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S0C0-s13-math5000-3691694; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S0C0-s13-3691695; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s0c0-s13-int8kv-3691696; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s0c0-s13-bf16-triton-3691697; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S0C0-s13-step44-3743897; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S0C0-s13-step22-3743898; checked: scorer, folder, weights = step-22 sidecar
+== AT-b3 (S0T0, seed 13, block 3)
+   training         found   run-arm-S0T0-s13-b8192-v3-3743531; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S0T0-s13-math5000-3691684; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S0T0-s13-3691685; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s0t0-s13-int8kv-3691686; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s0t0-s13-bf16-triton-3691687; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S0T0-s13-step44-3743893; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S0T0-s13-step22-3743894; checked: scorer, folder, weights = step-22 sidecar
+== B-b3 (S2C0, seed 13, block 3)
+   training         found   run-arm-S2C0-s13-b8192-v3-3743531; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S2C0-s13-math5000-3691689; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S2C0-s13-3691690; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s2c0-s13-int8kv-3691691; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s2c0-s13-bf16-triton-3691692; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S2C0-s13-step44-3743895; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S2C0-s13-step22-3743896; checked: scorer, folder, weights = step-22 sidecar
+== C-b3 (S2C1, seed 13, block 3)
+   training         found   run-arm-S2C1-s13-b8192-v3-3743531; checked: arm, seed, job_id, exit_code, config hash = EXPECT_CONFIG_SHA256, runs entry
+   E4k              found   baseline-v3-S2C1-s13-math5000-3691699; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, BASELINE_ID, model_sha256.txt = step-44 hash
+   P4k              found   pass-rate-p-v3-S2C1-s13-3691700; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, RUN_TAG, model_sha256.txt = step-44 hash
+   F8               found   p1v3-s2c1-s13-int8kv-3691701; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   F16              found   p1v3-s2c1-s13-bf16-triton-3691702; checked: job_id, role, MODEL_FOLDER, MODEL_SIDECAR, CONFIG_ID, model_sha256.txt = step-44 hash
+   scoring step 44  found   tk57-v3-S2C1-s13-step44-3743899; checked: scorer, folder, weights = step-44 sidecar
+   scoring step 22  found   tk57-v3-S2C1-s13-step22-3743900; checked: scorer, folder, weights = step-22 sidecar
+== alpha (alpha.json of job 3691704; only its keys are read)
+   alpha            found   alpha.json; checked: every model's key is present
+summary: 85 of 85 items found, 0 missing; 12 models in the manifest
+manifest: /tmp/USER-tk56-reading-20261125T234243Z/manifest.json

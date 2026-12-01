@@ -1,0 +1,33 @@
+models, left to right: A1  A2  A3  B1  B2  B3
+
+=== 1. E (greedy, 4,999 problems): all problems, finished only, and the common finished set
+ cap 4k
+   E, all 4,999 (cut off = wrong)     0.7522  0.7560  0.7564  0.7431  0.7481  0.7487 | B-A -0.81 pp (-1.43 to -0.20); B above A in 0 of 9 pairs
+   share cut off                      0.109   0.099   0.098   0.143   0.152   0.130  | B-A +3.94 pp (+1.88 to +6.00); B above A in 9 of 9 pairs
+   right among its own finished       0.8434  0.8387  0.8383  0.8595  0.8724  0.8598 | B-A +2.38 pp (+1.11 to +3.64); B above A in 9 of 9 pairs
+   common finished set (n=3658)       0.8926  0.8890  0.8931  0.8956  0.8983  0.8926 | B-A +0.39 pp (-0.19 to +0.97); B above A in 7 of 9 pairs
+ cap 8k
+   E, all 4,999 (cut off = wrong)     0.7678  0.7696  0.7660  0.7822  0.7936  0.7728 | B-A +1.51 pp (-0.19 to +3.20); B above A in 9 of 9 pairs
+   share cut off                      0.076   0.071   0.056   0.068   0.070   0.073  | B-A +0.27 pp (-1.42 to +1.96); B above A in 4 of 9 pairs
+   right among its own finished       0.8299  0.8281  0.8112  0.8375  0.8511  0.8322 | B-A +1.72 pp (-0.56 to +3.99); B above A in 9 of 9 pairs
+   common finished set (n=4051)       0.8716  0.8687  0.8684  0.8756  0.8835  0.8694 | B-A +0.66 pp (-0.51 to +1.82); B above A in 8 of 9 pairs
+
+=== 2. P (256 training prompts x 8 samples): all prompts, and the prompts no model cuts off
+ cap 4k
+   P, all 256 (cut off = wrong)       0.5752  0.5947  0.5640  0.5034  0.5190  0.5166 | B-A -6.49 pp (-9.33 to -3.66); B above A in 0 of 9 pairs
+   prompts no model cuts off (n=34)   0.5919  0.6250  0.5993  0.6691  0.6912  0.6544 | B-A +6.62 pp (+2.55 to +10.69); B above A in 9 of 9 pairs
+ cap 8k
+   P, all 256 (cut off = wrong)       0.6753  0.6572  0.6357  0.6099  0.6489  0.6396 | B-A -2.33 pp (-6.88 to +2.23); B above A in 2 of 9 pairs
+   prompts no model cuts off (n=90)   0.6986  0.6847  0.6778  0.7083  0.7167  0.6931 | B-A +1.90 pp (-0.67 to +4.46); B above A in 8 of 9 pairs
+
+=== 3. each model's change from 4k to 8k (does B gain more from the larger cap?)
+   E change, 8k minus 4k (pp)         +1.56  +1.36  +0.96  +3.90  +4.54  +2.40 | B-A +2.32 pp (+0.49 to +4.15); B above A in 9 of 9 pairs
+   P change, 8k minus 4k (pp)         +10.01  +6.25  +7.18  +10.64  +12.99  +12.30 | B-A +4.17 pp (+0.48 to +7.85); B above A in 9 of 9 pairs
+
+=== 4. training K3 per run: mean by quarter, and slope of log10 K3 per 10 steps by quarter (+- 1 SE)
+   A1  step1 4.62e-04 | means 4.65e-04 4.73e-04 4.70e-04 4.87e-04 | log slopes -0.000+-0.012 -0.023+-0.013 -0.005+-0.016 +0.026+-0.020 | steps 40-44 / 1-5: 1.07x
+   A2  step1 4.71e-04 | means 4.66e-04 4.87e-04 4.88e-04 4.99e-04 | log slopes -0.013+-0.014 +0.015+-0.020 -0.006+-0.015 +0.019+-0.022 | steps 40-44 / 1-5: 1.09x
+   A3  step1 4.66e-04 | means 4.72e-04 4.81e-04 4.97e-04 5.36e-04 | log slopes -0.012+-0.015 -0.004+-0.012 +0.006+-0.011 +0.040+-0.015 | steps 40-44 / 1-5: 1.16x
+   B1  step1 4.02e-03 | means 4.59e-03 5.38e-03 6.69e-03 1.24e-02 | log slopes +0.049+-0.025 +0.049+-0.015 +0.145+-0.016 +0.443+-0.036 | steps 40-44 / 1-5: 3.71x
+   B2  step1 4.10e-03 | means 4.48e-03 5.05e-03 6.63e-03 1.28e-02 | log slopes +0.012+-0.020 +0.058+-0.029 +0.156+-0.029 +0.414+-0.038 | steps 40-44 / 1-5: 3.74x
+   B3  step1 4.00e-03 | means 4.48e-03 4.70e-03 5.60e-03 8.50e-03 | log slopes +0.007+-0.025 +0.003+-0.019 +0.117+-0.011 +0.244+-0.020 | steps 40-44 / 1-5: 2.23x

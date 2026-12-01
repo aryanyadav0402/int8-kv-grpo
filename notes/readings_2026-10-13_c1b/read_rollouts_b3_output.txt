@@ -1,0 +1,398 @@
+=== summary: thinking-style answers (opens with 'Okay', or carries a think tag)
+B3: 44 steps, 22528 answers, 173 thinking-style (0.768%); first at step 34; at step 1: 0 of 512; in steps 1-5: 0 of 2560
+B2: 44 steps, 22528 answers, 48 thinking-style (0.213%); first at step 38; at step 1: 0 of 512; in steps 1-5: 0 of 2560
+B1: 44 steps, 22528 answers, 138 thinking-style (0.613%); first at step 39; at step 1: 0 of 512; in steps 1-5: 0 of 2560
+A1: 44 steps, 22528 answers, 0 thinking-style (0.000%); first at step None; at step 1: 0 of 512; in steps 1-5: 0 of 2560
+A2: 44 steps, 22528 answers, 0 thinking-style (0.000%); first at step None; at step 1: 0 of 512; in steps 1-5: 0 of 2560
+A3: 44 steps, 22528 answers, 0 thinking-style (0.000%); first at step None; at step 1: 0 of 512; in steps 1-5: 0 of 2560
+
+=== wording by window of steps: mean count per answer (B3 / B2 / B1 / A1 / A2 / A3)
+steps    'let me' or 'let's'       verify, check, confirm       'wait'                 characters
+ 1- 5   0.24 / 0.24 / 0.25 / 0.27 / 0.25 / 0.27 0.68 / 0.67 / 0.71 / 0.68 / 0.66 / 0.63 0.23 / 0.24 / 0.24 / 0.23 / 0.25 / 0.25 3477 / 3443 / 3494 / 3430 / 3469 / 3464
+ 6-10   0.26 / 0.27 / 0.29 / 0.21 / 0.34 / 0.28 0.71 / 0.80 / 0.87 / 0.68 / 0.82 / 0.73 0.31 / 0.31 / 0.37 / 0.20 / 0.32 / 0.25 3635 / 3715 / 3716 / 3405 / 3656 / 3480
+11-15   0.28 / 0.38 / 0.36 / 0.27 / 0.46 / 0.31 0.87 / 1.01 / 1.00 / 0.81 / 1.13 / 0.77 0.38 / 0.48 / 0.47 / 0.29 / 0.48 / 0.28 3996 / 4237 / 4128 / 3758 / 4078 / 3674
+16-20   0.37 / 0.58 / 0.49 / 0.37 / 0.79 / 0.37 1.01 / 1.39 / 1.32 / 1.08 / 1.45 / 0.81 0.62 / 0.90 / 0.76 / 0.51 / 1.04 / 0.42 4724 / 5136 / 4920 / 4535 / 4898 / 4188
+21-25   0.62 / 0.85 / 0.55 / 0.56 / 1.21 / 0.44 1.19 / 1.58 / 1.29 / 1.15 / 1.56 / 0.84 0.93 / 1.23 / 0.83 / 0.75 / 1.44 / 0.49 5116 / 5386 / 4996 / 4716 / 5036 / 4345
+26-30   1.21 / 1.12 / 0.78 / 0.85 / 1.50 / 0.49 1.49 / 2.05 / 1.64 / 1.46 / 1.90 / 0.95 1.37 / 1.56 / 1.01 / 1.09 / 1.80 / 0.61 5307 / 5565 / 5089 / 4906 / 5174 / 4502
+31-35   2.73 / 1.92 / 1.27 / 1.12 / 1.74 / 0.65 2.43 / 3.14 / 2.24 / 1.99 / 2.51 / 1.26 2.14 / 2.13 / 1.38 / 1.48 / 1.96 / 0.85 6005 / 6262 / 5642 / 5369 / 5397 / 5168
+36-40   6.74 / 3.94 / 2.25 / 1.69 / 2.16 / 0.88 3.23 / 3.51 / 2.55 / 1.93 / 2.41 / 1.23 3.38 / 2.64 / 1.58 / 2.06 / 2.40 / 1.02 6641 / 6630 / 5760 / 5607 / 5520 / 5404
+41-44   9.64 / 6.85 / 5.78 / 2.34 / 2.41 / 1.03 3.59 / 3.53 / 3.28 / 2.11 / 2.29 / 1.32 3.56 / 2.31 / 2.06 / 2.31 / 2.27 / 1.09 6686 / 6427 / 6035 / 5362 / 5113 / 5383
+
+=== B3: thinking-style answers per step (44 steps read, 22528 answers)
+step  rows  think  okay  </think>  <think>  'We are'   score think / other    chars think / other
+   1   512      0     0         0        0     98.6%       - / 0.383       - / 3489
+   2   512      0     0         0        0     99.8%       - / 0.457       - / 3987
+   3   512      0     0         0        0     98.8%       - / 0.373       - / 3088
+   4   512      0     0         0        0     99.6%       - / 0.410       - / 3176
+   5   512      0     0         0        0     99.6%       - / 0.455       - / 3646
+   6   512      0     0         0        0     99.2%       - / 0.453       - / 3521
+   7   512      0     0         0        0     99.0%       - / 0.445       - / 3600
+   8   512      0     0         0        0     97.5%       - / 0.500       - / 3686
+   9   512      0     0         0        0     99.8%       - / 0.391       - / 3489
+  10   512      0     0         0        0     99.8%       - / 0.492       - / 3878
+  11   512      0     0         0        0     99.6%       - / 0.412       - / 3589
+  12   512      0     0         0        0    100.0%       - / 0.469       - / 3374
+  13   512      0     0         0        0     99.8%       - / 0.465       - / 3948
+  14   512      0     0         0        0     99.8%       - / 0.447       - / 4149
+  15   512      0     0         0        0    100.0%       - / 0.406       - / 4921
+  16   512      0     0         0        0     99.6%       - / 0.404       - / 4677
+  17   512      0     0         0        0     99.6%       - / 0.480       - / 4485
+  18   512      0     0         0        0     99.6%       - / 0.463       - / 4561
+  19   512      0     0         0        0     99.8%       - / 0.482       - / 4795
+  20   512      0     0         0        0     99.8%       - / 0.461       - / 5103
+  21   512      0     0         0        0     99.6%       - / 0.488       - / 4857
+  22   512      0     0         0        0     97.9%       - / 0.531       - / 5463
+  23   512      0     0         0        0     98.8%       - / 0.506       - / 4840
+  24   512      0     0         0        0     98.8%       - / 0.502       - / 5487
+  25   512      0     0         0        0     99.4%       - / 0.605       - / 4931
+  26   512      0     0         0        0     98.4%       - / 0.533       - / 4919
+  27   512      0     0         0        0     97.9%       - / 0.570       - / 5248
+  28   512      0     0         0        0     97.7%       - / 0.508       - / 5717
+  29   512      0     0         0        0     95.5%       - / 0.562       - / 5145
+  30   512      0     0         0        0     96.7%       - / 0.479       - / 5507
+  31   512      0     0         0        0     99.4%       - / 0.588       - / 5372
+  32   512      0     0         0        0     95.5%       - / 0.543       - / 6361
+  33   512      0     0         0        0     95.5%       - / 0.520       - / 6252
+  34   512      1     1         0        0     94.7%   0.000 / 0.573   8733 / 5683
+  35   512      1     1         0        0     95.9%   0.000 / 0.550   10231 / 6343
+  36   512      7     7         1        0     90.2%   0.143 / 0.592   11627 / 5670
+  37   512     10     9         3        0     92.6%   0.300 / 0.508   10830 / 6437
+  38   512     14     8         7        0     89.5%   0.214 / 0.556   9804 / 6352
+  39   512     26    23         5        0     87.5%   0.231 / 0.490   10673 / 6997
+  40   512     26    22         9        0     88.3%   0.385 / 0.521   10653 / 7125
+  41   512     26    21        10        0     88.5%   0.308 / 0.537   11405 / 6564
+  42   512     25    15        14        0     89.1%   0.240 / 0.503   11118 / 6362
+  43   512     16     7        10        0     92.4%   0.500 / 0.514   11433 / 6469
+  44   512     21    11        14        0     95.1%   0.667 / 0.479   10526 / 6552
+first thinking-style answers of B3: 
+   step 34, score 0, 8733 chars: Okay, let's try to figure out how to reconstruct quadrilateral $ABCD$ from the points $A'$
+   step 35, score 0, 10231 chars: Okay, so I need to solve this equation:  $$ \sqrt{1 + \sqrt{2 + \sqrt{x}}} = \sqrt[3]{1 + 
+   step 36, score 0, 10607 chars: Okay, let's try to solve this inequality step by step. The inequality is:  $$ \frac{x^2 + 
+   step 36, score 0, 13287 chars: Okay, let's try to figure out this problem. So, we have a rational function $\frac{p(x)}{q
+   step 36, score 0, 12454 chars: Okay, so I need to find the height of a cone that has a volume of $12288\pi$ cubic inches 
+   step 36, score 0, 10441 chars: Okay, let me try to figure out how to find the height of this cone. The problem says the v
+
+=== B3: by window of steps
+steps    think share   prompts with any   score think / other, same prompt and step (groups with both)   top openings
+ 1- 5        0.00%         0 of  320   no group has both   'We are' 99%; 'To find' 0%; "Let's analyze" 0%
+ 6-10        0.00%         0 of  320   no group has both   'We are' 99%; 'To round' 0%; "We're given" 0%
+11-15        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; 'To find' 0%
+16-20        0.00%         0 of  320   no group has both   'We are' 100%; 'To solve' 0%; 'To find' 0%
+21-25        0.00%         0 of  320   no group has both   'We are' 99%; 'To find' 1%; 'To solve' 0%
+26-30        0.00%         0 of  320   no group has both   'We are' 97%; 'To solve' 1%; 'To determine' 1%
+31-35        0.08%         2 of  320   0.000 / 0.929, difference -0.929 over 2 groups   'We are' 96%; 'To determine' 1%; 'To solve' 1%
+36-40        3.24%        46 of  320   0.294 / 0.512, difference -0.219 over 45 groups   'We are' 90%; 'To find' 2%; 'To solve' 2%
+41-44        4.30%        38 of  256   0.506 / 0.441, difference +0.065 over 37 groups   'We are' 91%; 'We need' 4%; 'Okay, so' 2%
+
+=== B2: thinking-style answers per step (44 steps read, 22528 answers)
+step  rows  think  okay  </think>  <think>  'We are'   score think / other    chars think / other
+   1   512      0     0         0        0     98.6%       - / 0.406       - / 3361
+   2   512      0     0         0        0    100.0%       - / 0.420       - / 3912
+   3   512      0     0         0        0     98.8%       - / 0.365       - / 3160
+   4   512      0     0         0        0     99.8%       - / 0.469       - / 3164
+   5   512      0     0         0        0     99.6%       - / 0.434       - / 3619
+   6   512      0     0         0        0     99.6%       - / 0.451       - / 3522
+   7   512      0     0         0        0     99.8%       - / 0.465       - / 3722
+   8   512      0     0         0        0     98.2%       - / 0.529       - / 3754
+   9   512      0     0         0        0     99.6%       - / 0.395       - / 3578
+  10   512      0     0         0        0     99.8%       - / 0.492       - / 4001
+  11   512      0     0         0        0     99.8%       - / 0.443       - / 3689
+  12   512      0     0         0        0     99.8%       - / 0.502       - / 3515
+  13   512      0     0         0        0    100.0%       - / 0.516       - / 4230
+  14   512      0     0         0        0    100.0%       - / 0.467       - / 4467
+  15   512      0     0         0        0     99.4%       - / 0.430       - / 5282
+  16   512      0     0         0        0     98.8%       - / 0.400       - / 5138
+  17   512      0     0         0        0     99.8%       - / 0.537       - / 4846
+  18   512      0     0         0        0    100.0%       - / 0.494       - / 4984
+  19   512      0     0         0        0     99.8%       - / 0.498       - / 5188
+  20   512      0     0         0        0    100.0%       - / 0.498       - / 5524
+  21   512      0     0         0        0    100.0%       - / 0.521       - / 5014
+  22   512      0     0         0        0    100.0%       - / 0.549       - / 5697
+  23   512      0     0         0        0    100.0%       - / 0.545       - / 5205
+  24   512      0     0         0        0    100.0%       - / 0.482       - / 5748
+  25   512      0     0         0        0     99.6%       - / 0.566       - / 5266
+  26   512      0     0         0        0     99.6%       - / 0.523       - / 5386
+  27   512      0     0         0        0    100.0%       - / 0.600       - / 5237
+  28   512      0     0         0        0    100.0%       - / 0.494       - / 5982
+  29   512      0     0         0        0     99.8%       - / 0.590       - / 5666
+  30   512      0     0         0        0     99.8%       - / 0.584       - / 5556
+  31   512      0     0         0        0    100.0%       - / 0.555       - / 5623
+  32   512      0     0         0        0    100.0%       - / 0.588       - / 6545
+  33   512      0     0         0        0     99.2%       - / 0.553       - / 6399
+  34   512      0     0         0        0     99.4%       - / 0.596       - / 5962
+  35   512      0     0         0        0    100.0%       - / 0.510       - / 6781
+  36   512      0     0         0        0     98.4%       - / 0.549       - / 6080
+  37   512      0     0         0        0     97.3%       - / 0.494       - / 6716
+  38   512      4     4         2        0     94.9%   0.750 / 0.541   6145 / 6283
+  39   512      0     0         0        0    100.0%       - / 0.498       - / 7136
+  40   512      5     5         2        0     96.3%   0.600 / 0.538   6493 / 6941
+  41   512      0     0         0        0     97.7%       - / 0.568       - / 6427
+  42   512     11    11         5        0     91.8%   0.818 / 0.485   7989 / 6509
+  43   512      9     9         4        0     95.7%   0.222 / 0.565   8243 / 6084
+  44   512     19    19         5        0     94.3%   0.263 / 0.505   11036 / 6446
+first thinking-style answers of B2: 
+   step 38, score 0, 9394 chars: Okay, let's see. The problem is about a pirate who's counting his loot from the ship S.S. 
+   step 38, score 1, 6454 chars: Okay, let's see. The problem is about a pirate who's counting his loot from the ship S.S. 
+   step 38, score 1, 5141 chars: Okay, let's see. The problem is about a pirate who's counting his loot, and all the amount
+   step 38, score 1, 3590 chars: Okay, so there's this pirate who's counting his loot from the SS AOPS, and everything is i
+   step 40, score 1, 1662 chars: Okay, let's tackle this problem step by step. The question is:  > If only one quarter of t
+   step 40, score 0, 2630 chars: Okay, let's tackle this problem step by step. The question is about how many four-characte
+
+=== B2: by window of steps
+steps    think share   prompts with any   score think / other, same prompt and step (groups with both)   top openings
+ 1- 5        0.00%         0 of  320   no group has both   'We are' 99%; 'To find' 0%; "We're given" 0%
+ 6-10        0.00%         0 of  320   no group has both   'We are' 99%; 'To round' 0%; 'To find' 0%
+11-15        0.00%         0 of  320   no group has both   'We are' 100%; 'To determine' 0%; "We're given" 0%
+16-20        0.00%         0 of  320   no group has both   'We are' 100%; "Let's break" 0%; 'To find' 0%
+21-25        0.00%         0 of  320   no group has both   'We are' 100%; "Let's analyze" 0%; 'We need' 0%
+26-30        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; "Let's break" 0%
+31-35        0.00%         0 of  320   no group has both   'We are' 100%; "Sure! Let's" 0%
+36-40        0.35%         4 of  320   0.688 / 0.643, difference +0.045 over 4 groups   'We are' 97%; "Sure! Let's" 1%; "Okay, let's" 0%
+41-44        1.90%        15 of  256   0.475 / 0.446, difference +0.029 over 14 groups   'We are' 95%; "Okay, let's" 2%; 'Thank you' 1%
+
+=== B1: thinking-style answers per step (44 steps read, 22528 answers)
+step  rows  think  okay  </think>  <think>  'We are'   score think / other    chars think / other
+   1   512      0     0         0        0     99.2%       - / 0.414       - / 3420
+   2   512      0     0         0        0     99.8%       - / 0.438       - / 3936
+   3   512      0     0         0        0     98.4%       - / 0.385       - / 3172
+   4   512      0     0         0        0     99.2%       - / 0.441       - / 3164
+   5   512      0     0         0        0     99.8%       - / 0.422       - / 3780
+   6   512      0     0         0        0     99.6%       - / 0.486       - / 3481
+   7   512      0     0         0        0     99.8%       - / 0.445       - / 3799
+   8   512      0     0         0        0     98.6%       - / 0.557       - / 3624
+   9   512      0     0         0        0    100.0%       - / 0.426       - / 3645
+  10   512      0     0         0        0     99.6%       - / 0.477       - / 4030
+  11   512      0     0         0        0    100.0%       - / 0.449       - / 3774
+  12   512      0     0         0        0    100.0%       - / 0.562       - / 3303
+  13   512      0     0         0        0    100.0%       - / 0.488       - / 4138
+  14   512      0     0         0        0     99.6%       - / 0.457       - / 4360
+  15   512      0     0         0        0     99.6%       - / 0.436       - / 5063
+  16   512      0     0         0        0     99.4%       - / 0.459       - / 4884
+  17   512      0     0         0        0     99.6%       - / 0.523       - / 4699
+  18   512      0     0         0        0     99.8%       - / 0.490       - / 4661
+  19   512      0     0         0        0    100.0%       - / 0.496       - / 5046
+  20   512      0     0         0        0    100.0%       - / 0.500       - / 5309
+  21   512      0     0         0        0    100.0%       - / 0.559       - / 4750
+  22   512      0     0         0        0    100.0%       - / 0.553       - / 5266
+  23   512      0     0         0        0     99.8%       - / 0.557       - / 4945
+  24   512      0     0         0        0     99.8%       - / 0.520       - / 5290
+  25   512      0     0         0        0     99.8%       - / 0.602       - / 4731
+  26   512      0     0         0        0     99.0%       - / 0.516       - / 4912
+  27   512      0     0         0        0     98.8%       - / 0.641       - / 4799
+  28   512      0     0         0        0     99.6%       - / 0.506       - / 5638
+  29   512      0     0         0        0     99.2%       - / 0.584       - / 4898
+  30   512      0     0         0        0     99.6%       - / 0.559       - / 5197
+  31   512      0     0         0        0    100.0%       - / 0.586       - / 5013
+  32   512      0     0         0        0     99.8%       - / 0.605       - / 5803
+  33   512      0     0         0        0     99.8%       - / 0.543       - / 5774
+  34   512      0     0         0        0     99.6%       - / 0.605       - / 5439
+  35   512      0     0         0        0     99.8%       - / 0.520       - / 6179
+  36   512      0     0         0        0     98.8%       - / 0.568       - / 5114
+  37   512      0     0         0        0     96.3%       - / 0.547       - / 5927
+  38   512      0     0         0        0     93.0%       - / 0.615       - / 5458
+  39   512      4     4         0        0     95.1%   0.000 / 0.539   10426 / 6278
+  40   512      3     3         0        0     89.8%   0.000 / 0.591   7799 / 5981
+  41   512     18    18         1        0     78.9%   0.111 / 0.522   10687 / 5612
+  42   512     22    22         4        0     79.9%   0.591 / 0.486   8430 / 6004
+  43   512     63    63         7        0     65.8%   0.397 / 0.526   8703 / 5790
+  44   512     28    27         5        0     56.8%   0.214 / 0.570   9399 / 5904
+first thinking-style answers of B1: 
+   step 39, score 0, 10206 chars: Okay, so we have real numbers $ a $ and $ b $ such that $ 1 < a < b $, and no triangle can
+   step 39, score 0, 10410 chars: Okay, let's try to solve this problem step by step. The question is about real numbers $ a
+   step 39, score 0, 10599 chars: Okay, so I need to find the largest possible value of $ a + b + c $ where $ a, b, c $ are 
+   step 39, score 0, 10488 chars: Okay, let's try to figure out this problem. So we have a matrix A given by:  $$ \mathbf{A}
+   step 40, score 0, 10681 chars: Okay, let's tackle this problem step by step. The question is:  **The numbers from 1 to 15
+   step 40, score 0, 10414 chars: Okay, so I need to find the probability that a randomly selected number from 1 to 150 is *
+
+=== B1: by window of steps
+steps    think share   prompts with any   score think / other, same prompt and step (groups with both)   top openings
+ 1- 5        0.00%         0 of  320   no group has both   'We are' 99%; 'To find' 0%; "We're given" 0%
+ 6-10        0.00%         0 of  320   no group has both   'We are' 100%; 'To round' 0%; "We're given" 0%
+11-15        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; "We're given" 0%
+16-20        0.00%         0 of  320   no group has both   'We are' 100%; "Let's break" 0%; 'We need' 0%
+21-25        0.00%         0 of  320   no group has both   'We are' 100%; 'We need' 0%; "Sure! Let's" 0%
+26-30        0.00%         0 of  320   no group has both   'We are' 99%; "Sure! Let's" 0%; "Let's break" 0%
+31-35        0.00%         0 of  320   no group has both   'We are' 100%; 'We’re given' 0%; "Sure! Let's" 0%
+36-40        0.27%         4 of  320   0.000 / 0.458, difference -0.458 over 4 groups   'We are' 95%; 'Thank you' 1%; 'Thanks for' 1%
+41-44        6.40%        50 of  256   0.286 / 0.591, difference -0.305 over 49 groups   'We are' 70%; "Okay, let's" 5%; "Let's solve" 4%
+
+=== A1: thinking-style answers per step (44 steps read, 22528 answers)
+step  rows  think  okay  </think>  <think>  'We are'   score think / other    chars think / other
+   1   512      0     0         0        0     99.8%       - / 0.410       - / 3366
+   2   512      0     0         0        0     99.8%       - / 0.438       - / 3823
+   3   512      0     0         0        0     99.0%       - / 0.412       - / 3143
+   4   512      0     0         0        0     99.6%       - / 0.451       - / 3128
+   5   512      0     0         0        0     99.6%       - / 0.438       - / 3688
+   6   512      0     0         0        0     98.6%       - / 0.479       - / 3262
+   7   512      0     0         0        0    100.0%       - / 0.455       - / 3439
+   8   512      0     0         0        0     98.0%       - / 0.521       - / 3566
+   9   512      0     0         0        0     99.6%       - / 0.395       - / 3160
+  10   512      0     0         0        0     99.8%       - / 0.457       - / 3599
+  11   512      0     0         0        0    100.0%       - / 0.422       - / 3260
+  12   512      0     0         0        0     99.6%       - / 0.500       - / 3123
+  13   512      0     0         0        0     99.8%       - / 0.447       - / 3692
+  14   512      0     0         0        0     99.2%       - / 0.439       - / 4015
+  15   512      0     0         0        0     99.4%       - / 0.379       - / 4700
+  16   512      0     0         0        0     99.0%       - / 0.412       - / 4517
+  17   512      0     0         0        0    100.0%       - / 0.496       - / 4403
+  18   512      0     0         0        0     99.8%       - / 0.482       - / 4270
+  19   512      0     0         0        0     98.6%       - / 0.473       - / 4603
+  20   512      0     0         0        0     99.4%       - / 0.463       - / 4880
+  21   512      0     0         0        0    100.0%       - / 0.500       - / 4424
+  22   512      0     0         0        0     99.2%       - / 0.529       - / 4851
+  23   512      0     0         0        0     99.0%       - / 0.490       - / 4684
+  24   512      0     0         0        0     99.2%       - / 0.533       - / 5052
+  25   512      0     0         0        0     99.4%       - / 0.566       - / 4570
+  26   512      0     0         0        0     98.4%       - / 0.510       - / 4598
+  27   512      0     0         0        0     98.8%       - / 0.588       - / 4534
+  28   512      0     0         0        0     98.6%       - / 0.516       - / 5256
+  29   512      0     0         0        0     99.2%       - / 0.551       - / 5123
+  30   512      0     0         0        0     99.0%       - / 0.541       - / 5017
+  31   512      0     0         0        0     96.9%       - / 0.623       - / 4908
+  32   512      0     0         0        0     98.4%       - / 0.580       - / 5675
+  33   512      0     0         0        0     98.6%       - / 0.570       - / 5585
+  34   512      0     0         0        0     98.2%       - / 0.621       - / 4859
+  35   512      0     0         0        0     96.9%       - / 0.545       - / 5817
+  36   512      0     0         0        0     92.8%       - / 0.564       - / 5064
+  37   512      0     0         0        0     95.9%       - / 0.523       - / 5756
+  38   512      0     0         0        0     93.0%       - / 0.559       - / 5349
+  39   512      0     0         0        0     97.5%       - / 0.543       - / 6072
+  40   512      0     0         0        0     92.6%       - / 0.580       - / 5793
+  41   512      0     0         0        0     91.8%       - / 0.627       - / 5214
+  42   512      0     0         0        0     92.0%       - / 0.582       - / 5456
+  43   512      0     0         0        0     89.3%       - / 0.584       - / 5289
+  44   512      0     0         0        0     92.6%       - / 0.615       - / 5492
+first thinking-style answers of A1: none
+
+=== A1: by window of steps
+steps    think share   prompts with any   score think / other, same prompt and step (groups with both)   top openings
+ 1- 5        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; "Let's solve" 0%
+ 6-10        0.00%         0 of  320   no group has both   'We are' 99%; 'To round' 0%; 'To determine' 0%
+11-15        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; 'To determine' 0%
+16-20        0.00%         0 of  320   no group has both   'We are' 99%; "Let's break" 0%; "We're given" 0%
+21-25        0.00%         0 of  320   no group has both   'We are' 99%; 'To find' 0%; 'To solve' 0%
+26-30        0.00%         0 of  320   no group has both   'We are' 99%; 'To find' 0%; 'To determine' 0%
+31-35        0.00%         0 of  320   no group has both   'We are' 98%; 'To find' 1%; 'To determine' 0%
+36-40        0.00%         0 of  320   no group has both   'We are' 94%; 'To find' 3%; 'To determine' 1%
+41-44        0.00%         0 of  256   no group has both   'We are' 91%; 'To find' 4%; 'To determine' 3%
+
+=== A2: thinking-style answers per step (44 steps read, 22528 answers)
+step  rows  think  okay  </think>  <think>  'We are'   score think / other    chars think / other
+   1   512      0     0         0        0     99.6%       - / 0.424       - / 3447
+   2   512      0     0         0        0     99.8%       - / 0.436       - / 3792
+   3   512      0     0         0        0     99.6%       - / 0.418       - / 3208
+   4   512      0     0         0        0     99.2%       - / 0.453       - / 3105
+   5   512      0     0         0        0     99.8%       - / 0.445       - / 3793
+   6   512      0     0         0        0     98.6%       - / 0.455       - / 3553
+   7   512      0     0         0        0     99.8%       - / 0.479       - / 3586
+   8   512      0     0         0        0     98.2%       - / 0.541       - / 3762
+   9   512      0     0         0        0     99.4%       - / 0.402       - / 3457
+  10   512      0     0         0        0     99.8%       - / 0.486       - / 3920
+  11   512      0     0         0        0     99.8%       - / 0.439       - / 3632
+  12   512      0     0         0        0     99.8%       - / 0.529       - / 3414
+  13   512      0     0         0        0     99.6%       - / 0.525       - / 4066
+  14   512      0     0         0        0     99.4%       - / 0.473       - / 4201
+  15   512      0     0         0        0     99.8%       - / 0.426       - / 5074
+  16   512      0     0         0        0    100.0%       - / 0.447       - / 4967
+  17   512      0     0         0        0    100.0%       - / 0.535       - / 4809
+  18   512      0     0         0        0     99.6%       - / 0.562       - / 4519
+  19   512      0     0         0        0     99.6%       - / 0.492       - / 4975
+  20   512      0     0         0        0    100.0%       - / 0.527       - / 5222
+  21   512      0     0         0        0     99.8%       - / 0.553       - / 4746
+  22   512      0     0         0        0     99.6%       - / 0.529       - / 5317
+  23   512      0     0         0        0     99.8%       - / 0.539       - / 4879
+  24   512      0     0         0        0     99.8%       - / 0.533       - / 5505
+  25   512      0     0         0        0     99.8%       - / 0.629       - / 4735
+  26   512      0     0         0        0     99.4%       - / 0.529       - / 4929
+  27   512      0     0         0        0     98.8%       - / 0.602       - / 4969
+  28   512      0     0         0        0     99.6%       - / 0.490       - / 5759
+  29   512      0     0         0        0     99.8%       - / 0.586       - / 5165
+  30   512      0     0         0        0     99.6%       - / 0.566       - / 5048
+  31   512      0     0         0        0     99.6%       - / 0.615       - / 4964
+  32   512      0     0         0        0    100.0%       - / 0.604       - / 5657
+  33   512      0     0         0        0    100.0%       - / 0.621       - / 5470
+  34   512      0     0         0        0     99.2%       - / 0.650       - / 4861
+  35   512      0     0         0        0    100.0%       - / 0.541       - / 6035
+  36   512      0     0         0        0     99.6%       - / 0.607       - / 4963
+  37   512      0     0         0        0     99.8%       - / 0.576       - / 5627
+  38   512      0     0         0        0     99.0%       - / 0.643       - / 5324
+  39   512      0     0         0        0     99.6%       - / 0.580       - / 5938
+  40   512      0     0         0        0     99.8%       - / 0.613       - / 5748
+  41   512      0     0         0        0    100.0%       - / 0.617       - / 5177
+  42   512      0     0         0        0     98.6%       - / 0.607       - / 5339
+  43   512      0     0         0        0    100.0%       - / 0.566       - / 4952
+  44   512      0     0         0        0     99.6%       - / 0.609       - / 4986
+first thinking-style answers of A2: none
+
+=== A2: by window of steps
+steps    think share   prompts with any   score think / other, same prompt and step (groups with both)   top openings
+ 1- 5        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; 'To find' 0%
+ 6-10        0.00%         0 of  320   no group has both   'We are' 99%; 'To round' 0%; 'To determine' 0%
+11-15        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; 'We need' 0%
+16-20        0.00%         0 of  320   no group has both   'We are' 100%; 'To convert' 0%; 'The problem' 0%
+21-25        0.00%         0 of  320   no group has both   'We are' 100%; 'We need' 0%; "We're given" 0%
+26-30        0.00%         0 of  320   no group has both   'We are' 99%; 'We need' 0%; "We're given" 0%
+31-35        0.00%         0 of  320   no group has both   'We are' 100%; 'We need' 0%; 'To find' 0%
+36-40        0.00%         0 of  320   no group has both   'We are' 100%; 'We need' 0%; 'When a' 0%
+41-44        0.00%         0 of  256   no group has both   'We are' 100%; 'To determine' 0%; 'We need' 0%
+
+=== A3: thinking-style answers per step (44 steps read, 22528 answers)
+step  rows  think  okay  </think>  <think>  'We are'   score think / other    chars think / other
+   1   512      0     0         0        0     99.2%       - / 0.412       - / 3432
+   2   512      0     0         0        0     99.8%       - / 0.426       - / 3975
+   3   512      0     0         0        0     99.2%       - / 0.420       - / 3113
+   4   512      0     0         0        0     99.8%       - / 0.451       - / 3142
+   5   512      0     0         0        0     99.8%       - / 0.426       - / 3659
+   6   512      0     0         0        0     99.0%       - / 0.496       - / 3383
+   7   512      0     0         0        0     99.6%       - / 0.480       - / 3534
+   8   512      0     0         0        0     98.0%       - / 0.494       - / 3618
+   9   512      0     0         0        0     99.8%       - / 0.393       - / 3204
+  10   512      0     0         0        0    100.0%       - / 0.447       - / 3661
+  11   512      0     0         0        0     99.8%       - / 0.416       - / 3313
+  12   512      0     0         0        0     99.8%       - / 0.482       - / 3179
+  13   512      0     0         0        0    100.0%       - / 0.475       - / 3731
+  14   512      0     0         0        0     99.8%       - / 0.428       - / 3669
+  15   512      0     0         0        0    100.0%       - / 0.379       - / 4479
+  16   512      0     0         0        0     99.2%       - / 0.422       - / 4164
+  17   512      0     0         0        0    100.0%       - / 0.502       - / 4091
+  18   512      0     0         0        0     99.8%       - / 0.475       - / 3928
+  19   512      0     0         0        0     99.4%       - / 0.467       - / 4388
+  20   512      0     0         0        0     99.6%       - / 0.443       - / 4370
+  21   512      0     0         0        0     99.4%       - / 0.521       - / 4067
+  22   512      0     0         0        0    100.0%       - / 0.482       - / 4505
+  23   512      0     0         0        0     99.6%       - / 0.434       - / 4306
+  24   512      0     0         0        0    100.0%       - / 0.475       - / 4660
+  25   512      0     0         0        0     99.6%       - / 0.568       - / 4189
+  26   512      0     0         0        0     99.4%       - / 0.488       - / 4316
+  27   512      0     0         0        0     99.2%       - / 0.541       - / 4268
+  28   512      0     0         0        0    100.0%       - / 0.500       - / 4695
+  29   512      0     0         0        0    100.0%       - / 0.543       - / 4544
+  30   512      0     0         0        0     99.8%       - / 0.527       - / 4687
+  31   512      0     0         0        0    100.0%       - / 0.582       - / 4670
+  32   512      0     0         0        0     99.8%       - / 0.576       - / 5309
+  33   512      0     0         0        0     99.6%       - / 0.572       - / 5422
+  34   512      0     0         0        0     99.8%       - / 0.572       - / 4640
+  35   512      0     0         0        0     99.6%       - / 0.480       - / 5798
+  36   512      0     0         0        0     99.6%       - / 0.553       - / 4976
+  37   512      0     0         0        0    100.0%       - / 0.541       - / 5586
+  38   512      0     0         0        0    100.0%       - / 0.588       - / 5173
+  39   512      0     0         0        0     99.6%       - / 0.527       - / 5861
+  40   512      0     0         0        0     99.8%       - / 0.551       - / 5425
+  41   512      0     0         0        0     99.6%       - / 0.592       - / 5148
+  42   512      0     0         0        0     99.4%       - / 0.562       - / 5620
+  43   512      0     0         0        0     99.6%       - / 0.562       - / 5283
+  44   512      0     0         0        0     99.8%       - / 0.613       - / 5480
+first thinking-style answers of A3: none
+
+=== A3: by window of steps
+steps    think share   prompts with any   score think / other, same prompt and step (groups with both)   top openings
+ 1- 5        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; "We're given" 0%
+ 6-10        0.00%         0 of  320   no group has both   'We are' 99%; 'To round' 0%; 'To determine' 0%
+11-15        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; "We're given" 0%
+16-20        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; "We're given" 0%
+21-25        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; 'To find' 0%
+26-30        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; "Let's break" 0%
+31-35        0.00%         0 of  320   no group has both   'We are' 100%; "We're given" 0%; 'We need' 0%
+36-40        0.00%         0 of  320   no group has both   'We are' 100%; 'To find' 0%; "We're given" 0%
+41-44        0.00%         0 of  256   no group has both   'We are' 100%; 'To find' 0%; "Let's break" 0%
+

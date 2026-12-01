@@ -1,0 +1,9 @@
+8-bit final models, first tokens kept in the strings table: 2686, total shortfall 658.7
+  '0|We'           n  2247  mean w 0.8330  mean shortfall 0.1847  share of total shortfall  63.0%
+  '0|Let'          n   136  mean w 0.2144  mean shortfall 0.8003  share of total shortfall  16.5%
+  '0|Okay'         n   140  mean w 0.8490  mean shortfall 0.3707  share of total shortfall   7.9%
+  '0|Thank'        n    28  mean w 0.7836  mean shortfall 0.4867  share of total shortfall   2.1%
+  '0|Thanks'       n    27  mean w 0.7143  mean shortfall 0.4404  share of total shortfall   1.8%
+  '0|To'           n    22  mean w 0.5321  mean shortfall 0.5320  share of total shortfall   1.8%
+  '0|**'           n    27  mean w 0.9040  mean shortfall 0.3683  share of total shortfall   1.5%
+  '0|**\n\n'       n    25  mean w 0.9763  mean shortfall 0.3952  share of total shortfall   1.5%

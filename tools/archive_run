@@ -1,0 +1,1471 @@
+#!/usr/bin/env -S python3 -I
+"""tools/archive_run: copy a finished v3 run to the Mac, compare every SHA-256 on both sides, then make the cluster copies
+read-only. It replaces the one-off steps used for run 1 and block 1 (the decision log, 21 and 22 Nov), so that
+the eleven runs are archived the same way each time. It runs on the Mac, which holds the Kerberos credentials.
+
+BLIND. v3 is not read before its confirmatory reading. The tool prints only names, counts, sizes, SHA-256s, job states and
+exit codes, never the content of a file. It copies the files with rsync and reads them only to hash them.
+
+Usage (Python 3.9, standard library only; the Mac's rsync and ssh):
+    tools/archive_run RUN [--dry-run] [--read-only]            RUN is run02 to run12
+    tools/archive_run --block JOBID [--dry-run] [--read-only]  JOBID is 3743529, 3743530 or 3743531
+    tools/archive_run --self-test                               offline: a stub ssh, sacct and a fake cluster tree
+D25's order: run02 S2C0 s11, run03 S0C0 s11, run04 S0T0 s11 (block 3743529); run05 S2C1 s12, run06 S0C0 s12, run07 S2C0 s12,
+run08 S0T0 s12 (block 3743530); run09 S0T0 s13, run10 S2C0 s13, run11 S0C0 s13, run12 S2C1 s13 (block 3743531). Run 1 was
+archived separately. The arm letter in job names is c, a, b or at for S2C1, S0C0, S2C0 or S0T0.
+
+What one run is (BASE /home/USER/mismatch-lab on the cluster):
+    training    results/run-arm-<ARM>-s<SEED>-b8192-v3-<BLOCK>/                    copy        results/tk56-copy-<BLOCK>-<ARM>-s<SEED>/
+    follow-ups  the jobs named tk56-<arm>-s<seed>-{e4k,p4k,f8,f16,listing} (sacct, from 2026-10-28), every instance: its folder
+                is the one directory matching results/*-<JOBID> or results/phase1/*-<JOBID> (the listing needs none), its
+                log is results/tk56-<arm>-s<seed>-<kind>-<JOBID>.out
+    sidecars    models/v3-<ARM>-s<SEED>-step22.sha256 and -step44.sha256 (copied)
+    models      the two model folders those describe: made read-only, not copied
+    scoring     each results/tk57-v3-<ARM>-s<SEED>-step{22,44}-<JOBID>/ whose job is COMPLETED, with results/tk57-<JOBID>.out;
+                a job that is not COMPLETED is listed as "not yet" and left out. A scoring folder is copied WITHOUT its
+                .parquet files (our amendment of 23 Nov: about 2.4 GB a run, and the Mac has 27 GiB free; the folder's
+                corpus.json lists each of them with its SHA-256). Everything else in it is copied, and --read-only still
+                makes the whole folder read-only on the cluster, those files included. The training, copy and follow-up
+                folders, the logs and the sidecars are copied whole, .parquet files and all.
+    --block     results/tk56-block<k>-<BLOCK>/ and results/tk56-block<k>-<BLOCK>.out, and only those (unchanged)
+A follow-up job that never started is listed as such and left out; it needs no folder or log. That is a CANCELLED job with no
+log: Slurm writes a job's log when the job starts, whereas sacct shows a job cancelled while pending with no start time or
+one equal to the cancel time, and shows a job that ran for under a second (the listing jobs) with an elapsed time of
+00:00:00. The 28 Oct chain's instances, cancelled on 29 Oct, have the same names as the 29 Oct ones, so sacct returns both.
+
+In order:
+  1. Refuse (exit 1, nothing copied, nothing changed) unless: the block's steps.tsv has train-<RUN_NAME> and copy-<RUN_NAME>
+     with exit code 0; the latest instance (highest job ID) of each of the five follow-up kinds is COMPLETED; no instance of
+     any kind is pending or running; every listed path exists and holds no symlink or special file; a folder and a log exist
+     for every instance that started. With --block: the block job has ended (any final state), and its folder and log exist.
+  2. Copy with rsync into ~/Projects/mismatch-lab-results/v3/<RUN>-<ARM>-s<SEED>/ (--block: v3/block<k>-<BLOCK>/), keeping the
+     cluster's layout under results/, results/phase1/ and models/. rsync never overwrites a file that is already there
+     (--ignore-existing), so a re-run copies what is new and cannot alter the archive; -r is given explicitly, because
+     rsync's -a does not recurse with --files-from. rsync is given a plain list of names, with no filter rules: a scoring
+     folder is in it as the list of its files that are not .parquet files, which the head node's reader made.
+  3. Hash every file on both sides, with the same code, sorted by byte as LC_ALL=C sorts. A .parquet file in a scoring folder
+     is ignored on both sides, as if it were not there (a stray one on the Mac too; a symlink of that name is still refused,
+     and any other stray file in a scoring folder is a difference). Refuse (exit 1) on any difference in names or digests, a
+     symlink, or an unreadable file, printing only the names. If they agree, write the list to
+     ~/Projects/mismatch-lab-results/v3/<RUN>-<ARM>-s<SEED>.sha256, next to the folder, in sha256sum format with paths
+     relative to BASE: exactly what was copied, so no .parquet file of a scoring folder is on it. A list that is already
+     there is replaced only if the new one keeps every entry with its digest. The dry run and the success line say how many
+     .parquet files, and how many bytes, stay on the cluster.
+  4. With --read-only, and only after step 3 passed in the same call: chmod -R a-w on every listed cluster path, the model
+     folders included; then find reports every path with a write bit, and any is refused. (The expression is -perm -200 -o
+     -perm -020 -o -perm -002, the portable form of find -perm /222; a failing find is refused too.)
+--dry-run does step 1, says what it would copy and make read-only, and changes nothing anywhere. Re-running is safe: it copies
+what is new, hashes everything again and applies chmod again.
+
+ssh runs with -o BatchMode=yes -o ConnectTimeout=30 -o ControlPersist=no; it never asks for a password (run kinit first).
+Few calls: one ssh to list and check (sacct, steps.tsv, which paths exist, how big), one rsync (its own connection), one ssh
+to hash, and with --read-only one ssh to chmod and check. The head node runs small Python 3.6 programs sent on stdin; rsync
+reads its list of paths from stdin.
+
+Exit status: 0 done (or a dry run that passed); 1 refused (a check, the comparison or the read-only check failed: the
+message names the paths); 2 usage error; 4 an ssh or rsync failure (if it is the chmod call that failed, whether the cluster
+copies are read-only is unknown: run again).
+
+The self-test (offline) runs the tool as a user does, with a stub ssh that runs the remote command here on a fake cluster
+tree (the real rsync runs through it, so the copy is real), a stub sacct, and HOME in a temporary folder. It covers: the
+success path with and without --read-only; --dry-run changing nothing; refusals for a missing folder, a follow-up that is
+not COMPLETED, a non-zero step in steps.tsv, a digest mismatch (no chmod after it) and a name mismatch; a P4k rerun, where
+both instances are kept; --block; the scoring folders' .parquet files (left on the cluster, not on the list, counted in the
+output, made read-only; copied when they are anywhere else); and more (see the cases it prints).
+"""
+import argparse
+import collections
+import hashlib
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+
+TOOL = os.path.abspath(__file__) if "__file__" in globals() else None  # the self-test runs this file as a user does
+
+HOST = "<login-host>"
+SSH_OPTIONS = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=30", "-o", "ControlPersist=no")
+BASE = "/home/USER/mismatch-lab"
+SINCE = "2026-10-28"  # the follow-up jobs of the 28 Oct chain and everything after it
+ARCHIVE = "~/Projects/mismatch-lab-results/v3"
+SKIP_SUFFIX = ".parquet"  # left on the cluster, in the TK-57 scoring folders only (our amendment of 23 Nov)
+FACTS_TIMEOUT_S, RSYNC_TIMEOUT_S, HASH_TIMEOUT_S, LOCK_TIMEOUT_S = 300, 14400, 3600, 600
+REFUSED, FAILED = 1, 4  # exit 0 is done and 2 a usage error (argparse)
+
+# D25's order: run, (arm code, seed, block job). The block job of a block is the same for its three or four runs.
+RUNS = collections.OrderedDict([
+    ("run02", ("S2C0", "11", "3743529")), ("run03", ("S0C0", "11", "3743529")), ("run04", ("S0T0", "11", "3743529")),
+    ("run05", ("S2C1", "12", "3743530")), ("run06", ("S0C0", "12", "3743530")), ("run07", ("S2C0", "12", "3743530")),
+    ("run08", ("S0T0", "12", "3743530")),
+    ("run09", ("S0T0", "13", "3743531")), ("run10", ("S2C0", "13", "3743531")), ("run11", ("S0C0", "13", "3743531")),
+    ("run12", ("S2C1", "13", "3743531")),
+])
+BLOCKS = {"3743529": 1, "3743530": 2, "3743531": 3}
+LETTER = {"S2C1": "c", "S0C0": "a", "S2C0": "b", "S0T0": "at"}  # the arm letter in job names
+KINDS = ("e4k", "p4k", "f8", "f16", "listing")
+TERMINAL = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL",
+            "DEADLINE")
+
+Spec = collections.namedtuple("Spec", "mode label dest_name arm seed letter block k run_name")
+
+
+def run_spec(run):
+    arm, seed, block = RUNS[run]
+    return Spec("run", run, "%s-%s-s%s" % (run, arm, seed), arm, seed, LETTER[arm], block, BLOCKS[block],
+                "%s-s%s-b8192-v3" % (arm, seed))
+
+
+def block_spec(job):
+    return Spec("block", "block %s" % job, "block%d-%s" % (BLOCKS[job], job), None, None, None, job, BLOCKS[job], None)
+
+
+# ----- the head node's part: Python 3.6 or later, standard library only, sent on stdin ---------------------------
+
+# The same walk and hash on both sides, so that "names and digests on both sides" compares like with like.
+HASHER = r'''
+import hashlib, os, stat
+
+
+def hash_paths(root, paths, skip=None):
+    """{"files": [[relative path, SHA-256]...], "odd": [relative path...], "errors": [relative path...]}: every regular
+    file under each of `paths` (relative to root, a folder or a file), sorted by byte as LC_ALL=C sorts. A symlink or a
+    special file is "odd"; a file that cannot be read is an error. A path that does not exist adds nothing. `skip` is None,
+    or {"under": [folders], "suffix": ".parquet"}: a regular file inside one of those folders whose name ends with the
+    suffix is left out, as if it were not there (a symlink or special file of that name is still "odd")."""
+    files, odd, errors = [], [], []
+    skip_under = tuple(folder + "/" for folder in skip["under"]) if skip else ()
+
+    def add(full):
+        rel = os.path.relpath(full, root)
+        mode = os.lstat(full).st_mode
+        if stat.S_ISREG(mode):
+            if skip and rel.endswith(skip["suffix"]) and rel.startswith(skip_under):
+                return
+            digest = hashlib.sha256()
+            try:
+                with open(full, "rb") as stream:
+                    for block in iter(lambda: stream.read(1 << 20), b""):
+                        digest.update(block)
+            except (IOError, OSError):
+                errors.append(rel)
+                return
+            files.append([rel, digest.hexdigest()])
+        elif not stat.S_ISDIR(mode):
+            odd.append(rel)
+
+    for rel in paths:
+        top = os.path.join(root, rel)
+        if not os.path.lexists(top):
+            continue
+        if os.path.isdir(top) and not os.path.islink(top):
+            for folder, dirs, names in os.walk(top):
+                for name in names:
+                    add(os.path.join(folder, name))
+                for name in dirs:
+                    if os.path.islink(os.path.join(folder, name)):
+                        odd.append(os.path.relpath(os.path.join(folder, name), root))
+        else:
+            add(top)
+
+    def order(item):
+        key = item[0] if isinstance(item, list) else item
+        return key.encode("utf-8", "surrogateescape")
+    return {"files": sorted(files, key=order), "odd": sorted(odd, key=order), "errors": sorted(errors, key=order)}
+'''
+
+FACTS = r'''
+import glob, json, os, re, stat, subprocess, sys
+
+FIELDS = "JobID,JobName,State,ExitCode,Start,End,Elapsed"
+BASE, KINDS = PARAMS["base"], PARAMS["kinds"]
+errors = []
+
+
+def sacct(*args):
+    try:
+        proc = subprocess.Popen(["sacct", "-X", "-n", "-P", "-o", FIELDS] + list(args), stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, universal_newlines=True)
+        out, err = proc.communicate()
+    except OSError as exc:
+        errors.append("sacct could not run: %s" % exc)
+        return []
+    if proc.returncode:
+        errors.append("sacct failed (exit %d): %s" % (proc.returncode, err.strip()[-200:]))
+        return []
+    return [dict(zip(FIELDS.split(","), line.split("|"))) for line in out.splitlines() if line.strip()]
+
+
+def stat_path(rel, skip=None):
+    """Whether it exists, how many regular files and bytes it holds, and its symlinks and special files. With `skip` (a
+    file-name suffix), the regular files that end with it are counted apart (skipped_files, skipped_bytes), and the others
+    are listed, relative to BASE: those are the files to copy. A symlink is odd whatever its name."""
+    path = os.path.join(BASE, rel)
+    info = {"exists": os.path.lexists(path), "files": 0, "bytes": 0, "odd": []}
+    if skip:
+        info.update({"listing": [], "skipped_files": 0, "skipped_bytes": 0})
+    if not info["exists"]:
+        return info
+    if os.path.isdir(path) and not os.path.islink(path):
+        for folder, dirs, names in os.walk(path):
+            for name in names:
+                full = os.path.join(folder, name)
+                mode = os.lstat(full).st_mode
+                if stat.S_ISREG(mode):
+                    size = os.lstat(full).st_size
+                    if skip and name.endswith(skip):
+                        info["skipped_files"] += 1
+                        info["skipped_bytes"] += size
+                        continue
+                    info["files"] += 1
+                    info["bytes"] += size
+                    if skip:
+                        info["listing"].append(os.path.relpath(full, BASE))
+                else:
+                    info["odd"].append(os.path.relpath(full, BASE))
+            for name in dirs:
+                if os.path.islink(os.path.join(folder, name)):
+                    info["odd"].append(os.path.relpath(os.path.join(folder, name), BASE))
+    else:
+        mode = os.lstat(path).st_mode
+        if stat.S_ISREG(mode):
+            info["files"], info["bytes"] = 1, os.lstat(path).st_size
+        else:
+            info["odd"].append(rel)
+    return info
+
+
+paths = {}
+
+
+def look(rel, skip=None):
+    if rel not in paths:
+        paths[rel] = stat_path(rel, skip)
+    return rel
+
+
+def folders_of(job):
+    found = glob.glob(os.path.join(BASE, "results", "*-" + job)) + glob.glob(os.path.join(BASE, "results", "phase1", "*-" + job))
+    return sorted(os.path.relpath(p, BASE) for p in found if os.path.isdir(p))
+
+
+facts = {"mode": PARAMS["mode"], "paths": paths, "errors": errors}
+for rel in PARAMS["fixed"]:
+    look(rel)
+if PARAMS["mode"] == "run":
+    steps = os.path.join(BASE, PARAMS["steps"])
+    rows = []
+    if os.path.isfile(steps):
+        with open(steps, encoding="utf-8", errors="replace") as stream:
+            lines = stream.read().split("\n")
+        header = lines[0].split("\t")
+        rows = [dict(zip(header, line.split("\t"))) for line in lines[1:] if line.split("\t")[0] in PARAMS["step_names"]]
+    facts["steps"] = {"exists": os.path.isfile(steps), "rows": rows}
+    names = ["tk56-%s-s%s-%s" % (PARAMS["letter"], PARAMS["seed"], kind) for kind in KINDS]
+    jobs = []
+    for row in sacct("-S", PARAMS["since"], "--name=" + ",".join(names)):
+        kind = row["JobName"].rsplit("-", 1)[1]
+        log = "results/tk56-%s-s%s-%s-%s.out" % (PARAMS["letter"], PARAMS["seed"], kind, row["JobID"])
+        jobs.append({"kind": kind, "job": row["JobID"], "state": row["State"], "exit": row["ExitCode"],
+                     "start": row["Start"], "folders": [look(f) for f in folders_of(row["JobID"])], "log": look(log)})
+    facts["jobs"] = jobs
+    scoring = []
+    for step in ("44", "22"):
+        pattern = os.path.join(BASE, "results", "tk57-v3-%s-s%s-step%s-*" % (PARAMS["arm"], PARAMS["seed"], step))
+        for folder in sorted(glob.glob(pattern)):
+            job = folder.rsplit("-", 1)[1]
+            if os.path.isdir(folder) and job.isdigit():
+                scoring.append({"step": step, "job": job, "folder": look(os.path.relpath(folder, BASE), PARAMS["skip_suffix"]),
+                                "log": look("results/tk57-%s.out" % job)})
+    states = dict((row["JobID"], row) for row in sacct("-j", ",".join(s["job"] for s in scoring))) if scoring else {}
+    for item in scoring:
+        row = states.get(item["job"], {})
+        item["state"], item["exit"] = row.get("State", "UNKNOWN"), row.get("ExitCode", "")
+    facts["scoring"] = scoring
+else:
+    rows = sacct("-j", PARAMS["block"])
+    facts["block"] = {"job": PARAMS["block"], "state": rows[0]["State"] if rows else "UNKNOWN",
+                      "exit": rows[0]["ExitCode"] if rows else ""}
+print(json.dumps(facts))
+'''
+
+
+LOCK = r'''
+import json, subprocess
+code = subprocess.call(["chmod", "-R", "a-w"] + PARAMS["paths"], cwd=PARAMS["base"])
+# "any write bit" is find -perm /222; this form of it (u+w, g+w or o+w) also runs on BSD find, which has no /mode
+proc = subprocess.Popen(["find"] + PARAMS["paths"] + ["(", "-perm", "-200", "-o", "-perm", "-020", "-o", "-perm", "-002", ")",
+                                                      "-print"], cwd=PARAMS["base"], stdout=subprocess.PIPE, universal_newlines=True)
+out = proc.communicate()[0]
+print(json.dumps({"chmod": code, "find": proc.returncode, "writable": sorted(out.splitlines())}))
+'''
+
+
+def remote_script(source, params):
+    """The program for `python3 -I -B -`: its parameters as a JSON string, then the source."""
+    return "import json\nPARAMS = json.loads(%r)\n%s" % (json.dumps(params), source)
+
+
+# ----- the Mac's part ----------------------------------------------------------------------------------------------
+
+def say(message):
+    print("archive_run: " + message, file=sys.stderr)
+
+
+def ssh_python(script, timeout):
+    """(stdout, None), or (None, why it failed): the output of `python3 -I -B -` on the head node."""
+    try:
+        proc = subprocess.run(["ssh"] + list(SSH_OPTIONS) + [HOST, "python3 -I -B -"], input=script,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, "ssh timed out after %d s" % timeout
+    except OSError as exc:
+        return None, "ssh could not start: %s" % exc
+    if proc.returncode != 0:
+        tail = " / ".join(proc.stderr.strip().splitlines()[-3:])
+        return None, "ssh or the head node's script failed (exit %d): %s" % (proc.returncode, tail)
+    return proc.stdout, None
+
+
+def last_json(text):
+    try:
+        return json.loads((text.strip().splitlines() or [""])[-1])
+    except ValueError:
+        return None
+
+
+def fixed_paths(spec):
+    """Paths on the head node that every archive of this run (or block) needs, relative to BASE."""
+    if spec.mode == "block":
+        return ["results/tk56-block%d-%s" % (spec.k, spec.block), "results/tk56-block%d-%s.out" % (spec.k, spec.block)]
+    arm, seed = spec.arm, spec.seed
+    return ["results/run-arm-%s-%s" % (spec.run_name, spec.block), "results/tk56-copy-%s-%s-s%s" % (spec.block, arm, seed)] + [
+        "models/v3-%s-s%s-step%s%s" % (arm, seed, step, suffix) for step in ("22", "44") for suffix in (".sha256", "")]
+
+
+def gather(spec):
+    params = {"base": BASE, "mode": spec.mode, "kinds": list(KINDS), "since": SINCE, "arm": spec.arm, "seed": spec.seed,
+              "letter": spec.letter, "block": spec.block, "fixed": fixed_paths(spec)}
+    if spec.mode == "run":
+        params["steps"] = "results/tk56-block%d-%s/steps.tsv" % (spec.k, spec.block)
+        params["step_names"] = ["train-" + spec.run_name, "copy-" + spec.run_name]
+        params["skip_suffix"] = SKIP_SUFFIX
+    out, why = ssh_python(remote_script(FACTS, params), FACTS_TIMEOUT_S)
+    if why:
+        return None, why
+    facts = last_json(out)
+    if not isinstance(facts, dict) or "paths" not in facts:
+        return None, "the head node's reader printed no JSON (%d bytes)" % len(out)
+    if facts["errors"]:
+        return None, "the head node's reader: " + "; ".join(facts["errors"])
+    return facts, None
+
+
+def state_word(state):
+    """The state without sacct's tail: "CANCELLED by 1234" is CANCELLED."""
+    return (state.split() or ["UNKNOWN"])[0]
+
+
+def never_started(job, paths):
+    """A job cancelled before it started. sacct shows such a job with no start time, or with one equal to the time it was
+    cancelled, and a job that ran for under a second also shows an elapsed time of 00:00:00; but Slurm writes a job's log
+    when the job starts, so a CANCELLED job with no log never started."""
+    return state_word(job["state"]) == "CANCELLED" and not paths[job["log"]]["exists"]
+
+
+def make_plan(spec, facts):
+    """(refusals, copy, lock, lines, trimmed): why not, what to copy and what to make read-only (relative to BASE, sorted),
+    what to say about the jobs that are left out, and which folders of `copy` are copied without their .parquet files
+    (the TK-57 scoring folders: those files stay on the cluster, and `lock` still holds the whole folder)."""
+    refusals, lines, copy, lock, trimmed = [], [], [], [], []
+    paths = facts["paths"]
+
+    def need(rel, listed=True):
+        info = paths.get(rel)
+        if info is None or not info["exists"]:
+            refusals.append("%s does not exist" % rel)
+            return
+        if info["odd"]:
+            refusals.append("%s holds a symlink or a special file: %s" % (rel, ", ".join(info["odd"][:5])))
+            return
+        if listed:
+            copy.append(rel)
+
+    if spec.mode == "block":
+        state = facts["block"]["state"]
+        lines.append("block job %s: %s" % (spec.block, state))
+        if state_word(state) not in TERMINAL:
+            refusals.append("block job %s is %s: it has not ended" % (spec.block, state))
+        for rel in fixed_paths(spec):
+            need(rel)
+        return refusals, sorted(copy), sorted(copy), lines, []
+    steps_rel = "results/tk56-block%d-%s/steps.tsv" % (spec.k, spec.block)
+    if not facts["steps"]["exists"]:
+        refusals.append("%s does not exist" % steps_rel)
+    for name in ("train-" + spec.run_name, "copy-" + spec.run_name):
+        rows = [row for row in facts["steps"]["rows"] if row.get("step") == name]
+        if facts["steps"]["exists"] and not rows:
+            refusals.append("steps.tsv has no row %s" % name)
+        elif rows and rows[-1].get("exit_code") != "0":
+            refusals.append("steps.tsv: %s has exit code %s, not 0" % (name, rows[-1].get("exit_code")))
+    fixed = fixed_paths(spec)
+    for rel in fixed[:2] + [p for p in fixed[2:] if p.endswith(".sha256")]:
+        need(rel)
+    for rel in [p for p in fixed[2:] if not p.endswith(".sha256")]:
+        need(rel, listed=False)
+        lock.append(rel)
+    by_kind = collections.defaultdict(list)
+    for job in facts["jobs"]:
+        by_kind[job["kind"]].append(job)
+    for kind in KINDS:
+        instances = sorted(by_kind.get(kind, []), key=lambda j: int(j["job"]))
+        if not instances:
+            refusals.append("%s: no job named tk56-%s-s%s-%s since %s" % (kind, spec.letter, spec.seed, kind, SINCE))
+            continue
+        latest = instances[-1]
+        if state_word(latest["state"]) != "COMPLETED":
+            refusals.append("%s: the latest job, %s, is %s, not COMPLETED" % (kind, latest["job"], latest["state"]))
+        for job in instances:
+            word = state_word(job["state"])
+            if word not in TERMINAL:
+                refusals.append("%s %s is still %s" % (kind, job["job"], job["state"]))
+            elif never_started(job, paths):
+                lines.append("%s %s: never started (%s), not archived" % (kind, job["job"], job["state"]))
+            else:
+                if kind != "listing" and not job["folders"]:
+                    refusals.append("%s %s: no folder results/*-%s or results/phase1/*-%s" % (kind, job["job"], job["job"], job["job"]))
+                if len(job["folders"]) > 1:
+                    refusals.append("%s %s: more than one folder matches: %s" % (kind, job["job"], ", ".join(job["folders"])))
+                for rel in job["folders"] + [job["log"]]:
+                    need(rel)
+    for item in sorted(facts["scoring"], key=lambda s: (s["step"] != "44", int(s["job"]))):
+        if state_word(item["state"]) == "COMPLETED":
+            need(item["folder"])
+            need(item["log"])
+            trimmed.append(item["folder"])
+        else:
+            lines.append("scoring step %s %s: not yet (%s)" % (item["step"], item["job"], item["state"]))
+    copy = sorted(set(copy))
+    return refusals, copy, sorted(set(copy + lock)), lines, sorted(set(trimmed))
+
+
+def human(count):
+    for unit in ("bytes", "KiB", "MiB", "GiB"):
+        if count < 1024 or unit == "GiB":
+            return "%d %s" % (count, unit) if unit == "bytes" else "%.1f %s" % (count, unit)
+        count /= 1024.0
+
+
+def describe(facts, rels):
+    """How many paths, files and bytes `rels` hold: for a trimmed folder, what is copied (its .parquet files are not counted)."""
+    files = sum(facts["paths"][rel]["files"] for rel in rels)
+    return "%d paths (%d files, %s)" % (len(rels), files, human(sum(facts["paths"][rel]["bytes"] for rel in rels)))
+
+
+def parquet_files(count):
+    return "%d %s file%s" % (count, SKIP_SUFFIX, "" if count == 1 else "s")
+
+
+def rsync_names(facts, copy, trimmed):
+    """What rsync is asked for: every path of `copy`, except that a trimmed folder is replaced by its files that are not
+    .parquet files. A plain list of names (no filter rules), so that nothing depends on how two rsync versions read a rule."""
+    names = []
+    for rel in copy:
+        names += facts["paths"][rel]["listing"] if rel in trimmed else [rel]
+    return sorted(names)
+
+
+def left_line(facts, trimmed, verb):
+    """The .parquet files of the trimmed folders: they stay on the cluster, and this says how many and how many bytes."""
+    count = sum(facts["paths"][rel]["skipped_files"] for rel in trimmed)
+    size = sum(facts["paths"][rel]["skipped_bytes"] for rel in trimmed)
+    return "%s on the cluster, in the TK-57 scoring folders: %s, %d bytes (%s); not copied, not hashed, not on the list%s" % (
+        verb, parquet_files(count), size, human(size), "" if trimmed else " (no scoring job of this run has completed yet)")
+
+
+def local_hashes(root, paths, skip=None):
+    namespace = {}
+    exec(HASHER, namespace)
+    return namespace["hash_paths"](root, paths, skip)
+
+
+def byte_order(name):
+    return name.encode("utf-8", "surrogateescape")
+
+
+def compare(cluster, mac):
+    """Lines saying where the two sides differ, by name only: files on one side, digests that differ, symlinks and
+    special files, files that could not be read. Empty when the two sides agree."""
+    on_cluster, on_mac = dict(tuple(item) for item in cluster["files"]), dict(tuple(item) for item in mac["files"])
+    lines = []
+    lines += ["only on the cluster: " + rel for rel in sorted(set(on_cluster) - set(on_mac), key=byte_order)]
+    lines += ["only on the Mac: " + rel for rel in sorted(set(on_mac) - set(on_cluster), key=byte_order)]
+    lines += ["SHA-256 differs: " + rel for rel in sorted(set(on_cluster) & set(on_mac), key=byte_order)
+              if on_cluster[rel] != on_mac[rel]]
+    for side, found in (("cluster", cluster), ("Mac", mac)):
+        lines += ["symlink or special file on the %s: %s" % (side, rel) for rel in found["odd"]]
+        lines += ["cannot be read on the %s: %s" % (side, rel) for rel in found["errors"]]
+    return lines
+
+
+def list_conflicts(path, files):
+    """What a list that is already on record says and the new one does not: an entry that is gone, or has another
+    SHA-256. A re-run may add entries (a scoring job that has completed since); it may not change or drop one."""
+    if not os.path.exists(path):
+        return []
+    now = dict(tuple(item) for item in files)
+    problems = []
+    with open(path) as stream:
+        for line in stream.read().splitlines():
+            digest, _, rel = line.partition("  ")
+            if rel not in now:
+                problems.append("on the list on record, but not in the copy now: " + rel)
+            elif now[rel] != digest:
+                problems.append("on the list on record with another SHA-256: " + rel)
+    return problems
+
+
+def write_list(path, files):
+    """The sha256sum-format list, written in full to a temporary file and then moved into place."""
+    part = path + ".part"
+    with open(part, "w") as stream:
+        for rel, digest in files:
+            stream.write("%s  %s\n" % (digest, rel))
+    os.rename(part, path)
+
+
+def report_dry_run(facts, copy, lock, dest, read_only, trimmed):
+    print("would copy %s into %s:" % (describe(facts, copy), dest))
+    for rel in copy:
+        info = facts["paths"][rel]
+        print("    " + rel + ("  (without its %s, %d bytes)" % (parquet_files(info["skipped_files"]), info["skipped_bytes"])
+                              if rel in trimmed else ""))
+    if facts["mode"] == "run":
+        print(left_line(facts, trimmed, "would leave"))
+    if read_only:
+        models = [rel for rel in lock if rel not in copy]
+        print("would make read-only (--read-only), with chmod -R a-w: %d paths, %d of them model folders that are not copied%s:" % (
+            len(lock), len(models), ", and a scoring folder's .parquet files go with the folder" if trimmed else ""))
+        for rel in lock:
+            print("    " + rel)
+    else:
+        print("would make nothing read-only (no --read-only)")
+    print("dry run: nothing was copied, written or changed")
+
+
+def run_rsync(copy, dest):
+    """None when rsync copied what is new (files that are already there are never overwritten), else why it failed."""
+    command = ["rsync", "-a", "-r", "--ignore-existing", "--files-from=-", "-e", " ".join(["ssh"] + list(SSH_OPTIONS)),
+               "%s:%s/" % (HOST, BASE), dest + "/"]
+    try:
+        proc = subprocess.run(command, input="\n".join(copy) + "\n", stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              universal_newlines=True, timeout=RSYNC_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        return "rsync timed out after %d s; run again, it copies what is missing" % RSYNC_TIMEOUT_S
+    except OSError as exc:
+        return "rsync could not start: %s" % exc
+    if proc.returncode != 0:
+        return "rsync failed (exit %d): %s" % (proc.returncode, " / ".join(proc.stderr.strip().splitlines()[-3:]))
+    return None
+
+
+def hash_both_sides(copy, dest, skip=None):
+    """(files on the Mac, differences, why it failed): every file under `copy` hashed on the cluster and in `dest`, both
+    sides by the same code and with the same `skip` (the .parquet files of the trimmed folders: ignored on both sides)."""
+    out, why = ssh_python(remote_script(
+        HASHER + "\nprint(json.dumps(hash_paths(PARAMS['base'], PARAMS['paths'], PARAMS['skip'])))\n",
+        {"base": BASE, "paths": copy, "skip": skip}), HASH_TIMEOUT_S)
+    if why:
+        return None, None, why
+    cluster = last_json(out)
+    if not isinstance(cluster, dict) or "files" not in cluster:
+        return None, None, "the head node's hasher printed no JSON (%d bytes)" % len(out)
+    mac = local_hashes(dest, copy, skip)
+    return mac, compare(cluster, mac), None
+
+
+def make_read_only(lock):
+    """(None, None) when every path in `lock` is read-only; else (exit status, lines to say)."""
+    out, why = ssh_python(remote_script(LOCK, {"base": BASE, "paths": lock}), LOCK_TIMEOUT_S)
+    result = last_json(out) if not why else None
+    if why or not isinstance(result, dict):
+        return FAILED, [why or "the head node's chmod script printed no JSON (%d bytes)" % len(out),
+                        "the copy is checked, but whether the cluster copies are read-only is unknown: run again with --read-only"]
+    if result["chmod"] != 0 or result["find"] != 0 or result["writable"]:
+        lines = []
+        if result["chmod"] != 0:
+            lines.append("refused: chmod -R a-w exited %d" % result["chmod"])
+        if result["find"] != 0:
+            lines.append("refused: find exited %d, so the check that nothing is writable could not be made" % result["find"])
+        return REFUSED, lines + ["refused: still writable: " + rel for rel in result["writable"][:40]]
+    return None, None
+
+
+def archive(spec, dry_run, read_only):
+    facts, why = gather(spec)
+    if why:
+        say(why)
+        return FAILED
+    refusals, copy, lock, lines, trimmed = make_plan(spec, facts)
+    print("%s: %s" % (spec.label, "arm %s, seed %s, block job %s" % (spec.arm, spec.seed, spec.block) if spec.mode == "run"
+                      else "the block's own folder and log"))
+    for line in lines:
+        print(line)
+    if refusals:
+        for line in refusals:
+            say("refused: " + line)
+        return REFUSED
+    dest = os.path.join(os.path.expanduser(ARCHIVE), spec.dest_name)
+    if dry_run:
+        report_dry_run(facts, copy, lock, dest, read_only, trimmed)
+        return 0
+    print("copying %s into %s" % (describe(facts, copy), dest))
+    os.makedirs(dest, exist_ok=True)
+    why = run_rsync(rsync_names(facts, copy, trimmed), dest)
+    if why:
+        say(why)
+        return FAILED
+    mac, problems, why = hash_both_sides(copy, dest, {"under": trimmed, "suffix": SKIP_SUFFIX} if trimmed else None)
+    if why:
+        say(why)
+        return FAILED
+    if problems:
+        for line in problems[:40]:
+            say("refused: " + line)
+        if len(problems) > 40:
+            say("refused: and %d more" % (len(problems) - 40))
+        say("refused: the copy in %s differs from the cluster; nothing was made read-only and no list was written" % dest)
+        return REFUSED
+    problems = list_conflicts(dest + ".sha256", mac["files"])
+    if problems:
+        for line in problems[:40]:
+            say("refused: " + line)
+        say("refused: %s.sha256 is left as it is, and nothing was made read-only" % dest)
+        return REFUSED
+    write_list(dest + ".sha256", mac["files"])
+    print("%d files on both sides, every SHA-256 equal; list: %s.sha256" % (len(mac["files"]), dest))
+    if spec.mode == "run":
+        print(left_line(facts, trimmed, "left"))
+    if read_only:
+        status, lines = make_read_only(lock)
+        if status is not None:
+            for line in lines:
+                say(line)
+            return status
+        print("read-only: chmod -R a-w on %d paths (%d model folders among them); no path is writable afterwards" % (
+            len(lock), len([rel for rel in lock if rel not in copy])))
+    return 0
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run", nargs="?")
+    ap.add_argument("--block")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--read-only", action="store_true")
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        return self_test()
+    if a.run is not None and a.block is not None:
+        ap.error("give a RUN or --block JOBID, not both")
+    if a.run is None and a.block is None:
+        ap.error("give a RUN (run02 to run12) or --block JOBID")
+    if a.run is not None and a.run not in RUNS:
+        ap.error("RUN must be one of %s to %s (run01 was archived separately), not %r" % (list(RUNS)[0], list(RUNS)[-1], a.run))
+    if a.block is not None and a.block not in BLOCKS:
+        ap.error("--block JOBID must be one of %s, not %r" % (", ".join(sorted(BLOCKS)), a.block))
+    return archive(run_spec(a.run) if a.run is not None else block_spec(a.block), a.dry_run, a.read_only)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# The self-test: offline. A fake cluster tree in a temporary folder, a stub ssh that runs the remote command here
+# (with the cluster's base folder mapped to the fake), a stub sacct that answers from a table, the real rsync (its
+# server side run by the stub ssh too, so the copy is real), and a HOME that is a temporary folder. The tool runs as a
+# user runs it: a subprocess, `python3 -I tools/archive_run ...`. The expectations are written down by the test, not
+# taken from the tool: which files a run archives, and what the sha256sum list must say.
+# ----------------------------------------------------------------------------------------------------------------
+
+CANARY = "CANARY-V3-CONTENT-0.31337"  # inside every fake file: it may not appear in the tool's output
+
+SSH_STUB = r'''#!/bin/sh
+# Stand-in for ssh in tools/archive_run's self-test: counts the call, checks the options and the host, then runs the
+# remote command here, with the cluster's base folder mapped to $STUB_BASE. stdin and stdout stay the caller's (rsync's
+# protocol runs over them).
+n=$(cat "$STUB_COUNT" 2>/dev/null || echo 0); n=$((n + 1)); echo "$n" > "$STUB_COUNT"
+printf '%s\n' "$*" >> "$STUB_SSH_CALLS"
+if [ "$n" = "$STUB_SSH_FAIL_AT" ]; then echo "stub ssh: Permission denied (gssapi-with-mic)." >&2; exit 255; fi
+[ "$1 $2 $3 $4 $5 $6 $7" = "-o BatchMode=yes -o ConnectTimeout=30 -o ControlPersist=no <login-host>" ] ||
+  { echo "stub ssh: unexpected arguments: $*" >&2; exit 255; }
+shift 7
+case "$*" in
+  "python3 -I -B -") LC_ALL=C sed "s#/home/USER/mismatch-lab#$STUB_BASE#g" | python3 -I -B - ;;
+  "rsync --server "*) cmd=$(printf '%s' "$*" | LC_ALL=C sed "s#/home/USER/mismatch-lab#$STUB_BASE#g"); exec sh -c "$cmd" ;;
+  *) echo "stub ssh: unexpected command: $*" >&2; exit 255 ;;
+esac
+'''
+RSYNC_STUB = r'''#!/bin/sh
+# Stand-in for rsync in the self-test: the real rsync. On the client side it records its call and can then run a hook
+# ($STUB_AFTER_RSYNC) that damages the copy; its server side (started by the stub ssh) is the real rsync untouched.
+if [ "$1" = "--server" ]; then exec "$REAL_RSYNC" "$@"; fi
+printf '%s\n' "$*" >> "$STUB_RSYNC_CALLS"
+if [ -n "$STUB_RSYNC_FAIL" ]; then echo "rsync: the stub fails, as asked" >&2; exit 23; fi
+"$REAL_RSYNC" "$@"; rc=$?
+if [ "$rc" = 0 ] && [ -n "$STUB_AFTER_RSYNC" ]; then sh -c "$STUB_AFTER_RSYNC"; fi
+exit $rc
+'''
+SACCT_STUB = r'''#!/usr/bin/env python3
+"""Stand-in for sacct in the self-test: answers -X -n -P [-S DATE] [--name=A,B] [-j 1,2] -o FIELDS from a JSON table."""
+import json, os, sys
+args, fields, names, jobs, i = sys.argv[1:], "JobID,JobName,State,ExitCode,Start,End,Elapsed", None, None, 0
+with open(os.environ["STUB_SACCT_CALLS"], "a") as calls:
+    calls.write(" ".join(args) + "\n")
+while i < len(args):
+    if args[i] == "-o":
+        fields, i = args[i + 1], i + 2
+    elif args[i] in ("-S", "-E"):
+        i += 2
+    elif args[i] == "-j":
+        jobs, i = args[i + 1].split(","), i + 2
+    elif args[i].startswith("--name="):
+        names, i = args[i][len("--name="):].split(","), i + 1
+    else:
+        i += 1
+if os.environ.get("STUB_SACCT_FAIL"):
+    sys.exit("sacct: error: slurmdbd is down (the stub fails, as asked)")
+with open(os.environ["STUB_SACCT"]) as stream:
+    rows = json.load(stream)
+for row in rows:
+    if (names is None or row["JobName"] in names) and (jobs is None or row["JobID"] in jobs):
+        print("|".join(row.get(f, "") for f in fields.split(",")))
+'''
+FIND_STUB = r'''#!/bin/sh
+# Stand-in for find in the self-test: the real one, or with $STUB_FIND_FAIL set, one that fails.
+if [ -n "$STUB_FIND_FAIL" ]; then echo "find: the stub fails, as asked" >&2; exit 1; fi
+exec /usr/bin/find "$@"
+'''
+CHMOD_STUB = r'''#!/bin/sh
+# Stand-in for chmod in the self-test: the real one, and with $STUB_KEEP_WRITABLE set, a path that stays writable.
+/bin/chmod "$@"; rc=$?
+if [ -n "$STUB_CHMOD_RC" ]; then rc=$STUB_CHMOD_RC; fi
+if [ -n "$STUB_KEEP_WRITABLE" ] && [ -e "$STUB_KEEP_WRITABLE" ]; then /bin/chmod u+w "$STUB_KEEP_WRITABLE"; fi
+exit $rc
+'''
+
+
+def sha256_of(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def tree(root):
+    """{relative path: (kind, mode, size)} of everything under root: a snapshot, to show that nothing changed."""
+    found = {}
+    for folder, dirs, files in os.walk(root):
+        for name in dirs + files:
+            path = os.path.join(folder, name)
+            info = os.lstat(path)
+            found[os.path.relpath(path, root)] = ("d" if stat.S_ISDIR(info.st_mode) else "f", stat.S_IMODE(info.st_mode),
+                                                  0 if stat.S_ISDIR(info.st_mode) else info.st_size)
+    return found
+
+
+LEAKS = []  # runs of the tool whose output carried the content of a file
+
+
+class Cluster(object):
+    """A fake cluster tree. `files` records every regular file put there (relative path -> bytes), the ground truth."""
+
+    def __init__(self, base):
+        self.base, self.files, self.sacct = base, {}, []
+        os.makedirs(base)
+
+    def put(self, rel, text=None):
+        path = os.path.join(self.base, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        data = ("%s %s\n" % (CANARY, rel) if text is None else text).encode()
+        with open(path, "wb") as stream:
+            stream.write(data)
+        self.files[rel] = data
+
+    def job(self, job, name, state="COMPLETED", exit_code="0:0", started=True, start=None, elapsed=None):
+        """A sacct row. A job cancelled before it started: Start is Unknown, or (as Slurm records a job cancelled while
+        pending) equal to End; Elapsed is 00:00:00 either way, as it is for a listing job that ran for under a second."""
+        end = "2026-11-22T09:00:00" if started else "2026-10-29T10:00:00"
+        self.sacct.append({"JobID": job, "JobName": name, "State": state, "ExitCode": exit_code,
+                           "Start": start or ("2026-11-22T08:00:00" if started else end), "End": end,
+                           "Elapsed": elapsed or ("01:00:00" if started else "00:00:00")})
+
+
+# D25's order, written out by the test from the issue (not taken from the tool): run -> arm code, seed, block job.
+TEST_RUNS = collections.OrderedDict([
+    ("run02", ("S2C0", "11", "3743529")), ("run03", ("S0C0", "11", "3743529")), ("run04", ("S0T0", "11", "3743529")),
+    ("run05", ("S2C1", "12", "3743530")), ("run06", ("S0C0", "12", "3743530")), ("run07", ("S2C0", "12", "3743530")),
+    ("run08", ("S0T0", "12", "3743530")), ("run09", ("S0T0", "13", "3743531")), ("run10", ("S2C0", "13", "3743531")),
+    ("run11", ("S0C0", "13", "3743531")), ("run12", ("S2C1", "13", "3743531"))])
+TEST_LETTERS = {"S2C1": "c", "S0C0": "a", "S2C0": "b", "S0T0": "at"}
+TEST_BLOCKS = {"3743529": 1, "3743530": 2, "3743531": 3}
+
+
+# One run of the fake: run02 = arm S2C0 (letter b), seed 11, block job 3743529 (block 1), as in the real records.
+F_RUN, F_ARM, F_SEED, F_BLOCK, F_K, F_LETTER = "run02", "S2C0", "11", "3743529", 1, "b"
+F_RUN_NAME = "%s-s%s-b8192-v3" % (F_ARM, F_SEED)
+F_FOLLOW = {"e4k": ("3691649", "results/baseline-v3-S2C0-s11-math5000-%s"),
+            "p4k": ("3691650", "results/pass-rate-p-v3-S2C0-s11-%s"),
+            "f8": ("3691651", "results/phase1/p1v3-s2c0-s11-int8kv-%s"),
+            "f16": ("3691652", "results/phase1/p1v3-s2c0-s11-bf16-triton-%s"),
+            "listing": ("3691653", None)}
+F_OLD = {"e4k": "3690756", "p4k": "3690757", "f8": "3690758", "f16": "3690759", "listing": "3690760"}  # cancelled 29 Oct
+F_SCORE44, F_SCORE22 = "3743879", "3743882"
+# The .parquet files of a TK-57 scoring folder stay on the cluster (our amendment of 23 Nov). The test plants some in
+# each scoring folder and knows how many there are, and how many bytes, without asking the tool: path under the folder -> size.
+F_PARQUET44 = {"int8/untrained_int8/rollouts-0000.parquet": 1200, "bf16/rollouts-0001.parquet": 2300}  # step 44: COMPLETED
+F_PARQUET22 = {"part-0.parquet": 700}  # step 22: pending until a test completes the job
+
+
+def make_cluster(base, score22="PENDING", block_state="RUNNING"):
+    """The fake tree of run02, and the files that a correct archive of it holds (cluster.archived)."""
+    c = Cluster(base)
+    archived = set()
+
+    def put(rel, text=None):
+        c.put(rel, text)
+        archived.add(rel)
+
+    # the block: its steps.tsv has this run's rows and its neighbours'
+    c.put("results/tk56-block1-%s/steps.tsv" % F_BLOCK, "step\tstart\tend\texit_code\n"
+          "train-%s\t2026-11-21T08:46:13Z\t2026-11-21T16:11:34Z\t0\ncopy-%s\t2026-11-21T16:11:34Z\t2026-11-21T16:15:10Z\t0\n"
+          "train-S0C0-s11-b8192-v3\t2026-11-21T16:15:11Z\t2026-11-22T00:02:54Z\t0\n" % (F_RUN_NAME, F_RUN_NAME))
+    c.put("results/tk56-block1-%s.out" % F_BLOCK)
+    c.job(F_BLOCK, "tk56-block1", block_state)
+    # the run (a .parquet file in the training or a follow-up folder is copied like any other: only the scoring folders differ)
+    for name in ("manifest.json", "train.log", "metrics-%s.jsonl" % F_BLOCK, "rollout/step1.jsonl", "rollout/dump.parquet"):
+        put("results/run-arm-%s-%s/%s" % (F_RUN_NAME, F_BLOCK, name))
+    for name in ("copy.log", "record.json"):
+        put("results/tk56-copy-%s-%s-s%s/%s" % (F_BLOCK, F_ARM, F_SEED, name))
+    for step in ("22", "44"):
+        put("models/v3-%s-s%s-step%s.sha256" % (F_ARM, F_SEED, step))
+        c.put("models/v3-%s-s%s-step%s/model.safetensors" % (F_ARM, F_SEED, step))  # locked, never copied
+        c.put("models/v3-%s-s%s-step%s/config.json" % (F_ARM, F_SEED, step))
+    for kind, (job, template) in sorted(F_FOLLOW.items()):
+        if kind == "listing":  # it ran for under a second: Start equals End, Elapsed is 00:00:00, and it has a log
+            c.job(job, "tk56-%s-s%s-%s" % (F_LETTER, F_SEED, kind), start="2026-11-22T08:00:00", elapsed="00:00:00")
+        else:
+            c.job(job, "tk56-%s-s%s-%s" % (F_LETTER, F_SEED, kind))
+        put("results/tk56-%s-s%s-%s-%s.out" % (F_LETTER, F_SEED, kind, job))
+        if template:
+            for name in ("submission_manifest.json", "end_time.txt", "samples.parquet"):
+                put(template % job + "/" + name)
+        # the instance of the 28 Oct chain, cancelled before it started: a folder from submission, no log
+        c.job(F_OLD[kind], "tk56-%s-s%s-%s" % (F_LETTER, F_SEED, kind), "CANCELLED by 1234", "0:0", started=False,
+              start="Unknown" if kind in ("e4k", "p4k") else None)
+        if template:
+            c.put(template % F_OLD[kind] + "/submission_manifest.json")
+    # a neighbour run of the same block, which this archive must not touch
+    c.put("results/run-arm-S0C0-s11-b8192-v3-%s/manifest.json" % F_BLOCK)
+    c.job("3691654", "tk56-a-s11-e4k")
+    c.put("results/baseline-v3-S0C0-s11-math5000-3691654/submission_manifest.json")
+    c.put("models/v3-S0C0-s11-step44.sha256")
+    # TK-57 scoring: step 44 done, step 22 as asked. Every scoring folder holds .parquet files (c.parquet: those of the
+    # finished jobs, which the tool leaves on the cluster and counts; c.pending_parquet: those of a job that has not finished,
+    # which it neither archives nor counts) and some names that only look like them, which are copied.
+    c.parquet, c.pending_parquet = {}, {}
+    for step, job, state in (("44", F_SCORE44, "COMPLETED"), ("22", F_SCORE22, score22)):
+        c.job(job, "tk57-b11-s%s" % step, state, "0:0", started=state != "PENDING")
+        folder = "results/tk57-v3-%s-s%s-step%s-%s" % (F_ARM, F_SEED, step, job)
+        rel_log = "results/tk57-%s.out" % job
+        if state == "COMPLETED":
+            put(folder + "/corpus.json")
+            put(folder + "/corpus_sha256.txt")
+            put(folder + "/int8/untrained_int8/per_prompt.json")
+            put(folder + "/parquet_index.txt")
+            put(folder + "/part-0.parquet.json")
+            put(rel_log)
+        else:
+            c.put(folder + "/submission_manifest.json")
+        for name, size in (F_PARQUET44 if step == "44" else F_PARQUET22).items():
+            c.put(folder + "/" + name, "p" * size)  # not in `archived`: it stays on the cluster
+            (c.parquet if state == "COMPLETED" else c.pending_parquet)[folder + "/" + name] = size
+    c.archived = archived
+    c.outside_parquet = sorted(rel for rel in archived if rel.endswith(".parquet"))  # the training and follow-up folders'
+    return c
+
+
+def make_generic_cluster(base, run):
+    """What a dry run of `run` needs, built from the test's own table: the paths it must list are in cluster.listed."""
+    arm, seed, block = TEST_RUNS[run]
+    letter, k, index = TEST_LETTERS[arm], TEST_BLOCKS[block], list(TEST_RUNS).index(run)
+    name = "%s-s%s-b8192-v3" % (arm, seed)
+    c = Cluster(base)
+    c.put("results/tk56-block%d-%s/steps.tsv" % (k, block), "step\tstart\tend\texit_code\ntrain-%s\ta\tb\t0\ncopy-%s\ta\tb\t0\n" % (name, name))
+    c.listed = []
+    for rel in ("results/run-arm-%s-%s" % (name, block), "results/tk56-copy-%s-%s-s%s" % (block, arm, seed)):
+        c.put(rel + "/file.txt")
+        c.listed.append(rel)
+    for step in ("22", "44"):
+        c.put("models/v3-%s-s%s-step%s.sha256" % (arm, seed, step))
+        c.put("models/v3-%s-s%s-step%s/model.safetensors" % (arm, seed, step))
+        c.listed += ["models/v3-%s-s%s-step%s.sha256" % (arm, seed, step), "models/v3-%s-s%s-step%s" % (arm, seed, step)]
+    folders = {"e4k": "results/baseline-v3-%s-s%s-math5000-%%s" % (arm, seed), "p4k": "results/pass-rate-p-v3-%s-s%s-%%s" % (arm, seed),
+               "f8": "results/phase1/p1v3-%s-s%s-int8kv-%%s" % (arm.lower(), seed),
+               "f16": "results/phase1/p1v3-%s-s%s-bf16-triton-%%s" % (arm.lower(), seed), "listing": None}
+    for n, kind in enumerate(("e4k", "p4k", "f8", "f16", "listing")):
+        job = str(3700000 + 10 * index + n)
+        c.job(job, "tk56-%s-s%s-%s" % (letter, seed, kind))
+        log = "results/tk56-%s-s%s-%s-%s.out" % (letter, seed, kind, job)
+        c.put(log)
+        c.listed.append(log)
+        if folders[kind]:
+            c.put(folders[kind] % job + "/submission_manifest.json")
+            c.listed.append(folders[kind] % job)
+    return c
+
+
+class Harness(object):
+    """One scenario: a fake cluster, a HOME, the stubs, and a way to run the tool."""
+
+    def __init__(self, work, cluster_kwargs=None, factory=None):
+        self.work = work
+        self.bin = os.path.join(work, "bin")
+        self.home = os.path.join(work, "home")
+        self.v3 = os.path.join(self.home, "Projects", "mismatch-lab-results", "v3")
+        os.makedirs(self.bin)
+        os.makedirs(self.home)
+        for name, text in (("ssh", SSH_STUB), ("rsync", RSYNC_STUB), ("sacct", SACCT_STUB), ("chmod", CHMOD_STUB),
+                           ("find", FIND_STUB)):
+            path = os.path.join(self.bin, name)
+            with open(path, "w") as stream:
+                stream.write(text)
+            os.chmod(path, 0o755)
+        self.cluster = (factory or make_cluster)(os.path.join(work, "cluster"), **(cluster_kwargs or {}))
+        self.write_sacct()
+        self.env_extra = {}
+        self.index = 0  # which run of the tool this scenario is at: each has its own call logs
+
+    def write_sacct(self):
+        with open(os.path.join(self.work, "sacct.json"), "w") as stream:
+            json.dump(self.cluster.sacct, stream)
+
+    def log(self, name):
+        """The lines the stubs recorded in the last run of the tool (name: ssh-calls or rsync-calls)."""
+        path = os.path.join(self.work, "%s.%d" % (name, self.index))
+        if not os.path.exists(path):
+            return []
+        with open(path) as stream:
+            return [line.rstrip("\n") for line in stream]
+
+    def run(self, *args, **env):
+        self.index += 1
+        real_rsync = shutil.which("rsync")
+        logs = dict((key, os.path.join(self.work, "%s.%d" % (name, self.index))) for key, name in (
+            ("STUB_COUNT", "ssh-count"), ("STUB_SSH_CALLS", "ssh-calls"), ("STUB_RSYNC_CALLS", "rsync-calls"),
+            ("STUB_SACCT_CALLS", "sacct-calls")))
+        environment = dict(os.environ, PATH=self.bin + os.pathsep + os.environ["PATH"], HOME=self.home,
+                           STUB_BASE=self.cluster.base, STUB_SACCT=os.path.join(self.work, "sacct.json"),
+                           REAL_RSYNC=real_rsync or "rsync", STUB_DEST=self.dest, **logs)
+        environment.update(self.env_extra)
+        environment.update(env)
+        done = subprocess.run([sys.executable, "-I", TOOL] + list(args), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              universal_newlines=True, env=environment, timeout=600)
+        if CANARY in done.stdout + done.stderr:
+            LEAKS.append(" ".join(args))
+        return done.returncode, done.stdout, done.stderr
+
+    @property
+    def dest(self):
+        return os.path.join(self.v3, "%s-%s-s%s" % (F_RUN, F_ARM, F_SEED))
+
+    @property
+    def sha_list(self):
+        return self.dest + ".sha256"
+
+    @property
+    def block_dest(self):
+        return os.path.join(self.v3, "block%d-%s" % (F_K, F_BLOCK))
+
+
+def expected_list(cluster, rels):
+    """The sha256sum-format lines of the files `rels`, sorted as LC_ALL=C sorts: by byte, paths relative to BASE."""
+    return ["%s  %s" % (sha256_of(cluster.files[rel]), rel) for rel in sorted(rels, key=lambda r: r.encode())]
+
+
+def self_test():
+    if shutil.which("rsync") is None:  # the stub rsync would call itself: say so instead
+        print("SELF_TEST_FAILED rsync is not installed, and this self-test copies with the real rsync")
+        return 1
+    failures, cases = [], [0]
+
+    def expect(case, condition, detail=""):
+        cases[0] += 1
+        if not condition:
+            failures.append("%s: %s" % (case, detail))
+
+    with tempfile.TemporaryDirectory(prefix="archive_run-") as tmp:
+        n = [0]
+
+        def fresh(**kwargs):
+            n[0] += 1
+            return Harness(os.path.join(tmp, "case%02d" % n[0]), kwargs)
+
+        # 1. The success path without --read-only: three ssh calls (list and check, rsync, hash), the run's files on
+        # the Mac and nothing else, the sha256sum list next to the folder, the cluster untouched.
+        h = fresh()
+        before = tree(h.cluster.base)
+        status, out, err = h.run(F_RUN)
+        expect("success: exit 0", status == 0, "exit %s\n%s%s" % (status, out, err))
+        copied = set()
+        for folder, dirs, files in os.walk(h.dest):
+            copied.update(os.path.relpath(os.path.join(folder, f), h.dest) for f in files)
+        expect("success: the Mac folder holds the run's files and nothing else", copied == h.cluster.archived,
+               "missing %s; extra %s" % (sorted(h.cluster.archived - copied)[:5], sorted(copied - h.cluster.archived)[:5]))
+        same = all(open(os.path.join(h.dest, rel), "rb").read() == h.cluster.files[rel] for rel in copied & h.cluster.archived)
+        expect("success: every copied file has the cluster's bytes", same)
+        listing = open(h.sha_list).read().splitlines() if os.path.exists(h.sha_list) else None
+        expect("success: the sha256sum list is next to the folder, sorted, relative to BASE",
+               listing == expected_list(h.cluster, h.cluster.archived), "list: %s" % (listing or [])[:3])
+        expect("success: the cluster is untouched without --read-only", tree(h.cluster.base) == before)
+        expect("success: three ssh calls", len(h.log("ssh-calls")) == 3, "calls: %s" % h.log("ssh-calls"))
+        expect("success: no file content in the output", CANARY not in out + err)
+
+        # The TK-57 scoring folders are copied without their .parquet files (our amendment of 23 Nov): those stay on
+        # the cluster, are not on the list and are counted in the output; a .parquet file anywhere else is copied as before.
+        parquet_left = "%d .parquet files, %d bytes" % (len(F_PARQUET44), sum(F_PARQUET44.values()))
+        on_mac = sorted(rel for rel in copied if rel.endswith(".parquet"))
+        expect("success: the .parquet files outside the scoring folders are copied, those in them are not",
+               len(h.cluster.outside_parquet) == 5 and on_mac == h.cluster.outside_parquet and len(h.cluster.parquet) == 2
+               and not any(rel in copied for rel in h.cluster.parquet), "on the Mac: %s" % on_mac)
+        expect("success: the names that only look like .parquet files are copied",
+               all(os.path.exists(os.path.join(h.dest, "results/tk57-v3-%s-s%s-step44-%s" % (F_ARM, F_SEED, F_SCORE44), name))
+                   for name in ("parquet_index.txt", "part-0.parquet.json")))
+        expect("success: no .parquet file of a scoring folder is on the sha256sum list",
+               not any("/tk57-v3-" in line and line.endswith(".parquet") for line in listing or []), "list: %s" % (listing or [])[:3])
+        expect("success: the output says how many .parquet files, and how many bytes, stayed on the cluster (a pending job's not counted)",
+               parquet_left in out, "wanted %r in:\n%s" % (parquet_left, out))
+
+        # 2. Refusals: exit 1, nothing copied (no folder, no list on the Mac), the cluster untouched, one ssh call (the
+        # list and check), and the message names the problem.
+        def away(rel):
+            return lambda h: os.rename(os.path.join(h.cluster.base, rel), os.path.join(h.cluster.base, rel) + ".moved")
+
+        def sacct_edit(change):
+            def tweak(h):
+                change(h.cluster.sacct)
+                h.write_sacct()
+            return tweak
+
+        def state_of(job, state):
+            return sacct_edit(lambda rows: [r.update(State=state) for r in rows if r["JobID"] == job])
+
+        def refused(case, tweak, *needles, **kw):
+            h = fresh(**kw.get("cluster", {}))
+            tweak(h)
+            before = tree(h.cluster.base)
+            args = kw.get("args", (F_RUN,))
+            status, out, err = h.run(*args)
+            missing = [w for w in needles if w not in err]
+            expect(case, status == kw.get("status", 1) and not missing and not os.path.exists(h.dest)
+                   and not os.path.exists(h.sha_list) and tree(h.cluster.base) == before
+                   and len(h.log("ssh-calls")) <= 1 and not h.log("rsync-calls") and CANARY not in out + err,
+                   "exit %s, not named: %s, Mac folder: %s, ssh calls: %d\n%s%s" % (
+                       status, missing, os.path.exists(h.dest), len(h.log("ssh-calls")), out, err))
+            if status == kw.get("status", 1) and not missing:
+                shown = err.strip().splitlines()  # a usage error says what is wrong on its last line, after argparse's usage
+                print("self-test %s: %s" % (case, shown[-1 if status == 2 else 0][:170]))
+
+        run_dir = "results/run-arm-%s-%s" % (F_RUN_NAME, F_BLOCK)
+        folder44 = "results/tk57-v3-%s-s%s-step44-%s" % (F_ARM, F_SEED, F_SCORE44)
+        refused("a missing training folder", away(run_dir), "refused", run_dir, "does not exist")
+        refused("a missing copy folder", away("results/tk56-copy-%s-%s-s%s" % (F_BLOCK, F_ARM, F_SEED)), "refused",
+                "tk56-copy-%s" % F_BLOCK, "does not exist")
+        refused("a missing sidecar", away("models/v3-%s-s%s-step22.sha256" % (F_ARM, F_SEED)), "refused", "step22.sha256")
+        refused("a missing model folder", away("models/v3-%s-s%s-step44" % (F_ARM, F_SEED)), "refused", "step44", "does not exist")
+        refused("a follow-up folder that is missing", away("results/baseline-v3-S2C0-s11-math5000-3691649"), "refused",
+                "e4k", "3691649", "folder")
+        refused("a follow-up log that is missing", away("results/tk56-b-s11-f8-3691651.out"), "refused", "f8", "3691651.out")
+        refused("a follow-up that did not complete", state_of("3691650", "FAILED"), "refused", "p4k", "3691650", "FAILED")
+        refused("a follow-up still running", state_of("3691652", "RUNNING"), "refused", "f16 3691652 is still RUNNING")
+        refused("a follow-up still pending", state_of("3691651", "PENDING"), "refused", "f8 3691651 is still PENDING")
+        refused("an older instance still running while the latest one completed", state_of("3690756", "RUNNING"), "refused",
+                "e4k 3690756 is still RUNNING")
+        def drop_jobs(name):
+            def change(rows):
+                rows[:] = [r for r in rows if r["JobName"] != name]
+            return sacct_edit(change)
+
+        refused("no job at all of one kind", drop_jobs("tk56-b-s11-listing"), "refused", "listing", "no job")
+        refused("steps.tsv with a non-zero exit code", lambda h: h.cluster.put(
+            "results/tk56-block1-%s/steps.tsv" % F_BLOCK, "step\tstart\tend\texit_code\ntrain-%s\ta\tb\t0\ncopy-%s\ta\tb\t1\n" % (
+                F_RUN_NAME, F_RUN_NAME)), "refused", "steps.tsv", "copy-%s" % F_RUN_NAME, "exit code")
+        refused("steps.tsv without the run's copy row", lambda h: h.cluster.put(
+            "results/tk56-block1-%s/steps.tsv" % F_BLOCK, "step\tstart\tend\texit_code\ntrain-%s\ta\tb\t0\n" % F_RUN_NAME),
+            "refused", "steps.tsv", "copy-%s" % F_RUN_NAME)
+        refused("no steps.tsv", away("results/tk56-block1-%s/steps.tsv" % F_BLOCK), "refused", "steps.tsv", "does not exist")
+        refused("a completed scoring job without its log", away("results/tk57-%s.out" % F_SCORE44), "refused",
+                "tk57-%s.out" % F_SCORE44)
+        refused("a symlink in an archived folder", lambda h: os.symlink(
+            "train.log", os.path.join(h.cluster.base, run_dir, "link-to-log")), "refused", "link-to-log", "symlink")
+        refused("a symlink in a scoring folder, even one named like a .parquet file", lambda h: os.symlink(
+            "corpus.json", os.path.join(h.cluster.base, folder44, "link.parquet")), "refused", "link.parquet", "symlink")
+        refused("an unknown run", lambda h: None, "run13", args=("run13",), status=2)
+        refused("run 1 is not in the table (it was archived separately)", lambda h: None, "run01", args=("run01",), status=2)
+        refused("no run and no --block", lambda h: None, "RUN", args=(), status=2)
+        refused("a run and --block together", lambda h: None, "not both", args=(F_RUN, "--block", F_BLOCK), status=2)
+
+        # 3. The copy is compared with the cluster by name and SHA-256 on both sides. A difference refuses, prints only
+        # the differing names, writes no list and, even with --read-only, makes nothing read-only.
+        train_log = "results/run-arm-%s-%s/train.log" % (F_RUN_NAME, F_BLOCK)
+
+        def damaged(case, hook, *needles, **kw):
+            h = fresh()
+            before = tree(h.cluster.base)
+            status, out, err = h.run(F_RUN, "--read-only", STUB_AFTER_RSYNC=hook.replace("DEST", h.dest))
+            names_only = not any(sha256_of(h.cluster.files[r]) in out + err for r in h.cluster.files)
+            missing = [w for w in needles if w not in err]
+            expect(case, status == 1 and not missing and names_only and not os.path.exists(h.sha_list)
+                   and tree(h.cluster.base) == before and len(h.log("ssh-calls")) == 3,
+                   "exit %s, not named: %s, only names: %s, list written: %s, ssh calls: %d\n%s%s" % (
+                       status, missing, names_only, os.path.exists(h.sha_list), len(h.log("ssh-calls")), out, err))
+            if status == 1 and not missing:
+                print("self-test %s: %s" % (case, " | ".join(l.strip() for l in err.strip().splitlines()[:2])[:200]))
+
+        damaged("a digest that differs (no chmod after it)", 'echo changed >> "DEST/%s"' % train_log, "refused", "differs", train_log)
+        damaged("a file missing on the Mac (name mismatch)", 'mv "DEST/%s" "DEST/%s.moved"' % (train_log, train_log), "refused",
+                "only on the cluster", train_log)
+        damaged("a file only on the Mac (name mismatch)", 'echo extra > "DEST/results/run-arm-%s-%s/extra.txt"' % (
+            F_RUN_NAME, F_BLOCK), "refused", "only on the Mac", "extra.txt")
+        damaged("a whole folder missing on the Mac", 'mv "DEST/models" "DEST/models.moved"', "refused", "only on the cluster",
+                "models/v3-%s-s%s-step22.sha256" % (F_ARM, F_SEED))
+        damaged("a symlink named like a .parquet file in the copy of a scoring folder", 'ln -s corpus.json "DEST/%s/link.parquet"' % folder44,
+                "refused", "symlink or special file on the Mac", "link.parquet")
+        damaged("a file of a scoring folder that is missing on the Mac", 'mv "DEST/%s/corpus.json" "DEST/%s/corpus.json.moved"' % (
+            folder44, folder44), "refused", "only on the cluster", folder44 + "/corpus.json")
+
+        # 4. --read-only, only after the comparison passed: every listed path loses its write bits (the model folders
+        # too, which are not copied); nothing else does; the re-run is safe and takes what is new.
+        def writable(base, rels):
+            found = []
+            for rel in rels:
+                top = os.path.join(base, rel)
+                entries = [top]
+                if os.path.isdir(top):
+                    for folder, dirs, files in os.walk(top):
+                        entries += [os.path.join(folder, name) for name in dirs + files]
+                found += [os.path.relpath(e, base) for e in entries if os.lstat(e).st_mode & 0o222]
+            return sorted(found)
+
+        def tops(h, step22=False):
+            """The top-level paths that an archive of run02 makes read-only."""
+            rels = [run_dir, "results/tk56-copy-%s-%s-s%s" % (F_BLOCK, F_ARM, F_SEED)]
+            rels += ["models/v3-%s-s%s-step%s%s" % (F_ARM, F_SEED, s, x) for s in ("22", "44") for x in (".sha256", "")]
+            for kind, (job, template) in sorted(F_FOLLOW.items()):
+                rels += ["results/tk56-%s-s%s-%s-%s.out" % (F_LETTER, F_SEED, kind, job)] + ([template % job] if template else [])
+            rels += ["results/tk57-v3-%s-s%s-step44-%s" % (F_ARM, F_SEED, F_SCORE44), "results/tk57-%s.out" % F_SCORE44]
+            if step22:
+                rels += ["results/tk57-v3-%s-s%s-step22-%s" % (F_ARM, F_SEED, F_SCORE22), "results/tk57-%s.out" % F_SCORE22]
+            return rels
+        untouched = [("results/run-arm-S0C0-s11-b8192-v3-%s" % F_BLOCK), "results/tk56-block1-%s" % F_BLOCK,
+                     "results/tk56-block1-%s.out" % F_BLOCK, "models/v3-S0C0-s11-step44.sha256",
+                     "results/baseline-v3-S0C0-s11-math5000-3691654", "results/tk57-v3-%s-s%s-step22-%s" % (F_ARM, F_SEED, F_SCORE22),
+                     "results/baseline-v3-S2C0-s11-math5000-3690756"]
+        h = fresh()
+        status, out, err = h.run(F_RUN, "--read-only")
+        left = writable(h.cluster.base, tops(h))
+        expect("--read-only: exit 0, four ssh calls, every listed path (model folders too) is read-only",
+               status == 0 and not left and len(h.log("ssh-calls")) == 4, "exit %s, still writable: %s, ssh calls %d\n%s%s" % (
+                   status, left[:5], len(h.log("ssh-calls")), out, err))
+        still = [rel for rel in untouched if not writable(h.cluster.base, [rel])]
+        expect("--read-only: nothing else is made read-only (a neighbour run, the block, a pending job, an old instance)",
+               not still, "now read-only: %s" % still)
+        stays = writable(h.cluster.base, sorted(h.cluster.parquet))
+        expect("--read-only: the .parquet files of the scoring folders, which stay on the cluster, are read-only too",
+               len(h.cluster.parquet) == 2 and not stays, "still writable: %s" % stays)
+        expect("--read-only: the archive on the Mac and its list are as without it", os.path.exists(h.sha_list) and open(
+            h.sha_list).read().splitlines() == expected_list(h.cluster, h.cluster.archived))
+        first_list = open(h.sha_list).read()
+
+        # the re-run is safe: nothing new is copied, everything is hashed and made read-only again
+        status, out, err = h.run(F_RUN, "--read-only")
+        expect("re-run after --read-only: exit 0, the same list, still read-only", status == 0 and open(h.sha_list).read() == first_list
+               and not writable(h.cluster.base, tops(h)), "exit %s\n%s%s" % (status, out, err))
+        # and it takes what is new: the step-22 scoring job completes, with its folder (already there, never locked) and log
+        folder22 = "results/tk57-v3-%s-s%s-step22-%s" % (F_ARM, F_SEED, F_SCORE22)
+        h.cluster.put(folder22 + "/corpus.json")
+        h.cluster.put("results/tk57-%s.out" % F_SCORE22)
+        for row in h.cluster.sacct:
+            if row["JobID"] == F_SCORE22:
+                row.update(State="COMPLETED", Start="2026-11-22T10:00:00")
+        h.write_sacct()
+        status, out, err = h.run(F_RUN, "--read-only")
+        grown = open(h.sha_list).read().splitlines()
+        expect("re-run with a newly completed scoring job: it is copied, listed and made read-only, and the old files keep their digests",
+               status == 0 and os.path.exists(os.path.join(h.dest, folder22, "corpus.json")) and not writable(
+                   h.cluster.base, tops(h, step22=True)) and set(first_list.splitlines()) <= set(grown),
+               "exit %s, list grew: %s, writable: %s\n%s%s" % (status, len(grown) - len(first_list.splitlines()),
+                                                              writable(h.cluster.base, tops(h, step22=True))[:3], out, err))
+        both_left = "%d .parquet files, %d bytes" % (len(F_PARQUET44) + len(F_PARQUET22), sum(F_PARQUET44.values()) + sum(F_PARQUET22.values()))
+        expect("re-run with a newly completed scoring job: its .parquet file stays on the cluster, is counted now, and is read-only",
+               both_left in out and not os.path.exists(os.path.join(h.dest, folder22, "part-0.parquet"))
+               and not any(line.endswith(".parquet") and "step22" in line for line in grown)
+               and not writable(h.cluster.base, [folder22 + "/part-0.parquet"]), "wanted %r in:\n%s" % (both_left, out))
+
+        # something that stays writable after chmod is found by `find -perm /222` and refused
+        h = fresh()
+        stays = os.path.join(h.cluster.base, run_dir, "train.log")
+        status, out, err = h.run(F_RUN, "--read-only", STUB_KEEP_WRITABLE=stays)
+        expect("--read-only: a path that is still writable after chmod is refused, by name", status == 1 and "still writable" in err
+               and "train.log" in err, "exit %s\n%s%s" % (status, out, err))
+
+        # a find that fails is not "nothing is writable": the check could not be made, so it refuses
+        h = fresh()
+        status, out, err = h.run(F_RUN, "--read-only", STUB_FIND_FAIL="1")
+        expect("--read-only: a failing find is refused, not taken for 'nothing writable'", status == 1 and "find" in err
+               and "read-only:" not in out, "exit %s\n%s%s" % (status, out, err))
+
+        # 4c. In a scoring folder a .parquet file is ignored on both sides, and nothing else is: a stray .parquet file on the
+        # Mac (an earlier copy made another way, say) is no difference and is not listed; a stray file of another name is a difference.
+        h = fresh()
+        stray = os.path.join(h.dest, folder44, "from-an-earlier-copy.parquet")
+        os.makedirs(os.path.dirname(stray))
+        with open(stray, "w") as stream:
+            stream.write("x")
+        status, out, err = h.run(F_RUN)
+        listed = open(h.sha_list).read().splitlines() if os.path.exists(h.sha_list) else []
+        expect("a stray .parquet file on the Mac, in a scoring folder, is ignored: no difference, and not on the list",
+               status == 0 and listed == expected_list(h.cluster, h.cluster.archived) and os.path.exists(stray),
+               "exit %s, listed %d\n%s%s" % (status, len(listed), out, err))
+        h = fresh()
+        stray = os.path.join(h.dest, folder44, "extra.txt")
+        os.makedirs(os.path.dirname(stray))
+        with open(stray, "w") as stream:
+            stream.write("x")
+        status, out, err = h.run(F_RUN, "--read-only")
+        expect("a stray file of another name in a scoring folder on the Mac is a difference", status == 1
+               and "only on the Mac: " + folder44 + "/extra.txt" in err and not os.path.exists(h.sha_list)
+               and len(writable(h.cluster.base, tops(h))) > 0, "exit %s\n%s%s" % (status, out, err))
+        # a scoring folder that holds nothing but .parquet files: nothing of it is copied, and the run passes all the same
+        h = fresh()
+        bare = sorted(rel for rel in h.cluster.archived if rel.startswith(folder44 + "/"))
+        for rel in bare:
+            os.remove(os.path.join(h.cluster.base, rel))
+        status, out, err = h.run(F_RUN, "--read-only")
+        listed = open(h.sha_list).read().splitlines() if os.path.exists(h.sha_list) else []
+        expect("a scoring folder with nothing but .parquet files: nothing of it is copied, the run passes, the files are counted and locked",
+               len(bare) == 5 and status == 0 and not os.path.exists(os.path.join(h.dest, folder44))
+               and listed == expected_list(h.cluster, h.cluster.archived - set(bare)) and parquet_left in out
+               and not writable(h.cluster.base, [folder44]), "exit %s, bare %d, listed %d\n%s%s" % (status, len(bare), len(listed), out, err))
+
+        # one .parquet file is counted as "1 .parquet file", with its own bytes
+        h = fresh()
+        os.remove(os.path.join(h.cluster.base, sorted(h.cluster.parquet)[0]))  # the 2300-byte one under bf16/
+        status, out, err = h.run(F_RUN, "--dry-run")
+        expect("a single .parquet file is counted in the singular, with its bytes", status == 0 and "1 .parquet file, 1200 bytes" in out
+               and "1 .parquet files" not in out, "exit %s\n%s%s" % (status, out, err))
+
+        # 4b. A cancelled job is "never started" only if it has no log (Slurm writes the log when the job starts; sacct's Start
+        # is Unknown or the cancel time, and a job that ran for under a second also shows 00:00:00): one with a log is kept
+        h = fresh()
+        h.cluster.put("results/tk56-b-s11-f8-3690758.out")
+        both = h.cluster.archived | set(["results/tk56-b-s11-f8-3690758.out", "results/phase1/p1v3-s2c0-s11-int8kv-3690758/submission_manifest.json"])
+        status, out, err = h.run(F_RUN)
+        listed = open(h.sha_list).read().splitlines() if os.path.exists(h.sha_list) else []
+        expect("a cancelled job that has a log did run: its folder and log are archived",
+               status == 0 and listed == expected_list(h.cluster, both) and "3690758: never started" not in out,
+               "exit %s, listed %d of %d\n%s%s" % (status, len(listed), len(both), out, err))
+        refused("a cancelled job that has a log but no folder is refused like any job that ran",
+                lambda h: (h.cluster.put("results/tk56-b-s11-f8-3690758.out"), away("results/phase1/p1v3-s2c0-s11-int8kv-3690758")(h)),
+                "refused", "f8", "3690758", "folder")
+
+        # 5a. A P4k rerun: the failed original and the rerun keep their name, so both instances are archived (and locked)
+        h = fresh()
+        for row in h.cluster.sacct:
+            if row["JobID"] == "3691650":
+                row.update(State="FAILED", ExitCode="1:0")
+        h.cluster.job("3743903", "tk56-b-s11-p4k")
+        original, rerun = "results/pass-rate-p-v3-S2C0-s11-3691650", "results/pass-rate-p-v3-S2C0-s11-3743903"
+        h.cluster.put(rerun + "/submission_manifest.json")
+        h.cluster.put(rerun + "/summary.json")
+        h.cluster.put("results/tk56-b-s11-p4k-3743903.out")
+        h.write_sacct()
+        both = h.cluster.archived | set([rerun + "/submission_manifest.json", rerun + "/summary.json", "results/tk56-b-s11-p4k-3743903.out"])
+        status, out, err = h.run(F_RUN, "--read-only")
+        listed = open(h.sha_list).read().splitlines() if os.path.exists(h.sha_list) else []
+        expect("a P4k rerun: both instances are copied, listed and made read-only",
+               status == 0 and listed == expected_list(h.cluster, both) and os.path.exists(os.path.join(h.dest, original)) and
+               not writable(h.cluster.base, [original, rerun, "results/tk56-b-s11-p4k-3743903.out", "results/tk56-b-s11-p4k-3691650.out"]),
+               "exit %s, listed %d of %d\n%s%s" % (status, len(listed), len(both), out, err))
+        # ... but the latest instance has to be the one that completed: a failed rerun is refused
+        h = fresh()
+        h.cluster.job("3743903", "tk56-b-s11-p4k", "FAILED", "1:0")
+        h.cluster.put(rerun + "/submission_manifest.json")
+        h.cluster.put("results/tk56-b-s11-p4k-3743903.out")
+        h.write_sacct()
+        status, out, err = h.run(F_RUN)
+        expect("a P4k rerun that failed: the latest instance decides, so it is refused", status == 1 and "p4k" in err and "3743903" in err
+               and "FAILED" in err and not os.path.exists(h.dest), "exit %s\n%s%s" % (status, out, err))
+        # a listing job with a folder is archived with it (the listing's folder is not required, but it is not ignored)
+        h = fresh()
+        h.cluster.put("results/tk56-listing-v3-S2C0-s11-3691653/listing.txt")
+        status, out, err = h.run(F_RUN)
+        expect("a listing job with a folder: the folder is archived too", status == 0 and os.path.exists(
+            os.path.join(h.dest, "results/tk56-listing-v3-S2C0-s11-3691653/listing.txt")), "exit %s\n%s%s" % (status, out, err))
+
+        # 5b. --block JOBID: the block's own folder and log, once the block job has ended, into v3/block<k>-<JOB>/
+        block_rels = ["results/tk56-block1-%s/steps.tsv" % F_BLOCK, "results/tk56-block1-%s.out" % F_BLOCK]
+        h = fresh(block_state="COMPLETED")
+        before = tree(h.cluster.base)
+        status, out, err = h.run("--block", F_BLOCK)
+        copied = set()
+        for folder, dirs, files in os.walk(h.block_dest):
+            copied.update(os.path.relpath(os.path.join(folder, f), h.block_dest) for f in files)
+        block_list = h.block_dest + ".sha256"
+        expect("--block: the block's folder and log are copied and listed, next to the folder, and nothing else",
+               status == 0 and copied == set(block_rels) and os.path.exists(block_list) and open(block_list).read().splitlines() ==
+               expected_list(h.cluster, block_rels) and tree(h.cluster.base) == before and not os.path.exists(h.dest),
+               "exit %s, copied %s\n%s%s" % (status, sorted(copied), out, err))
+        expect("--block: unchanged by the amendment about .parquet files, so it does not mention them", "parquet" not in out + err,
+               "%s%s" % (out, err))
+        status, out, err = h.run("--block", F_BLOCK, "--read-only")
+        expect("--block --read-only: the block's folder and log are read-only, and nothing else is", status == 0 and not writable(
+            h.cluster.base, ["results/tk56-block1-%s" % F_BLOCK, "results/tk56-block1-%s.out" % F_BLOCK]) and writable(
+                h.cluster.base, ["results/run-arm-%s-%s" % (F_RUN_NAME, F_BLOCK)]), "exit %s\n%s%s" % (status, out, err))
+        h = fresh(block_state="COMPLETED")
+        before = (tree(h.cluster.base), tree(h.home))
+        status, out, err = h.run("--block", F_BLOCK, "--dry-run")
+        expect("--block --dry-run: changes nothing and says what it would do, and does not mention .parquet files",
+               status == 0 and (tree(h.cluster.base), tree(h.home)) == before and "would copy" in out
+               and "block1-%s" % F_BLOCK in out and "parquet" not in out + err, "exit %s\n%s%s" % (status, out, err))
+        h = fresh(block_state="RUNNING")
+        status, out, err = h.run("--block", F_BLOCK)
+        expect("--block: a block job that has not ended is refused", status == 1 and "RUNNING" in err and not os.path.exists(h.block_dest),
+               "exit %s\n%s%s" % (status, out, err))
+        h = fresh(block_state="COMPLETED")
+        os.rename(os.path.join(h.cluster.base, block_rels[1]), os.path.join(h.cluster.base, block_rels[1]) + ".moved")
+        status, out, err = h.run("--block", F_BLOCK)
+        expect("--block: a missing block log is refused", status == 1 and "tk56-block1-%s.out" % F_BLOCK in err and "does not exist" in err
+               and not os.path.exists(h.block_dest), "exit %s\n%s%s" % (status, out, err))
+        status, out, err = fresh().run("--block", "3743999")
+        expect("--block with a job that is not one of the three block jobs is a usage error (exit 2)", status == 2 and "3743999" in err,
+               "exit %s\n%s%s" % (status, out, err))
+
+        # 5c. A list on record is never silently rewritten: an entry that is gone or has another digest refuses the re-run
+        h = fresh()
+        status, out, err = h.run(F_RUN)
+        recorded = open(h.sha_list).read().splitlines()
+        tampered = ["%s  %s" % ("0" * 64, recorded[0].split("  ", 1)[1])] + recorded[1:] + ["%s  results/gone/entry" % ("1" * 64)]
+        with open(h.sha_list, "w") as stream:
+            stream.write("\n".join(tampered) + "\n")
+        status, out, err = h.run(F_RUN, "--read-only")
+        expect("a list on record that disagrees with the new one: refused, the list is left as it is, nothing is made read-only",
+               status == 1 and recorded[0].split("  ", 1)[1] in err and "results/gone/entry" in err
+               and open(h.sha_list).read().splitlines() == tampered and len(writable(h.cluster.base, tops(h))) > 0,
+               "exit %s\n%s%s" % (status, out, err))
+
+        # 5d. Other things that go wrong: rsync, sacct, a symlink in the copy, and the head node's scripts
+        h = fresh()
+        status, out, err = h.run(F_RUN, "--read-only", STUB_RSYNC_FAIL="1")
+        expect("rsync fails: exit 4, no list, nothing made read-only", status == 4 and "rsync" in err and not os.path.exists(h.sha_list)
+               and len(writable(h.cluster.base, tops(h))) > 0, "exit %s\n%s%s" % (status, out, err))
+        h = fresh()
+        status, out, err = h.run(F_RUN, STUB_SACCT_FAIL="1")
+        expect("sacct fails on the head node: exit 4, nothing copied", status == 4 and "sacct" in err and not os.path.exists(h.dest),
+               "exit %s\n%s%s" % (status, out, err))
+        h = fresh()
+        status, out, err = h.run(F_RUN, "--read-only", STUB_AFTER_RSYNC='ln -s train.log "%s/%s/link-to-log"' % (h.dest, run_dir))
+        expect("a symlink in the copy is refused, by name, before anything is made read-only", status == 1 and "link-to-log" in err
+               and not os.path.exists(h.sha_list) and len(writable(h.cluster.base, tops(h))) > 0, "exit %s\n%s%s" % (status, out, err))
+        import ast
+        for name in ("HASHER", "FACTS", "LOCK"):
+            try:
+                ast.parse(remote_script(globals()[name], {}), feature_version=(3, 6))
+                parsed = True
+            except SyntaxError as exc:
+                parsed = "%s: %s" % (name, exc)
+            expect("the head node's %s script parses as Python 3.6" % name.lower(), parsed is True, str(parsed))
+
+        # 5. --dry-run runs the check and changes nothing anywhere, with or without --read-only
+        for flags in ((), ("--read-only",)):
+            h = fresh()
+            before = (tree(h.cluster.base), tree(h.home))
+            status, out, err = h.run(F_RUN, "--dry-run", *flags)
+            expect("--dry-run %s: exit 0, one ssh call, no rsync, nothing changed anywhere" % " ".join(flags),
+                   status == 0 and len(h.log("ssh-calls")) == 1 and not h.log("rsync-calls")
+                   and (tree(h.cluster.base), tree(h.home)) == before and not os.path.exists(h.v3),
+                   "exit %s, ssh calls %d\n%s%s" % (status, len(h.log("ssh-calls")), out, err))
+        expect("--dry-run: says what it would copy and make read-only", "would copy" in out and "would make read-only" in out
+               and "model" in out and "dry run" in out, out)
+        expect("--dry-run: says how many .parquet files, and how many bytes, would stay on the cluster", parquet_left in out,
+               "wanted %r in:\n%s" % (parquet_left, out))
+        expect("--dry-run: the scoring folder is listed, and the files it would copy do not include the .parquet files that stay",
+               folder44 in out and "(%d files, " % len(h.cluster.archived) in out, "wanted %d files in:\n%s" % (len(h.cluster.archived), out))
+        h = fresh()
+        away(run_dir)(h)
+        status, out, err = h.run(F_RUN, "--dry-run")
+        expect("--dry-run refuses like the real run", status == 1 and "does not exist" in err, "exit %s\n%s%s" % (status, out, err))
+
+        # 6. ssh that fails, at each of the four calls: exit 4, and nothing is made read-only unless the last call ran
+        for call, what in ((1, "the list and check"), (2, "rsync's connection"), (3, "the hash"), (4, "the chmod")):
+            h = fresh()
+            before = tree(h.cluster.base)
+            status, out, err = h.run(F_RUN, "--read-only", STUB_SSH_FAIL_AT=str(call))
+            said = "rsync failed" if call == 2 else "exit 255"
+            expect("ssh fails at %s: exit 4, and the message says what failed%s" % (what, "" if call == 4 else ", no list, the cluster untouched"),
+                   status == 4 and said in err and (call == 4 or (not os.path.exists(h.sha_list) and tree(h.cluster.base) == before)),
+                   "exit %s, list: %s\n%s%s" % (status, os.path.exists(h.sha_list), out, err))
+        # 7. The tool's own table of runs against the test's (D25's order, from the issue): every run's paths, in a dry run
+        expect("the table of runs, the arm letters and the block jobs are D25's", dict(RUNS) == dict(TEST_RUNS) and list(RUNS) == list(
+            TEST_RUNS) and LETTER == TEST_LETTERS and BLOCKS == TEST_BLOCKS, "RUNS %s" % list(RUNS.items())[:3])
+        for run in TEST_RUNS:
+            arm, seed, block = TEST_RUNS[run]
+            n[0] += 1
+            h = Harness(os.path.join(tmp, "case%02d" % n[0]), {"run": run}, factory=lambda base, run: make_generic_cluster(base, run))
+            status, out, err = h.run(run, "--dry-run", "--read-only")
+            asked = " ".join(h.log("sacct-calls")[:1])
+            names = ",".join("tk56-%s-s%s-%s" % (TEST_LETTERS[arm], seed, kind) for kind in ("e4k", "p4k", "f8", "f16", "listing"))
+            missing = [rel for rel in h.cluster.listed if rel not in out]
+            expect("%s (%s, seed %s, %s): a dry run lists its paths and asks sacct for its five jobs by name" % (run, arm, seed, block),
+                   status == 0 and not missing and ("--name=" + names) in asked and "-S 2026-10-28" in asked
+                   and os.path.join(h.v3, "%s-%s-s%s" % (run, arm, seed)) in out,
+                   "exit %s, not listed: %s, sacct: %s\n%s" % (status, missing[:3], asked, err))
+
+        # a file of the copy that cannot be read when it is hashed is found by name (the hook runs after rsync)
+        if os.geteuid() != 0:  # root reads a file with mode 000, so there is nothing to find
+            h = fresh()
+            status, out, err = h.run(F_RUN, "--read-only", STUB_AFTER_RSYNC='chmod 000 "%s/%s"' % (h.dest, train_log))
+            expect("a file of the copy that cannot be read is refused, by name, and nothing is made read-only", status == 1
+                   and "cannot be read on the Mac: " + train_log in err and len(writable(h.cluster.base, tops(h))) > 0,
+                   "exit %s\n%s%s" % (status, out, err))
+
+        # 8. More checks that each caught a gap in the tests: two folders for one job, no overwriting on a re-run, chmod's own exit
+        h = fresh()
+        h.cluster.put("results/other-3691649/x.txt")
+        status, out, err = h.run(F_RUN)
+        expect("two folders match one job ID: refused", status == 1 and "more than one folder" in err and "3691649" in err
+               and not os.path.exists(h.dest), "exit %s\n%s%s" % (status, out, err))
+        h = fresh()
+        status, out, err = h.run(F_RUN)
+        mine = os.path.join(h.dest, train_log)
+        with open(mine, "a") as stream:
+            stream.write("changed on the Mac\n")
+        status, out, err = h.run(F_RUN, "--read-only")
+        expect("a re-run never overwrites what is on the Mac: a changed file is found, not repaired",
+               status == 1 and "SHA-256 differs: " + train_log in err and open(mine).read().endswith("changed on the Mac\n")
+               and len(writable(h.cluster.base, tops(h))) > 0, "exit %s\n%s%s" % (status, out, err))
+        h = fresh()
+        status, out, err = h.run(F_RUN, "--read-only", STUB_CHMOD_RC="1")
+        expect("--read-only: a chmod that exits non-zero is refused even if nothing is left writable", status == 1 and "chmod" in err
+               and "exited 1" in err, "exit %s\n%s%s" % (status, out, err))
+        expect("blind: no run of the tool printed the content of a file", not LEAKS, "canary in the output of: %s" % LEAKS)
+        # the fake clusters of --read-only runs are read-only: give back the write bit so that the folder can be removed
+        subprocess.run(["chmod", "-R", "u+w", tmp])
+    if failures:
+        for failure in failures:
+            print("SELF_TEST_FAILED %s" % failure)
+        return 1
+    print("self-test: %d checks" % cases[0])
+    print("SELF_TEST_PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

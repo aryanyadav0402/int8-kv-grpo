@@ -1,0 +1,2128 @@
+{
+  "table": [
+    {
+      "number": 1,
+      "block": "1",
+      "arm": "S2C1",
+      "seed": "11",
+      "train": "3690747",
+      "copy": "3690748",
+      "E4k": "3690749",
+      "P4k": "3690750",
+      "F8": "3690751",
+      "F16": "3690752",
+      "listing": "3690753"
+    },
+    {
+      "number": 2,
+      "block": "1",
+      "arm": "S2C0",
+      "seed": "11",
+      "train": "3690754",
+      "copy": "3690755",
+      "E4k": "3690756",
+      "P4k": "3690757",
+      "F8": "3690758",
+      "F16": "3690759",
+      "listing": "3690760"
+    },
+    {
+      "number": 3,
+      "block": "1",
+      "arm": "S0C0",
+      "seed": "11",
+      "train": "3690761",
+      "copy": "3690762",
+      "E4k": "3690763",
+      "P4k": "3690764",
+      "F8": "3690765",
+      "F16": "3690766",
+      "listing": "3690767"
+    },
+    {
+      "number": 4,
+      "block": "1",
+      "arm": "S0T0",
+      "seed": "11",
+      "train": "3690768",
+      "copy": "3690769",
+      "E4k": "3690770",
+      "P4k": "3690771",
+      "F8": "3690772",
+      "F16": "3690773",
+      "listing": "3690774"
+    },
+    {
+      "number": 5,
+      "block": "2",
+      "arm": "S2C1",
+      "seed": "12",
+      "train": "3690775",
+      "copy": "3690776",
+      "E4k": "3690777",
+      "P4k": "3690778",
+      "F8": "3690779",
+      "F16": "3690780",
+      "listing": "3690781"
+    },
+    {
+      "number": 6,
+      "block": "2",
+      "arm": "S0C0",
+      "seed": "12",
+      "train": "3690782",
+      "copy": "3690783",
+      "E4k": "3690784",
+      "P4k": "3690785",
+      "F8": "3690786",
+      "F16": "3690787",
+      "listing": "3690788"
+    },
+    {
+      "number": 7,
+      "block": "2",
+      "arm": "S2C0",
+      "seed": "12",
+      "train": "3690789",
+      "copy": "3690790",
+      "E4k": "3690791",
+      "P4k": "3690792",
+      "F8": "3690793",
+      "F16": "3690794",
+      "listing": "3690795"
+    },
+    {
+      "number": 8,
+      "block": "2",
+      "arm": "S0T0",
+      "seed": "12",
+      "train": "3690796",
+      "copy": "3690797",
+      "E4k": "3690798",
+      "P4k": "3690799",
+      "F8": "3690800",
+      "F16": "3690801",
+      "listing": "3690802"
+    },
+    {
+      "number": 9,
+      "block": "3",
+      "arm": "S0T0",
+      "seed": "13",
+      "train": "3690803",
+      "copy": "3690804",
+      "E4k": "3690805",
+      "P4k": "3690806",
+      "F8": "3690807",
+      "F16": "3690808",
+      "listing": "3690809"
+    },
+    {
+      "number": 10,
+      "block": "3",
+      "arm": "S2C0",
+      "seed": "13",
+      "train": "3690810",
+      "copy": "3690811",
+      "E4k": "3690812",
+      "P4k": "3690813",
+      "F8": "3690814",
+      "F16": "3690815",
+      "listing": "3690816"
+    },
+    {
+      "number": 11,
+      "block": "3",
+      "arm": "S0C0",
+      "seed": "13",
+      "train": "3690817",
+      "copy": "3690818",
+      "E4k": "3690819",
+      "P4k": "3690820",
+      "F8": "3690821",
+      "F16": "3690822",
+      "listing": "3690823"
+    },
+    {
+      "number": 12,
+      "block": "3",
+      "arm": "S2C1",
+      "seed": "13",
+      "train": "3690824",
+      "copy": "3690825",
+      "E4k": "3690826",
+      "P4k": "3690827",
+      "F8": "3690828",
+      "F16": "3690829",
+      "listing": "3690830"
+    }
+  ],
+  "alpha": "3690831",
+  "jobs": [
+    {
+      "id": "3690747",
+      "run": 1,
+      "role": "train",
+      "name": "tk56-c-s11-train",
+      "dependencies": [],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Resources Dependency=(null)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690748",
+      "run": 1,
+      "role": "copy",
+      "name": "tk56-c-s11-copy",
+      "dependencies": [
+        "3690747"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690747(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690749",
+      "run": 1,
+      "role": "E4k",
+      "name": "tk56-c-s11-e4k",
+      "dependencies": [
+        "3690748"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690750",
+      "run": 1,
+      "role": "P4k",
+      "name": "tk56-c-s11-p4k",
+      "dependencies": [
+        "3690748"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690751",
+      "run": 1,
+      "role": "F8",
+      "name": "tk56-c-s11-f8",
+      "dependencies": [
+        "3690748"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690752",
+      "run": 1,
+      "role": "F16",
+      "name": "tk56-c-s11-f16",
+      "dependencies": [
+        "3690748"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690753",
+      "run": 1,
+      "role": "listing",
+      "name": "tk56-c-s11-listing",
+      "dependencies": [
+        "3690748"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690754",
+      "run": 2,
+      "role": "train",
+      "name": "tk56-b-s11-train",
+      "dependencies": [
+        "3690748"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690755",
+      "run": 2,
+      "role": "copy",
+      "name": "tk56-b-s11-copy",
+      "dependencies": [
+        "3690754"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690754(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690756",
+      "run": 2,
+      "role": "E4k",
+      "name": "tk56-b-s11-e4k",
+      "dependencies": [
+        "3690755"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690755(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690757",
+      "run": 2,
+      "role": "P4k",
+      "name": "tk56-b-s11-p4k",
+      "dependencies": [
+        "3690755"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690755(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690758",
+      "run": 2,
+      "role": "F8",
+      "name": "tk56-b-s11-f8",
+      "dependencies": [
+        "3690755"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690755(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690759",
+      "run": 2,
+      "role": "F16",
+      "name": "tk56-b-s11-f16",
+      "dependencies": [
+        "3690755"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690755(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690760",
+      "run": 2,
+      "role": "listing",
+      "name": "tk56-b-s11-listing",
+      "dependencies": [
+        "3690755"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690755(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690761",
+      "run": 3,
+      "role": "train",
+      "name": "tk56-a-s11-train",
+      "dependencies": [
+        "3690755"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690755(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690762",
+      "run": 3,
+      "role": "copy",
+      "name": "tk56-a-s11-copy",
+      "dependencies": [
+        "3690761"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690761(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690763",
+      "run": 3,
+      "role": "E4k",
+      "name": "tk56-a-s11-e4k",
+      "dependencies": [
+        "3690762"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690762(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690764",
+      "run": 3,
+      "role": "P4k",
+      "name": "tk56-a-s11-p4k",
+      "dependencies": [
+        "3690762"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690762(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690765",
+      "run": 3,
+      "role": "F8",
+      "name": "tk56-a-s11-f8",
+      "dependencies": [
+        "3690762"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690762(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690766",
+      "run": 3,
+      "role": "F16",
+      "name": "tk56-a-s11-f16",
+      "dependencies": [
+        "3690762"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690762(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690767",
+      "run": 3,
+      "role": "listing",
+      "name": "tk56-a-s11-listing",
+      "dependencies": [
+        "3690762"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690762(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690768",
+      "run": 4,
+      "role": "train",
+      "name": "tk56-at-s11-train",
+      "dependencies": [
+        "3690762"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690762(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690769",
+      "run": 4,
+      "role": "copy",
+      "name": "tk56-at-s11-copy",
+      "dependencies": [
+        "3690768"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690768(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690770",
+      "run": 4,
+      "role": "E4k",
+      "name": "tk56-at-s11-e4k",
+      "dependencies": [
+        "3690769"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690769(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690771",
+      "run": 4,
+      "role": "P4k",
+      "name": "tk56-at-s11-p4k",
+      "dependencies": [
+        "3690769"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690769(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690772",
+      "run": 4,
+      "role": "F8",
+      "name": "tk56-at-s11-f8",
+      "dependencies": [
+        "3690769"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690769(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690773",
+      "run": 4,
+      "role": "F16",
+      "name": "tk56-at-s11-f16",
+      "dependencies": [
+        "3690769"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690769(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690774",
+      "run": 4,
+      "role": "listing",
+      "name": "tk56-at-s11-listing",
+      "dependencies": [
+        "3690769"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690769(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690775",
+      "run": 5,
+      "role": "train",
+      "name": "tk56-c-s12-train",
+      "dependencies": [
+        "3690769"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690769(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690776",
+      "run": 5,
+      "role": "copy",
+      "name": "tk56-c-s12-copy",
+      "dependencies": [
+        "3690775"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690775(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690777",
+      "run": 5,
+      "role": "E4k",
+      "name": "tk56-c-s12-e4k",
+      "dependencies": [
+        "3690776"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690776(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690778",
+      "run": 5,
+      "role": "P4k",
+      "name": "tk56-c-s12-p4k",
+      "dependencies": [
+        "3690776"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690776(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690779",
+      "run": 5,
+      "role": "F8",
+      "name": "tk56-c-s12-f8",
+      "dependencies": [
+        "3690776"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690776(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690780",
+      "run": 5,
+      "role": "F16",
+      "name": "tk56-c-s12-f16",
+      "dependencies": [
+        "3690776"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690776(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690781",
+      "run": 5,
+      "role": "listing",
+      "name": "tk56-c-s12-listing",
+      "dependencies": [
+        "3690776"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690776(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690782",
+      "run": 6,
+      "role": "train",
+      "name": "tk56-a-s12-train",
+      "dependencies": [
+        "3690776"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690776(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690783",
+      "run": 6,
+      "role": "copy",
+      "name": "tk56-a-s12-copy",
+      "dependencies": [
+        "3690782"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690782(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690784",
+      "run": 6,
+      "role": "E4k",
+      "name": "tk56-a-s12-e4k",
+      "dependencies": [
+        "3690783"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690783(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690785",
+      "run": 6,
+      "role": "P4k",
+      "name": "tk56-a-s12-p4k",
+      "dependencies": [
+        "3690783"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690783(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690786",
+      "run": 6,
+      "role": "F8",
+      "name": "tk56-a-s12-f8",
+      "dependencies": [
+        "3690783"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690783(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690787",
+      "run": 6,
+      "role": "F16",
+      "name": "tk56-a-s12-f16",
+      "dependencies": [
+        "3690783"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690783(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690788",
+      "run": 6,
+      "role": "listing",
+      "name": "tk56-a-s12-listing",
+      "dependencies": [
+        "3690783"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690783(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690789",
+      "run": 7,
+      "role": "train",
+      "name": "tk56-b-s12-train",
+      "dependencies": [
+        "3690783"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690783(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690790",
+      "run": 7,
+      "role": "copy",
+      "name": "tk56-b-s12-copy",
+      "dependencies": [
+        "3690789"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690789(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690791",
+      "run": 7,
+      "role": "E4k",
+      "name": "tk56-b-s12-e4k",
+      "dependencies": [
+        "3690790"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690790(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690792",
+      "run": 7,
+      "role": "P4k",
+      "name": "tk56-b-s12-p4k",
+      "dependencies": [
+        "3690790"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690790(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690793",
+      "run": 7,
+      "role": "F8",
+      "name": "tk56-b-s12-f8",
+      "dependencies": [
+        "3690790"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690790(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690794",
+      "run": 7,
+      "role": "F16",
+      "name": "tk56-b-s12-f16",
+      "dependencies": [
+        "3690790"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690790(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690795",
+      "run": 7,
+      "role": "listing",
+      "name": "tk56-b-s12-listing",
+      "dependencies": [
+        "3690790"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690790(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690796",
+      "run": 8,
+      "role": "train",
+      "name": "tk56-at-s12-train",
+      "dependencies": [
+        "3690790"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690790(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690797",
+      "run": 8,
+      "role": "copy",
+      "name": "tk56-at-s12-copy",
+      "dependencies": [
+        "3690796"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690796(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690798",
+      "run": 8,
+      "role": "E4k",
+      "name": "tk56-at-s12-e4k",
+      "dependencies": [
+        "3690797"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690797(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690799",
+      "run": 8,
+      "role": "P4k",
+      "name": "tk56-at-s12-p4k",
+      "dependencies": [
+        "3690797"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690797(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690800",
+      "run": 8,
+      "role": "F8",
+      "name": "tk56-at-s12-f8",
+      "dependencies": [
+        "3690797"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690797(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690801",
+      "run": 8,
+      "role": "F16",
+      "name": "tk56-at-s12-f16",
+      "dependencies": [
+        "3690797"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690797(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690802",
+      "run": 8,
+      "role": "listing",
+      "name": "tk56-at-s12-listing",
+      "dependencies": [
+        "3690797"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690797(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690803",
+      "run": 9,
+      "role": "train",
+      "name": "tk56-at-s13-train",
+      "dependencies": [
+        "3690797"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690797(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690804",
+      "run": 9,
+      "role": "copy",
+      "name": "tk56-at-s13-copy",
+      "dependencies": [
+        "3690803"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690803(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690805",
+      "run": 9,
+      "role": "E4k",
+      "name": "tk56-at-s13-e4k",
+      "dependencies": [
+        "3690804"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690804(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690806",
+      "run": 9,
+      "role": "P4k",
+      "name": "tk56-at-s13-p4k",
+      "dependencies": [
+        "3690804"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690804(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690807",
+      "run": 9,
+      "role": "F8",
+      "name": "tk56-at-s13-f8",
+      "dependencies": [
+        "3690804"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690804(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690808",
+      "run": 9,
+      "role": "F16",
+      "name": "tk56-at-s13-f16",
+      "dependencies": [
+        "3690804"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690804(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690809",
+      "run": 9,
+      "role": "listing",
+      "name": "tk56-at-s13-listing",
+      "dependencies": [
+        "3690804"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690804(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690810",
+      "run": 10,
+      "role": "train",
+      "name": "tk56-b-s13-train",
+      "dependencies": [
+        "3690804"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690804(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690811",
+      "run": 10,
+      "role": "copy",
+      "name": "tk56-b-s13-copy",
+      "dependencies": [
+        "3690810"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690810(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690812",
+      "run": 10,
+      "role": "E4k",
+      "name": "tk56-b-s13-e4k",
+      "dependencies": [
+        "3690811"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690811(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690813",
+      "run": 10,
+      "role": "P4k",
+      "name": "tk56-b-s13-p4k",
+      "dependencies": [
+        "3690811"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690811(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690814",
+      "run": 10,
+      "role": "F8",
+      "name": "tk56-b-s13-f8",
+      "dependencies": [
+        "3690811"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690811(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690815",
+      "run": 10,
+      "role": "F16",
+      "name": "tk56-b-s13-f16",
+      "dependencies": [
+        "3690811"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690811(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690816",
+      "run": 10,
+      "role": "listing",
+      "name": "tk56-b-s13-listing",
+      "dependencies": [
+        "3690811"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690811(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690817",
+      "run": 11,
+      "role": "train",
+      "name": "tk56-a-s13-train",
+      "dependencies": [
+        "3690811"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690811(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690818",
+      "run": 11,
+      "role": "copy",
+      "name": "tk56-a-s13-copy",
+      "dependencies": [
+        "3690817"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690817(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690819",
+      "run": 11,
+      "role": "E4k",
+      "name": "tk56-a-s13-e4k",
+      "dependencies": [
+        "3690818"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690818(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690820",
+      "run": 11,
+      "role": "P4k",
+      "name": "tk56-a-s13-p4k",
+      "dependencies": [
+        "3690818"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690818(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690821",
+      "run": 11,
+      "role": "F8",
+      "name": "tk56-a-s13-f8",
+      "dependencies": [
+        "3690818"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690818(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690822",
+      "run": 11,
+      "role": "F16",
+      "name": "tk56-a-s13-f16",
+      "dependencies": [
+        "3690818"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690818(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690823",
+      "run": 11,
+      "role": "listing",
+      "name": "tk56-a-s13-listing",
+      "dependencies": [
+        "3690818"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690818(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690824",
+      "run": 12,
+      "role": "train",
+      "name": "tk56-c-s13-train",
+      "dependencies": [
+        "3690818"
+      ],
+      "cpus": 4,
+      "mem": "96G",
+      "time": "16:00:00",
+      "gpu": true,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690818(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "16:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690825",
+      "run": 12,
+      "role": "copy",
+      "name": "tk56-c-s13-copy",
+      "dependencies": [
+        "3690824"
+      ],
+      "cpus": 1,
+      "mem": "8G",
+      "time": "01:00:00",
+      "gpu": false,
+      "nice": 0,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690824(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=8G,node=1",
+        "NumCPUs": "1",
+        "TimeLimit": "01:00:00",
+        "Nice": "0",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690826",
+      "run": 12,
+      "role": "E4k",
+      "name": "tk56-c-s13-e4k",
+      "dependencies": [
+        "3690825"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690825(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690827",
+      "run": 12,
+      "role": "P4k",
+      "name": "tk56-c-s13-p4k",
+      "dependencies": [
+        "3690825"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690825(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690828",
+      "run": 12,
+      "role": "F8",
+      "name": "tk56-c-s13-f8",
+      "dependencies": [
+        "3690825"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690825(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690829",
+      "run": 12,
+      "role": "F16",
+      "name": "tk56-c-s13-f16",
+      "dependencies": [
+        "3690825"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "01:30:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690825(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "01:30:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690830",
+      "run": 12,
+      "role": "listing",
+      "name": "tk56-c-s13-listing",
+      "dependencies": [
+        "3690825"
+      ],
+      "cpus": 1,
+      "mem": "2G",
+      "time": "00:10:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690825(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=1,mem=2G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "1",
+        "TimeLimit": "00:10:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    },
+    {
+      "id": "3690831",
+      "run": "all",
+      "role": "alpha",
+      "name": "tk56-alpha",
+      "dependencies": [
+        "3690748",
+        "3690755",
+        "3690762",
+        "3690769",
+        "3690776",
+        "3690783",
+        "3690790",
+        "3690797",
+        "3690804",
+        "3690811",
+        "3690818",
+        "3690825"
+      ],
+      "cpus": 4,
+      "mem": "32G",
+      "time": "06:00:00",
+      "gpu": true,
+      "nice": 100,
+      "scontrol_dependency_line": "JobState=PENDING Reason=Dependency Dependency=afterok:3690748(unfulfilled),afterok:3690755(unfulfilled),afterok:3690762(unfulfilled),afterok:3690769(unfulfilled),afterok:3690776(unfulfilled),afterok:3690783(unfulfilled),afterok:3690790(unfulfilled),afterok:3690797(unfulfilled),afterok:3690804(unfulfilled),afterok:3690811(unfulfilled),afterok:3690818(unfulfilled),afterok:3690825(unfulfilled)",
+      "scontrol_resources": {
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "NumCPUs": "4",
+        "TimeLimit": "06:00:00",
+        "Nice": "100",
+        "Requeue": "0"
+      },
+      "state": "PENDING"
+    }
+  ],
+  "project_git_sha": "548ff06503bc5ea4a8e391045e65a21a629f3b8c"
+}

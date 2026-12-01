@@ -1,0 +1,35 @@
+B1: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S2C0-cmp-rs1-math5000-3677312/predictions.jsonl; R0 differs from the recorded score on 0
+B3: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S2C0-cmp-rs3-math5000-3677477/predictions.jsonl; R0 differs from the recorded score on 0
+C1: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-S2C1-cmp-rs1-math5000-3688058/predictions.jsonl; R0 differs from the recorded score on 0
+C2: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-S2C1-cmp-rs2-math5000-3688076/predictions.jsonl; R0 differs from the recorded score on 0
+C3: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-S2C1-cmp-rs3-math5000-3688094/predictions.jsonl; R0 differs from the recorded score on 0
+IDENTITY CHECK PASSED: R0 reproduces every recorded score.
+
+Per run, all answers (accuracy in %):
+B1       n  5000 | R0  74.30 R1  73.74 R2  73.64 R3  73.98 R4  74.48 | no box  668, 2+ boxes   68, think tag  620, cut  716 (credited  33), fbox only 0
+B3       n  5000 | R0  74.86 R1  74.82 R2  74.82 R3  74.72 R4  74.86 | no box  647, 2+ boxes   44, think tag   18, cut  649 (credited   2), fbox only 0
+C1       n  5000 | R0  74.90 R1  74.90 R2  74.88 R3  74.54 R4  75.02 | no box  517, 2+ boxes   63, think tag    0, cut  531 (credited   1), fbox only 0
+C2       n  5000 | R0  75.40 R1  75.40 R2  75.34 R3  75.00 R4  75.56 | no box  444, 2+ boxes   77, think tag    0, cut  476 (credited   3), fbox only 0
+C3       n  5000 | R0  76.28 R1  76.28 R2  76.24 R3  76.00 R4  76.42 | no box  538, 2+ boxes   55, think tag    0, cut  554 (credited   2), fbox only 0
+
+Per run, thinking-style answers only:
+B1       n   966 | R0  72.57 R1  69.67 R2  69.46 R3  72.36 R4  72.57 | no box  175, 2+ boxes   10, think tag  620, cut  215 (credited  30), fbox only 0
+B3       n    19 | R0  42.11 R1  31.58 R2  31.58 R3  42.11 R4  42.11 | no box    2, 2+ boxes    0, think tag   18, cut    6 (credited   2), fbox only 0
+C1       none
+C2       none
+C3       none
+
+Arm means of run accuracy (%), and the change from R0:
+B 4k (2 runs): R0 74.58 (+0.00), R1 74.28 (-0.30), R2 74.23 (-0.35), R3 74.35 (-0.23), R4 74.67 (+0.09)
+C 4k (3 runs): R0 75.53 (+0.00), R1 75.53 (+0.00), R2 75.49 (-0.04), R3 75.18 (-0.35), R4 75.67 (+0.14)
+
+What matters (README): under R1 or R2, an arm mean or a difference of arm means moving >= 1.0 pp.
+B - A at 4k: not read (one arm's files are not in)
+B - C at 4k under R0: -0.95 pp (R0 -0.95, change +0.00)
+B - C at 4k under R1: -1.25 pp (R0 -0.95, change -0.30)
+B - C at 4k under R2: -1.26 pp (R0 -0.95, change -0.31)
+B - C at 4k under R3: -0.83 pp (R0 -0.95, change +0.12)
+B - C at 4k under R4: -1.00 pp (R0 -0.95, change -0.05)
+C - A at 4k: not read (one arm's files are not in)
+
+FLAGGED: nothing moves by 1.0 pp or more under R1 or R2

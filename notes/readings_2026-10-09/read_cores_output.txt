@@ -1,0 +1,25 @@
+--- generation line refitted on the pilot's 44 steps: ms per response token = 0.1352 + 1.0789e-04 x mean answer length;  residual SD 2.70%
+    D18 wrote: 0.1352 + 1.079e-4 x length, residual SD 2.7%
+
+--- steps 1 and 2 of each run
+run                    step prompt len answer len   clip   tokens gen ms/tok   resid update ms/tok old-logp ms/tok |   gen s  olp s  upd s  step s
+calibration, 8 cores      1   140.4375     1371.4 0.0273   774079     0.2774  -2.02%        0.2451         0.07115 |   194.8   55.1  189.8   443.6
+calibration, 8 cores      2   122.0781     1669.4 0.0527   917249     0.3001  -4.83%        0.2290         0.06592 |   256.5   60.5  210.1   653.2
+pilot, 8 cores            1   140.4375     1434.3 0.0312   806257     0.2863  -1.26%        0.2455         0.07119 |   210.2   57.4  198.0   469.6
+pilot, 8 cores            2   122.0781     1745.0 0.0605   955933     0.3130  -3.23%        0.2284         0.06606 |   279.7   63.1  218.3   566.3
+calibration, 4 cores      1   140.4375     1402.2 0.0273   789838     0.2808  -2.00%        0.2442         0.07076 |   201.6   55.9  192.9   454.2
+calibration, 4 cores      2   122.0781     1670.7 0.0371   917895     0.2966  -5.97%        0.2279         0.06564 |   253.7   60.3  209.2   657.6
+
+--- the two 8-core runs against each other (D18: update and old-log-prob agree within 0.3%; residuals differ by 0.8 and 1.6 pp)
+step 1: update 0.16% apart;  old-log-prob 0.05% apart;  generation residuals -2.02 and -1.26 pp, 0.76 pp apart;  same prompts (prompt length equal): True
+step 2: update 0.29% apart;  old-log-prob 0.21% apart;  generation residuals -4.83 and -3.23 pp, 1.60 pp apart;  same prompts (prompt length equal): True
+
+--- the 4-core run against the 8-core mean (D18: no slowdown if at most +5% / +5 pp at both steps; clear slowdown above +10)
+step 1: actor update -0.47%;  old-log-prob -0.57%;  generation residual -2.00 pp vs 8-core mean -1.64 pp = -0.35 pp;  same prompts as the 8-core runs: True
+step 2: actor update -0.33%;  old-log-prob -0.52%;  generation residual -5.97 pp vs 8-core mean -4.03 pp = -1.94 pp;  same prompts as the 8-core runs: True
+actor update : no slowdown
+old-log-prob : no slowdown
+generation   : no slowdown
+
+whole step, seconds: 4 cores 454.2 and 657.6;  8-core calibration 443.6 and 653.2;  8-core pilot 469.6 and 566.3
+step-0 validation of the 4-core run: {'val-core/DigitalLearningGmbH/MATH-lighteval/acc/mean@1': 0.706}  (8-core calibration: 0.702, pilot: 0.712)

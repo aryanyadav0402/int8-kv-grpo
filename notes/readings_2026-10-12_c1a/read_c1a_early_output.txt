@@ -1,0 +1,50 @@
+=== the yardstick, fixed by stage C0 (D19, "the evaluator checks read")
+E0 = 0.6991, E(A1) = 0.7522 on 4,999 problems; G = 5.30 pp; T = G/3 = 1.77 pp = 88.3 problems
+A1 first evaluation: KV cache 181,296 tokens (19.37 GiB); torch.compile 70.60 s; peak activation 0.88 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+
+=== part 1: the lr 3e-6 model evaluated on the test set a second time (does the cache size change any answer?)
+first : baseline-a1-math5000-3676531 | KV cache 181,296 tokens (19.37 GiB); torch.compile 70.60 s; peak activation 0.88 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+repeat: baseline-a1-math5000-b-3676625 | KV cache 183,728 tokens (19.63 GiB); torch.compile 0.52 s; peak activation 0.62 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+same weights in both (hash recorded by each job): True | the pilot merged model: True
+same settings ( count, max_response_length, max_model_len, sampling, chat_template_kwargs, vllm_use_flashinfer_sampler, batch_size, max_prompt_tokens + engine block and test file): True
+score files byte-identical: False
+rows identical in all four fields: 3,226 of 5,000; answers of a different length: 1770; clip status changed: 250
+scores changed: 257 (wrong to right 142, right to wrong 115); of those with a different length: 254
+accuracy: first 0.7522, repeat 0.7574; difference +0.52 pp on 4,999 problems (T is 1.77 pp)
+correct 3,760 -> 3,787; clipped 548 -> 548; tokens 5,893,854 -> 5,900,001
+on the 4,999 problems: 256 scores changed, net +26; if each change were a fair coin the net would have an SD of 16.0 problems; exact sign test p = 0.118 (a small p would mean the later load is systematically better or worse)
+so one evaluation's E carries about 0.23 pp of noise (1 SD) from the evaluator alone, and the difference of two evaluations about 0.32 pp
+clip status: both clipped 423; only the first 124; only the repeat 125
+by batch (the evaluator sends 500 problems at a time):
+  batch  identical rows  different length  wrong to right  right to wrong  first differing row
+      0             500                 0               0               0  none
+      1             262               238              14               4  500
+      2             500                 0               0               0  none
+      3             343               157               9              12  1523
+      4             273               225              22              25  2000
+      5             233               267              41              17  2503
+      6             393               106              10               8  3000
+      7             267               233               7              11  3500
+      8             283               217              15              10  4000
+      9             172               327              24              28  4500
+by the length of the first evaluation's answer:
+  0 to 250 tokens     :  555 answers; a different length in the repeat 11.5%; score changed 0.2%
+  250 to 500 tokens   : 1457 answers; a different length in the repeat 20.2%; score changed 0.1%
+  500 to 1000 tokens  : 1307 answers; a different length in the repeat 38.9%; score changed 2.5%
+  1000 to 2000 tokens :  754 answers; a different length in the repeat 58.8%; score changed 7.6%
+  2000 to 4096 tokens :  379 answers; a different length in the repeat 88.4%; score changed 22.4%
+  at the 4,096 cap    :  548 answers; a different length in the repeat 22.8%; score changed 14.4%
+G with the first evaluation 5.30 pp, with the repeat 5.82 pp (T was fixed from the first: 1.77 pp)
+first changed rows (index: first -> repeat as score/clipped/length/finish): [(531, (0, True, 4096, 'length'), (1, False, 2863, 'stop')), (535, (0, False, 1330, 'stop'), (1, False, 913, 'stop')), (571, (0, True, 4096, 'length'), (1, False, 2976, 'stop')), (592, (0, True, 4096, 'length'), (1, False, 1169, 'stop')), (635, (0, True, 4096, 'length'), (1, False, 3050, 'stop')), (682, (0, True, 4096, 'length'), (1, False, 3786, 'stop'))]
+
+=== part 2: the run (A2), beside the pilot (A1)
+not in DIR (yet); skipped
+
+=== part 3: the paired test on training reward (same prompt, first epoch against second)
+not in DIR (yet); skipped
+
+=== part 4: E, greedy accuracy of the final model on the test set, and the rule
+not in DIR (yet); skipped
+
+=== part 5: P, sampled pass rate of the final model on the 256 training prompts
+not in DIR (yet); skipped

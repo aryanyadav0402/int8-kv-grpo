@@ -1,0 +1,7 @@
+=== part 1: the first version's tests (D on l, bins alone, 95%, 1,000 resamples; post hoc)
+   M1, the markers: int8 D -0.0051 (-0.0282 to +0.0149); BF16 -0.0046 (-0.0115 to +0.0031); int8 - BF16 -0.0006 (-0.0253 to +0.0217) -> not shown at this resolution
+   M2, the first token: int8 D +0.0012 (+0.0002 to +0.0020); BF16 +0.0000 (-0.0002 to +0.0002); int8 - BF16 +0.0012 (+0.0004 to +0.0018) -> disfavours
+   B's D(THINK), point estimates: B1 +0.0373, B2 +0.0446, B3 +0.0370
+=== part 2: the first token at the start, in the top rollout-probability bin [0.8, 1] (a description)
+   untrained_int8: 1019 of 1024 first tokens in the top bin; mean w there 1.0005, against 0.9985 for the tokens in none of the classes at positions 1 to 63 in that bin
+   untrained_bf16: 1020 of 1024 first tokens in the top bin; mean w there 1.0000, against 0.9998 for the tokens in none of the classes at positions 1 to 63 in that bin

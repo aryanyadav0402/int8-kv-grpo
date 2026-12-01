@@ -1,0 +1,167 @@
+=== the yardstick, fixed by stage C0 (D19, "the evaluator checks read")
+E0 = 0.6991, E(A1) = 0.7522 on 4,999 problems; G = 5.30 pp; T = G/3 = 1.77 pp = 88.3 problems
+A1 first evaluation: KV cache 181,296 tokens (19.37 GiB); torch.compile 70.60 s; peak activation 0.88 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+
+=== part 1: the lr 3e-6 model evaluated on the test set a second time (does the cache size change any answer?)
+first : baseline-a1-math5000-3676531 | KV cache 181,296 tokens (19.37 GiB); torch.compile 70.60 s; peak activation 0.88 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+repeat: baseline-a1-math5000-b-3676625 | KV cache 183,728 tokens (19.63 GiB); torch.compile 0.52 s; peak activation 0.62 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+same weights in both (hash recorded by each job): True | the pilot merged model: True
+same settings ( count, max_response_length, max_model_len, sampling, chat_template_kwargs, vllm_use_flashinfer_sampler, batch_size, max_prompt_tokens + engine block and test file): True
+score files byte-identical: False
+rows identical in all four fields: 3,226 of 5,000; answers of a different length: 1770; clip status changed: 250
+scores changed: 257 (wrong to right 142, right to wrong 115); of those with a different length: 254
+accuracy: first 0.7522, repeat 0.7574; difference +0.52 pp on 4,999 problems (T is 1.77 pp)
+correct 3,760 -> 3,787; clipped 548 -> 548; tokens 5,893,854 -> 5,900,001
+on the 4,999 problems: 256 scores changed, net +26; if each change were a fair coin the net would have an SD of 16.0 problems; exact sign test p = 0.118 (a small p would mean the later load is systematically better or worse)
+so one evaluation's E carries about 0.23 pp of noise (1 SD) from the evaluator alone, and the difference of two evaluations about 0.32 pp
+clip status: both clipped 423; only the first 124; only the repeat 125
+by batch (the evaluator sends 500 problems at a time):
+  batch  identical rows  different length  wrong to right  right to wrong  first differing row
+      0             500                 0               0               0  none
+      1             262               238              14               4  500
+      2             500                 0               0               0  none
+      3             343               157               9              12  1523
+      4             273               225              22              25  2000
+      5             233               267              41              17  2503
+      6             393               106              10               8  3000
+      7             267               233               7              11  3500
+      8             283               217              15              10  4000
+      9             172               327              24              28  4500
+by the length of the first evaluation's answer:
+  0 to 250 tokens     :  555 answers; a different length in the repeat 11.5%; score changed 0.2%
+  250 to 500 tokens   : 1457 answers; a different length in the repeat 20.2%; score changed 0.1%
+  500 to 1000 tokens  : 1307 answers; a different length in the repeat 38.9%; score changed 2.5%
+  1000 to 2000 tokens :  754 answers; a different length in the repeat 58.8%; score changed 7.6%
+  2000 to 4096 tokens :  379 answers; a different length in the repeat 88.4%; score changed 22.4%
+  at the 4,096 cap    :  548 answers; a different length in the repeat 22.8%; score changed 14.4%
+G with the first evaluation 5.30 pp, with the repeat 5.82 pp (T was fixed from the first: 1.77 pp)
+first changed rows (index: first -> repeat as score/clipped/length/finish): [(531, (0, True, 4096, 'length'), (1, False, 2863, 'stop')), (535, (0, False, 1330, 'stop'), (1, False, 913, 'stop')), (571, (0, True, 4096, 'length'), (1, False, 2976, 'stop')), (592, (0, True, 4096, 'length'), (1, False, 1169, 'stop')), (635, (0, True, 4096, 'length'), (1, False, 3050, 'stop')), (682, (0, True, 4096, 'length'), (1, False, 3786, 'stop'))]
+
+=== part 2: the run (A2), beside the pilot (A1)
+job 3676626 (None): state COMPLETED 0:0; arm S0C0; lr 3e-06; steps 44; data seed 1; rollout seed 2; save mode hf_model; tag cmp-rs2
+submission environment: [('ARM', 'S0C0'), ('DATA_DIR', '/home/USER/mismatch-lab/data/sail_math_1460/v2'), ('EXPECT_CONFIG_SHA256', 'withheld'), ('LR', '3e-6'), ('MAX_RESPONSE', '4096'), ('MIN_FREE_GB', '15'), ('ROLLOUT_SEED', '2'), ('RUN_TAG', 'cmp-rs2'), ('SAMPLER_CHECK', '1'), ('SAVE_MODE', 'hf_model'), ('SEED', '1'), ('STEPS', '44'), ('TOKEN_BUDGET', '8192'), ('VAL_DIR', '/home/USER/mismatch-lab/data/math_lighteval/v1-val500')]
+  ok   normalised config hash is preflight (c)'s
+  ok   no checkpoint folder at start
+  ok   no resume
+  n/a  no requeue (the manifest has the field only when the submission wrote it; the scheduler's Requeue=0 was checked at submission)
+  ok   4 CPUs, 96G
+  ok   verl source tree equals the pilot's
+  ok   verl commit equals the pilot's
+  ok   data files equal the pilot's
+  ok   native sampler (the launcher's own check; the log line is counted below)
+  ok   staged launcher equals the reviewed one
+  free at start: 82.35 GB | git at submission ad22addadd18 | peak GPU memory 32.06506013870239 | MaxRSS MaxRSS 59257436K
+metric records: 45 (steps 0 to 44); complete 0..44: True; metrics sha256 df35b033017d67ae
+learning rate the optimiser reported: [3e-06]
+steps with a NaN or infinite loss, gradient norm, reward or K3: none
+validation by step, A2: {0: 0.706, 10: 0.728, 20: 0.746, 30: 0.732, 40: 0.768, 44: 0.766}
+                    A1: {0: 0.696, 10: 0.698, 20: 0.718, 30: 0.738, 40: 0.742, 44: 0.756}
+step-0 validation 0.706; within 3 pp of V = 0.7025: True
+prompt-length statistics equal the pilot's at every step (same prompts in the same order): True
+                                    steps 1-10             steps 35-44              steps 1-22             steps 23-44   (A2 / A1)
+reward                     0.45391 /   0.44551     0.59609 /   0.57227     0.48082 /   0.45446     0.58754 /   0.56419
+answer length               1492.6 /    1429.4      2189.1 /    2217.8      1706.3 /      1594      2136.5 /    2111.3
+clip ratio                0.042773 /  0.033984     0.18184 /   0.19883    0.091087 /  0.065962     0.17543 /   0.17694
+K3                      0.00046831 /0.00046505   0.0004999 /0.00048853   0.0004763 /0.00046915  0.00049354 /0.00047821
+chi2_token              0.00097394 /0.00094857  0.00098314 /0.00096548   0.0011246 /0.00096227  0.00099035 /0.00095169
+chi2_seq                    11.293 /    4.3426      26.074 /    7.3773       8.528 /    5.2454      17.558 /    7.6453
+entropy                    0.22567 /   0.22927     0.28356 /   0.26997     0.23824 /   0.24011     0.27932 /   0.26598
+gradient norm              0.15517 /   0.15496     0.13618 /   0.13008     0.14472 /   0.14914     0.13721 /    0.1348
+step seconds                475.68 /    451.85       769.9 /    795.01      565.71 /    517.91      749.05 /    744.02
+median step, steps 3-44: 702.8 s (A1 652.3); sum of all steps 8.03 h (A1 7.71 h)
+
+step  reward A2/A1      length A2/A1     clip A2/A1        K3 A2     chi2_seq A2  step s A2
+   1  0.4238/0.4102   1430.0/ 1398.1  0.0176/0.0371  4.712e-04        2.02     469.9
+   2  0.4355/0.4375   1629.3/ 1643.8  0.0371/0.0508  4.543e-04        1.84     513.7
+   3  0.4180/0.4121   1354.7/ 1320.9  0.0215/0.0195  4.550e-04        1.33     423.8
+   4  0.4531/0.4512   1284.4/ 1294.5  0.0273/0.0332  4.841e-04        2.07     397.6
+   5  0.4453/0.4375   1558.3/ 1499.9  0.0469/0.0312  4.688e-04        1.94     499.6
+   6  0.4551/0.4785   1458.9/ 1334.4  0.0449/0.0332  4.938e-04       93.28     470.2
+   7  0.4785/0.4551   1478.1/ 1426.8  0.0391/0.0176  4.832e-04        1.91     464.7
+   8  0.5410/0.5215   1605.0/ 1512.8  0.0723/0.0527  4.591e-04        3.19     520.1
+   9  0.4023/0.3945   1491.0/ 1357.4  0.0469/0.0215  4.536e-04        1.77     465.5
+  10  0.4863/0.4570   1636.2/ 1505.8  0.0742/0.0430  4.600e-04        3.57     531.6
+  11  0.4395/0.4219   1531.7/ 1358.0  0.0547/0.0234  4.434e-04        4.67     487.6
+  12  0.5293/0.5000   1397.2/ 1263.1  0.0527/0.0332  4.855e-04        2.05     452.2
+  13  0.5254/0.4473   1624.1/ 1468.7  0.0684/0.0430  4.980e-04        7.64     524.7
+  14  0.4727/0.4395   1786.1/ 1688.9  0.1094/0.0625  4.617e-04        2.28     597.0
+  15  0.4258/0.3789   2130.1/ 1960.5  0.1758/0.1074  4.718e-04        1.70     744.6
+  16  0.4473/0.4121   2012.0/ 1850.6  0.1660/0.1426  5.003e-04       11.64     702.4
+  17  0.5352/0.4961   1974.2/ 1790.1  0.1582/0.1035  4.891e-04       10.35     670.0
+  18  0.5625/0.4824   1860.2/ 1750.6  0.0938/0.0801  4.771e-04        3.13     615.1
+  19  0.4922/0.4727   2086.6/ 1922.6  0.1660/0.1406  4.504e-04        5.99     732.1
+  20  0.5273/0.4629   2074.1/ 1927.5  0.1816/0.1230  4.975e-04       19.23     716.9
+  21  0.5527/0.5000   1953.2/ 1817.8  0.1367/0.1055  5.366e-04        1.90     666.3
+  22  0.5293/0.5293   2183.0/ 1975.0  0.2129/0.1465  4.841e-04        4.12     779.8
+  23  0.5391/0.4902   2038.5/ 1963.3  0.1738/0.1387  4.610e-04        4.02     734.5
+  24  0.5332/0.5332   2219.5/ 2039.6  0.2422/0.1855  4.986e-04        4.89     788.5
+  25  0.6289/0.5664   1878.4/ 1813.2  0.1367/0.1309  5.243e-04       27.13     640.8
+  26  0.5293/0.5098   2040.1/ 1903.4  0.1855/0.1660  4.783e-04        4.62     719.2
+  27  0.6016/0.5879   1991.5/ 1829.4  0.1602/0.1328  4.845e-04        1.79     694.9
+  28  0.4902/0.5156   2268.2/ 2076.4  0.2148/0.1484  5.052e-04        3.63     805.8
+  29  0.5859/0.5508   2068.6/ 2045.5  0.1426/0.1582  4.885e-04       32.12     719.6
+  30  0.5664/0.5410   2108.8/ 2099.4  0.1504/0.1875  4.856e-04        4.16     733.1
+  31  0.6152/0.6230   2028.8/ 1979.0  0.1719/0.1582  4.729e-04       18.23     703.2
+  32  0.6035/0.5801   2296.8/ 2307.8  0.1914/0.1992  4.937e-04        5.77     807.7
+  33  0.6211/0.5703   2266.1/ 2296.7  0.1758/0.1953  4.751e-04       14.00     795.6
+  34  0.6504/0.6211   1907.4/ 1917.8  0.0957/0.1035  4.911e-04        5.17     637.2
+  35  0.5410/0.5449   2465.0/ 2369.8  0.2715/0.2441  4.727e-04        7.71     886.0
+  36  0.6074/0.5645   2050.6/ 2067.6  0.1641/0.1797  4.772e-04        0.86     716.1
+  37  0.5762/0.5234   2301.5/ 2345.2  0.1953/0.2266  4.894e-04       98.24     805.4
+  38  0.6426/0.5586   2124.3/ 2137.3  0.1562/0.1836  5.169e-04        3.92     746.1
+  39  0.5801/0.5430   2392.8/ 2423.8  0.1953/0.2324  4.923e-04        3.96     851.1
+  40  0.6133/0.5801   2267.7/ 2280.7  0.1875/0.2227  5.144e-04      109.76     798.2
+  41  0.6172/0.6270   1981.8/ 1985.0  0.1309/0.1445  5.584e-04       12.18     682.6
+  42  0.6074/0.5820   2186.2/ 2209.8  0.1836/0.1641  4.847e-04       17.50     765.3
+  43  0.5664/0.5840   1994.8/ 2095.3  0.1582/0.1836  5.257e-04        0.72     682.1
+  44  0.6094/0.6152   2126.0/ 2263.5  0.1758/0.2070  4.672e-04        5.89     766.0
+memstat: 1015 samples; peak anon+shmem 49.33 GiB; peak total 51.65 GiB; 'unavailable' lines: 0
+train.log: engine lines 1 (bfloat16 in it: True); FlashAttention line 1; native-sampler line 1; training KV cache 183,552 tokens; greedy generation lines 7 (pilot: 7); rollout dumps 44; tracebacks 3 (pilot: 3); 'out of memory' 0
+saved step folder named in the log: /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs2/global_step_44
+
+=== part 3: the paired test on training reward (same prompt, first epoch against second)
+exit codes of the three scripts: ['paired=0', 'zero_advantage=0', 'dump_groups=0']
+the job read: /disk/scratch/USER/mismatch-lab/rollouts/S0C0-s1-b8192-cmp-rs2 | /home/USER/mismatch-lab/results/run-arm-S0C0-s1-b8192-cmp-rs2-3676626/metrics-3676626.jsonl
+steps read 44; rows 22,528; rows per step all 512: True; distinct prompts 1458; kept 1358
+paired.json names this run's rollout folder and metrics file: True and True | metrics hash equal: True
+job's test: mean d +10.47 pp, 95% [+9.16, +11.79]; our recount from groups.tsv: +10.47 pp on 1358 pairs, own bootstrap [+9.14, +11.82]; equal to 1e-12: True
+the pilot (A1): mean d +10.74 pp, 95% [+9.42, +12.04]
+windowed reward 1-10 -> 35-44: A2 0.4539 -> 0.5961; A1 0.4455 -> 0.5723
+clip-adjusted:                 A2 0.4749 -> 0.7289; A1 0.4615 -> 0.7144
+prompt groups present at the same step in both runs: 2,816 of 2,816
+    reward A2 minus A1, same prompt and step, steps 1-10: +0.84 pp (95% -0.70 to +2.36; 640 groups)
+    reward A2 minus A1, same prompt and step, steps 11-34: +3.21 pp (95% +2.14 to +4.24; 1536 groups)
+    reward A2 minus A1, same prompt and step, steps 35-44: +2.38 pp (95% +0.80 to +3.96; 640 groups)
+    reward A2 minus A1, same prompt and step, steps 1-44: +2.49 pp (95% +1.74 to +3.25; 2816 groups)
+groups with all-equal rewards: steps 1-10 0.247; steps 35-44 0.284 (all right 0.194, all wrong 0.091)
+
+=== part 4: E, greedy accuracy of the final model on the test set, and the rule
+baseline-S0C0-cmp-rs2-math5000-3676628 | KV cache 181,296 tokens (19.37 GiB); torch.compile 71.03 s; peak activation 0.88 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+model /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs2/global_step_44/actor/huggingface; weights 3b0005a6bb445d1c; differs from the pilot's merged model: True; test file equals C0's: True; engine block equal apart from the model path: True; max_prompt_tokens 1363 (C0: 1363)
+model        correct        E  clipped  clip %  mean len
+untrained      3,495   0.6991      172   3.44%     837.9
+A1             3,760   0.7522      547  10.94%    1178.2
+A2             3,779   0.7560      493   9.86%    1172.9
+untrained -> A2: both right 3,254; only first 241; only second 525; both wrong 979
+    difference +5.68 pp, SE 0.55; 95% +4.61 to +6.75 (normal), +4.62 to +6.76 (bootstrap over problems); exact sign test p = 4.3e-25
+A1 -> A2: both right 3,445; only first 315; only second 334; both wrong 905
+    difference +0.38 pp, SE 0.51; 95% -0.62 to +1.38 (normal), -0.62 to +1.38 (bootstrap over problems); exact sign test p = 0.48
+on the 4,229 problems none of the three cut off: untrained 0.7843, A1 0.8593, A2 0.8543
+
+|E(A1) - E(A2)| = 0.38 pp; T = 1.77 pp
+D19's rule after A2: no stop; three runs per arm stand
+our guess before the data (under 1 pp 70%, 1 pp to T 22%, over T 8%): under 1 pp
+gain of A2 over the untrained model: 5.68 pp (A1: 5.30 pp)
+for information, against A1's repeat evaluation: |0.7574 - 0.7560| = 0.14 pp
+
+=== part 5: P, sampled pass rate of the final model on the 256 training prompts
+pass-rate-p-S0C0-cmp-rs2-3676629 | KV cache 183,728 tokens (19.63 GiB); torch.compile 1.67 s; peak activation 0.62 GiB; backend FLASH_ATTN; native-sampler line yes; tracebacks 1 (deep_gemm import warnings 1)
+same 256 prompts in the same order as the untrained runs and A1's: True | data file equal: True | script equal: True | model /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs2/global_step_44/actor/huggingface
+model        correct        P  clip %  mean len  all right  all wrong
+A1              1178   0.5752  20.26%    2201.5      0.188      0.117
+A2              1218   0.5947  16.65%    2106.3      0.184      0.121
+P0 = 0.4333; G on P = 14.18 pp; T on P = 4.73 pp
+A2 minus untrained: +16.14 pp, 95% +13.21 to +19.19 (bootstrap over prompts); prompts up 161, down 47
+A2 minus A1: +1.95 pp, 95% -0.68 to +4.59 (bootstrap over prompts); prompts up 100, down 80
+sampling noise of the difference of two runs' P with the weights fixed (1 SD): about 1.12 pp
+|P(A1) - P(A2)| = 1.95 pp; T on P = 4.73 pp (reported; D19 puts no stop on P after A2); our guess, under 3 pp 80%: under 3 pp

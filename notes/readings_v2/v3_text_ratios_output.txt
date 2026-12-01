@@ -1,0 +1,35 @@
+Post hoc: k2 (and the mean |l|) on B1 to B3's texts pooled over A1 to A3's, per replication model at step 44;
+95% percentile intervals from 10,000 draws of the 256 prompts, seed 20261027 (a description)
+  C -b1  k2 int8 1.0086 (0.9295 to 1.0911) | mean|l| int8 0.9271 (0.9105 to 0.9450) | k2 bf16 1.0292 (0.9413 to 1.1821) | mean|l| bf16 0.9352 (0.9169 to 0.9551)  [tk57-v3-S2C1-s11-step44-3743852]
+         int8, point values: k2 by bucket [0,64) 1.3798, [64,256) 0.9757, [256,1024) 0.9671, [1024,4096) 1.0314; equal-prompt k2 0.9951, mean|l| 0.9367
+  B -b1  k2 int8 0.5771 (0.5503 to 0.6052) | mean|l| int8 0.5588 (0.5479 to 0.5703) | k2 bf16 0.5673 (0.5387 to 0.5969) | mean|l| bf16 0.5722 (0.5603 to 0.5851)  [tk57-v3-S2C0-s11-step44-3743879]
+         int8, point values: k2 by bucket [0,64) 1.2521, [64,256) 0.6719, [256,1024) 0.5685, [1024,4096) 0.5355; equal-prompt k2 0.5957, mean|l| 0.5781
+  A -b1  k2 int8 0.9946 (0.9082 to 1.0811) | mean|l| int8 0.9146 (0.8985 to 0.9322) | k2 bf16 0.9917 (0.9576 to 1.0314) | mean|l| bf16 0.9260 (0.9079 to 0.9457)  [tk57-v3-S0C0-s11-step44-3743880]
+         int8, point values: k2 by bucket [0,64) 1.2361, [64,256) 0.9993, [256,1024) 0.9851, [1024,4096) 1.0107; equal-prompt k2 0.9854, mean|l| 0.9247
+  AT-b1  k2 int8 0.9754 (0.8944 to 1.0573) | mean|l| int8 0.9218 (0.9056 to 0.9389) | k2 bf16 1.0046 (0.9577 to 1.0628) | mean|l| bf16 0.9285 (0.9103 to 0.9476)  [tk57-v3-S0T0-s11-step44-3743881]
+         int8, point values: k2 by bucket [0,64) 1.1372, [64,256) 0.9195, [256,1024) 0.9796, [1024,4096) 1.0073; equal-prompt k2 0.9456, mean|l| 0.9289
+  C -b2  k2 int8 0.9165 (0.8473 to 0.9877) | mean|l| int8 0.9047 (0.8892 to 0.9213) | k2 bf16 1.0052 (0.9436 to 1.1193) | mean|l| bf16 0.9296 (0.9121 to 0.9482)  [tk57-v3-S2C1-s12-step44-3743885]
+         int8, point values: k2 by bucket [0,64) 0.9474, [64,256) 0.8846, [256,1024) 0.9352, [1024,4096) 0.9458; equal-prompt k2 0.8944, mean|l| 0.9153
+  A -b2  k2 int8 0.9795 (0.8905 to 1.0696) | mean|l| int8 0.9069 (0.8908 to 0.9242) | k2 bf16 0.9505 (0.9165 to 0.9834) | mean|l| bf16 0.9174 (0.8997 to 0.9366)  [tk57-v3-S0C0-s12-step44-3743887]
+         int8, point values: k2 by bucket [0,64) 1.1339, [64,256) 0.9321, [256,1024) 0.9438, [1024,4096) 1.0321; equal-prompt k2 0.9505, mean|l| 0.9129
+  B -b2  k2 int8 0.4576 (0.4401 to 0.4757) | mean|l| int8 0.4725 (0.4618 to 0.4837) | k2 bf16 0.4841 (0.4686 to 0.5008) | mean|l| bf16 0.4923 (0.4821 to 0.5033)  [tk57-v3-S2C0-s12-step44-3743889]
+         int8, point values: k2 by bucket [0,64) 0.9144, [64,256) 0.5240, [256,1024) 0.4516, [1024,4096) 0.4321; equal-prompt k2 0.4656, mean|l| 0.4875
+  AT-b2  k2 int8 0.9214 (0.8117 to 1.0310) | mean|l| int8 0.8907 (0.8754 to 0.9069) | k2 bf16 0.9235 (0.8895 to 0.9586) | mean|l| bf16 0.9021 (0.8850 to 0.9204)  [tk57-v3-S0T0-s12-step44-3743891]
+         int8, point values: k2 by bucket [0,64) 0.5786, [64,256) 0.8840, [256,1024) 0.9919, [1024,4096) 0.9885; equal-prompt k2 0.8694, mean|l| 0.8935
+  AT-b3  k2 int8 1.0048 (0.9106 to 1.1017) | mean|l| int8 0.9336 (0.9168 to 0.9515) | k2 bf16 0.9439 (0.8739 to 1.0060) | mean|l| bf16 0.9390 (0.9205 to 0.9587)  [tk57-v3-S0T0-s13-step44-3743893]
+         int8, point values: k2 by bucket [0,64) 1.0007, [64,256) 0.9554, [256,1024) 0.9960, [1024,4096) 1.0525; equal-prompt k2 0.9847, mean|l| 0.9413
+  B -b3  k2 int8 0.4515 (0.4346 to 0.4689) | mean|l| int8 0.4599 (0.4497 to 0.4709) | k2 bf16 0.5046 (0.4883 to 0.5223) | mean|l| bf16 0.4919 (0.4816 to 0.5031)  [tk57-v3-S2C0-s13-step44-3743895]
+         int8, point values: k2 by bucket [0,64) 1.0944, [64,256) 0.4960, [256,1024) 0.4479, [1024,4096) 0.4245; equal-prompt k2 0.4587, mean|l| 0.4744
+  A -b3  k2 int8 0.9200 (0.8467 to 0.9937) | mean|l| int8 0.8541 (0.8385 to 0.8702) | k2 bf16 0.8342 (0.7791 to 0.8773) | mean|l| bf16 0.8620 (0.8454 to 0.8799)  [tk57-v3-S0C0-s13-step44-3743897]
+         int8, point values: k2 by bucket [0,64) 0.7559, [64,256) 0.8994, [256,1024) 0.9507, [1024,4096) 0.9661; equal-prompt k2 0.8814, mean|l| 0.8591
+  C -b3  k2 int8 0.9039 (0.8333 to 0.9735) | mean|l| int8 0.8777 (0.8623 to 0.8941) | k2 bf16 0.9099 (0.8811 to 0.9430) | mean|l| bf16 0.8879 (0.8708 to 0.9063)  [tk57-v3-S2C1-s13-step44-3743899]
+         int8, point values: k2 by bucket [0,64) 1.0518, [64,256) 0.9028, [256,1024) 0.9016, [1024,4096) 0.9259; equal-prompt k2 0.8807, mean|l| 0.8835
+ranges by arm over the three blocks: point values (lowest lower limit to highest upper limit)
+  A   k2 int8 0.9200 to 0.9946 (0.8467 to 1.0811) | mean|l| int8 0.8541 to 0.9146 (0.8385 to 0.9322) | k2 bf16 0.8342 to 0.9917 (0.7791 to 1.0314) | mean|l| bf16 0.8620 to 0.9260 (0.8454 to 0.9457)
+  AT  k2 int8 0.9214 to 1.0048 (0.8117 to 1.1017) | mean|l| int8 0.8907 to 0.9336 (0.8754 to 0.9515) | k2 bf16 0.9235 to 1.0046 (0.8739 to 1.0628) | mean|l| bf16 0.9021 to 0.9390 (0.8850 to 0.9587)
+  B   k2 int8 0.4515 to 0.5771 (0.4346 to 0.6052) | mean|l| int8 0.4599 to 0.5588 (0.4497 to 0.5703) | k2 bf16 0.4841 to 0.5673 (0.4686 to 0.5969) | mean|l| bf16 0.4919 to 0.5722 (0.4816 to 0.5851)
+  C   k2 int8 0.9039 to 1.0086 (0.8333 to 1.0911) | mean|l| int8 0.8777 to 0.9271 (0.8623 to 0.9450) | k2 bf16 0.9099 to 1.0292 (0.8811 to 1.1821) | mean|l| bf16 0.8879 to 0.9352 (0.8708 to 0.9551)
+  the three 8-bit models (B): k2 int8 0.4515 to 0.5771 (limits 0.4346 to 0.6052) | mean|l| int8 0.4599 to 0.5588 (limits 0.4497 to 0.5703) | k2 bf16 0.4841 to 0.5673 (limits 0.4686 to 0.5969) | mean|l| bf16 0.4919 to 0.5722 (limits 0.4816 to 0.5851)
+     int8 point values: k2 in [0,64) 0.9144 to 1.2521, in the three later buckets 0.4245 to 0.6719; equal-prompt k2 0.4587 to 0.5957, mean|l| 0.4744 to 0.5781
+  the nine others (A, AT, C): k2 int8 0.9039 to 1.0086 (limits 0.8117 to 1.1017) | mean|l| int8 0.8541 to 0.9336 (limits 0.8385 to 0.9515) | k2 bf16 0.8342 to 1.0292 (limits 0.7791 to 1.1821) | mean|l| bf16 0.8620 to 0.9390 (limits 0.8454 to 0.9587)
+     int8 point values: k2 in [0,64) 0.5786 to 1.3798, in the three later buckets 0.8840 to 1.0525; equal-prompt k2 0.8694 to 0.9951, mean|l| 0.8591 to 0.9413

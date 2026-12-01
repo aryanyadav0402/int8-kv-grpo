@@ -1,0 +1,4 @@
+# CPU-only test dependencies for the tests.
+# tests/test_mismatch_ref.py needs torch; the cluster runs torch 2.13.0+cu130 on Python 3.12.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu

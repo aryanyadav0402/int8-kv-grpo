@@ -1,0 +1,74 @@
+=== inputs (SHA-256, first 16)
+overlap.json 473f621165370fdd | controls passed: {'sanity_in_math_train': True, 'val500_in_math_test': True} | training problems found in the test file, 0-based rows: [4656]
+baseline-e0-math5000-3676530: scores.tsv 941832ecb442ba46  rows 5000  test file 11e460185dcd46c4  sampler flag 0  thinking {'enable_thinking': False}  engine 160/0.5/eager=False
+baseline-lr1e6-math5000-3676534: scores.tsv 647764c98bace957  rows 5000  test file 11e460185dcd46c4  sampler flag 0  thinking {'enable_thinking': False}  engine 160/0.5/eager=False
+baseline-a1-math5000-3676531: scores.tsv 952406e6f75b3458  rows 5000  test file 11e460185dcd46c4  sampler flag 0  thinking {'enable_thinking': False}  engine 160/0.5/eager=False
+recounts equal the manifests (count, correct, correct_decoded, clipped, generated tokens): yes, asserted for all three
+
+=== the models are the ones the merges wrote
+A1: merge wrote aa0c56d1cb6c800f, the evaluation loaded aa0c56d1cb6c800f, equal: True; folder /disk/scratch/USER/mismatch-lab/models/A1-lr3e6
+LR1: merge wrote 4fd6424b5b6d8802, the evaluation loaded 4fd6424b5b6d8802, equal: True; folder /disk/scratch/USER/mismatch-lab/models/pilot-lr1e6
+the two merged models differ from each other: yes; the untrained run names the hub model: Qwen/Qwen3-1.7B
+max_prompt_tokens on the test file: {'E0': 1363, 'LR1': 1363, 'A1': 1363} -> equal: True
+
+=== E, greedy accuracy on the MATH test file
+model                      all 5,000      without row 4656  clipped  clip %  clipped+right  mean len  median len
+untrained (hub)     3,495  = 0.6990      3,495  = 0.6991      172   3.44%              0     838.4       526.0
+lr 1e-6 pilot       3,548  = 0.7096      3,548  = 0.7097      251   5.02%              3     940.0       564.0
+lr 3e-6 pilot       3,760  = 0.7520      3,760  = 0.7522      548  10.96%              5    1178.8       626.0
+row 4656 (the one training problem in the test file), score per model: {'E0': 0, 'LR1': 0, 'A1': 0}
+finish reasons: {'E0': {'length': 172, 'stop': 4828}, 'LR1': {'length': 251, 'stop': 4749}, 'A1': {'length': 547, 'stop': 4453}}
+
+G = E(A1) - E0 = 5.30 pp on 4,999 problems;  T = G/3 = 1.77 pp
+D19's rule: stop if G < 4.0 pp -> no stop, E can carry the contrast
+check that must hold, E(A1) above E0: PASS
+our guess before the data, G on E 3 to 6 pp: inside
+for scale: one problem is 0.020 pp; T is 88 problems
+
+=== paired tables on the 4,999 problems (second minus first)
+untrained (hub) -> lr 3e-6 pilot: both right 3,218; only first 277; only second 542; both wrong 962
+    difference +5.30 pp, SE 0.57; 95% interval +4.19 to +6.41 (normal), +4.20 to +6.42 (bootstrap over problems, 10,000 draws); exact sign test p = 1.3e-20
+untrained (hub) -> lr 1e-6 pilot: both right 3,213; only first 282; only second 335; both wrong 1,169
+    difference +1.06 pp, SE 0.50; 95% interval +0.09 to +2.03 (normal), +0.08 to +2.04 (bootstrap over problems, 10,000 draws); exact sign test p = 0.036
+lr 1e-6 pilot -> lr 3e-6 pilot: both right 3,272; only first 276; only second 488; both wrong 963
+    difference +4.24 pp, SE 0.55; 95% interval +3.16 to +5.32 (normal), +3.16 to +5.32 (bootstrap over problems, 10,000 draws); exact sign test p = 1.6e-14
+so G is known to about +-1.1 pp from the size of the test set, and T = G/3 to about +-0.4 pp
+is the lower end of G's interval above the 4.0 pp floor? normal 4.19, bootstrap 4.20 -> yes
+
+=== clipping (an answer that reaches the 4,096-token cap), and E where no model was cut off
+untrained (hub)  clipped  172 of 4,999; of those the untrained model got right   0, this model got right 0
+lr 1e-6 pilot    clipped  250 of 4,999; of those the untrained model got right  46, this model got right 3
+lr 3e-6 pilot    clipped  547 of 4,999; of those the untrained model got right 118, this model got right 5
+problems no model clipped: 4,316 of 4,999
+    untrained (hub)  E on those 0.7764
+    lr 1e-6 pilot    E on those 0.7885
+    lr 3e-6 pilot    E on those 0.8489
+    gain of the lr 3e-6 model on those: +7.25 pp (95% +6.13 to +8.38); on all 4,999: +5.30 pp
+clipped by the lr 3e-6 model and not by the untrained one: 436; the untrained model had 118 of them right, the lr 3e-6 model 5
+clipped by the untrained model and not by the lr 3e-6 one: 61; the untrained model had 0 right, the lr 3e-6 model 41
+net of the two rows above, in pp of the test set: -1.44
+
+=== the lr 3e-6 model on val500, twice (check: within 3 pp of the in-training 0.756, and not the untrained answers)
+baseline-a1-val500-a-3676532: 384 of 500 = 0.7680; clipped 50; tokens 587,744; max_prompt_tokens 633; weights aa0c56d1cb6c800f; scores.tsv 794ca195195c050e
+baseline-a1-val500-b-3676533: 384 of 500 = 0.7680; clipped 50; tokens 587,744; max_prompt_tokens 633; weights aa0c56d1cb6c800f; scores.tsv 794ca195195c050e
+in-training step-44 validation 378 of 500; allowed 363 to 393; measured 384 (+1.2 pp) -> PASS
+the two runs give the same score file: True (reported, not a stop)
+
+=== P, sampled pass rate on the 256 training prompts, 8 samples each, BF16 engine
+same 256 prompts, in the same order, in all four runs: True
+data file hash equal in all four: True | model per run: {'pass-rate-speed2-bf16-a-3673879': 'Qwen/Qwen3-1.7B', 'pass-rate-speed2-bf16-b-3673889': 'Qwen/Qwen3-1.7B', 'pass-rate-p-lr1e6-3676536': '/disk/scratch/USER/mismatch-lab/models/pilot-lr1e6', 'pass-rate-p-a1-3676535': '/disk/scratch/USER/mismatch-lab/models/A1-lr3e6'}
+run                                  correct        P  clip %  mean len  all right  all wrong   mixed
+pass-rate-speed2-bf16-a-3673879          880   0.4297   2.25%    1371.5      0.129      0.199   0.672
+pass-rate-speed2-bf16-b-3673889          895   0.4370   2.69%    1362.0      0.090      0.203   0.707
+pass-rate-p-lr1e6-3676536                966   0.4717   4.98%    1570.4      0.090      0.152   0.758
+pass-rate-p-a1-3676535                  1178   0.5752  20.26%    2201.5      0.188      0.117   0.695
+P0 = mean of the two untrained runs = 0.4333; they differ by 0.73 pp
+sampling noise of one run's P from 8 samples a prompt (weights fixed), 1 SD: about 0.81 pp
+lr 1e-6 pilot: P = 0.4717; minus P0 = +3.83 pp, 95% +1.76 to +5.93 (bootstrap over prompts); prompts up 122, down 79, equal 55
+    on the 194 prompts with no clipped sample in this run or the untrained runs: 0.5071 against 0.4852 untrained (+2.19 pp)
+lr 3e-6 pilot: P = 0.5752; minus P0 = +14.18 pp, 95% +11.08 to +17.33 (bootstrap over prompts); prompts up 159, down 49, equal 48
+    on the 120 prompts with no clipped sample in this run or the untrained runs: 0.7219 against 0.5615 untrained (+16.04 pp)
+
+G on P = P(A1) - P0 = 14.18 pp;  T on P = 4.73 pp
+our guess before the data, G on P 9 to 14 pp: outside
+ratio of the two gains, P over E: 2.68

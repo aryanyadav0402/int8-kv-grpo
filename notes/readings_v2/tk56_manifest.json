@@ -1,0 +1,197 @@
+{
+  "alpha_json": "/home/USER/mismatch-lab/results/tk56-alpha-3691704/alpha.json",
+  "models": {
+    "A-b1": {
+      "arm": "A",
+      "block": 1,
+      "alpha_key": "S0C0_s11",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S0C0-s11-step44-3743880",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S0C0-s11-step22-3743883"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s0c0-s11-int8kv-3691656",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s0c0-s11-bf16-triton-3691657",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S0C0-s11-math5000-3691654",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S0C0-s11-3691655",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S0C0-s11-b8192-v3-3743529/metrics-3743529.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "62f524efcc91041342527520859b0a4b9623742419e13cefe9ae7b9230554565"
+    },
+    "AT-b1": {
+      "arm": "AT",
+      "block": 1,
+      "alpha_key": "S0T0_s11",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S0T0-s11-step44-3743881",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S0T0-s11-step22-3743884"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s0t0-s11-int8kv-3691661",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s0t0-s11-bf16-triton-3691662",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S0T0-s11-math5000-3691659",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S0T0-s11-3691660",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S0T0-s11-b8192-v3-3743529/metrics-3743529.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "54ba88731f47f5bed41c07b882f569cb4ef8de2f998c83337b829ef1fc75dc37"
+    },
+    "B-b1": {
+      "arm": "B",
+      "block": 1,
+      "alpha_key": "S2C0_s11",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S2C0-s11-step44-3743879",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S2C0-s11-step22-3743882"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c0-s11-int8kv-3691651",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c0-s11-bf16-triton-3691652",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S2C0-s11-math5000-3691649",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S2C0-s11-3691650",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S2C0-s11-b8192-v3-3743529/metrics-3743529.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "c1a41a70e1be499a5b21e62707a00240d49e05c4a0f0b9646951ed15af956efd"
+    },
+    "C-b1": {
+      "arm": "C",
+      "block": 1,
+      "alpha_key": "S2C1_s11",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S2C1-s11-step44-3743852",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S2C1-s11-step22-3743876"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c1-s11-int8kv-3690751",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c1-s11-bf16-triton-3690752",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S2C1-s11-math5000-3690749",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S2C1-s11-3743903",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S2C1-s11-b8192-v3-3690747/metrics-3690747.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s11-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "8deaaa4615ae8c2faaa40881455f877a57a2605e38e6e0e46e6cb9b895d46872"
+    },
+    "A-b2": {
+      "arm": "A",
+      "block": 2,
+      "alpha_key": "S0C0_s12",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S0C0-s12-step44-3743887",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S0C0-s12-step22-3743888"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s0c0-s12-int8kv-3691671",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s0c0-s12-bf16-triton-3691672",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S0C0-s12-math5000-3691669",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S0C0-s12-3691670",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S0C0-s12-b8192-v3-3743530/metrics-3743530.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "c5adf97cb28c5ba065aa322cea839151365bcc1afdbc2c741e65c07e55402e72"
+    },
+    "AT-b2": {
+      "arm": "AT",
+      "block": 2,
+      "alpha_key": "S0T0_s12",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S0T0-s12-step44-3743891",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S0T0-s12-step22-3743892"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s0t0-s12-int8kv-3691681",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s0t0-s12-bf16-triton-3691682",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S0T0-s12-math5000-3691679",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S0T0-s12-3691680",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S0T0-s12-b8192-v3-3743530/metrics-3743530.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "e69df49f7db585158511b7b3ee5e5a6c705096f527a982680be3d05752008d31"
+    },
+    "B-b2": {
+      "arm": "B",
+      "block": 2,
+      "alpha_key": "S2C0_s12",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S2C0-s12-step44-3743889",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S2C0-s12-step22-3743890"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c0-s12-int8kv-3691676",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c0-s12-bf16-triton-3691677",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S2C0-s12-math5000-3691674",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S2C0-s12-3691675",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S2C0-s12-b8192-v3-3743530/metrics-3743530.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "2782251aeca76ab0003854aae8c20d08cc91d0902025be0004e116db20cfab42"
+    },
+    "C-b2": {
+      "arm": "C",
+      "block": 2,
+      "alpha_key": "S2C1_s12",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S2C1-s12-step44-3743885",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S2C1-s12-step22-3743886"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c1-s12-int8kv-3691666",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c1-s12-bf16-triton-3691667",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S2C1-s12-math5000-3691664",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S2C1-s12-3691665",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S2C1-s12-b8192-v3-3743530/metrics-3743530.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "12d6ac4070bd584809b133085d0d3b379e3d8c190d80bbe9e6dd4aa8058c9682"
+    },
+    "A-b3": {
+      "arm": "A",
+      "block": 3,
+      "alpha_key": "S0C0_s13",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S0C0-s13-step44-3743897",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S0C0-s13-step22-3743898"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s0c0-s13-int8kv-3691696",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s0c0-s13-bf16-triton-3691697",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S0C0-s13-math5000-3691694",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S0C0-s13-3691695",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S0C0-s13-b8192-v3-3743531/metrics-3743531.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "65165c77a743a8e91406a0c4bcf5db16ef3e56be9adeb8905a50ffdd33ec950e"
+    },
+    "AT-b3": {
+      "arm": "AT",
+      "block": 3,
+      "alpha_key": "S0T0_s13",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S0T0-s13-step44-3743893",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S0T0-s13-step22-3743894"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s0t0-s13-int8kv-3691686",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s0t0-s13-bf16-triton-3691687",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S0T0-s13-math5000-3691684",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S0T0-s13-3691685",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S0T0-s13-b8192-v3-3743531/metrics-3743531.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "070ffa0abc1b62fc15fec19b14ecc12c165ffbb8ce342f284615c0de23e84db4"
+    },
+    "B-b3": {
+      "arm": "B",
+      "block": 3,
+      "alpha_key": "S2C0_s13",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S2C0-s13-step44-3743895",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S2C0-s13-step22-3743896"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c0-s13-int8kv-3691691",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c0-s13-bf16-triton-3691692",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S2C0-s13-math5000-3691689",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S2C0-s13-3691690",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S2C0-s13-b8192-v3-3743531/metrics-3743531.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "5f0922d7f5a46430b97dadc442dab543cebac6864c27e722c05a1b618acf200f"
+    },
+    "C-b3": {
+      "arm": "C",
+      "block": 3,
+      "alpha_key": "S2C1_s13",
+      "fixed_text": {
+        "44": "/home/USER/mismatch-lab/results/tk57-v3-S2C1-s13-step44-3743899",
+        "22": "/home/USER/mismatch-lab/results/tk57-v3-S2C1-s13-step22-3743900"
+      },
+      "f8": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c1-s13-int8kv-3691701",
+      "f16": "/home/USER/mismatch-lab/results/phase1/p1v3-s2c1-s13-bf16-triton-3691702",
+      "e4k": "/home/USER/mismatch-lab/results/baseline-v3-S2C1-s13-math5000-3691699",
+      "p4k": "/home/USER/mismatch-lab/results/pass-rate-p-v3-S2C1-s13-3691700",
+      "metrics": "/home/USER/mismatch-lab/results/run-arm-S2C1-s13-b8192-v3-3743531/metrics-3743531.jsonl",
+      "expect_model": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+      "expect_sha": "adc8273a4e3b10d67c5351530ed34ee3f324f50b1660715207df20796f4420fa"
+    }
+  }
+}

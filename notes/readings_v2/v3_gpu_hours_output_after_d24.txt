@@ -1,0 +1,8 @@
+run at 2026-11-26 17:42 GMT
+training                               4 jobs (COMPLETED 4): 94.2 GPU-hours
+follow-ups                            60 jobs (COMPLETED 59, FAILED 1): 21.7 GPU-hours
+alpha                                  1 jobs (COMPLETED 1): 1.3 GPU-hours
+scoring, v3 (24 jobs)                 24 jobs (COMPLETED 24): 72.1 GPU-hours
+scoring, D24 descriptive (4 jobs)      4 jobs (COMPLETED 4): 18.2 GPU-hours
+the reading's jobs (all but D24's)   189.3 GPU-hours
+all                                  207.6 GPU-hours

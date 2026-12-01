@@ -1,0 +1,53 @@
+input: ~/Projects/mismatch-lab-results/v2/results/tk53-token-weights-3689623/token_weights.json
+sha256: ebf5bc77a493b06ca052db2a921e0f0b4f4a32cee7f4fad068bfd48cd89dcd77
+min_string (strings with fewer tokens are left out of the table): 20
+== untrained_int8 (tokens 1403722; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   20602.5268 over  1403722 tokens | first token: sum l^2      0.2490 over  1024 tokens, share  0.001% | mean l^2: first   0.00024, all  0.01468, ratio     0.02
+   table  total sum l^2   19353.9858 over  1380371 tokens | first token: sum l^2      0.0357 over  1023 tokens, share  0.000% | mean l^2: first   0.00003, all  0.01402, ratio     0.00
+== untrained_bf16 (tokens 1409430; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2    1348.7458 over  1409430 tokens | first token: sum l^2      0.0138 over  1024 tokens, share  0.001% | mean l^2: first   0.00001, all  0.00096, ratio     0.01
+   table  total sum l^2    1279.9301 over  1386369 tokens | first token: sum l^2      0.0138 over  1024 tokens, share  0.001% | mean l^2: first   0.00001, all  0.00092, ratio     0.01
+== A1 (tokens 2108980; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   27217.1186 over  2108980 tokens | first token: sum l^2     47.4969 over  1024 tokens, share  0.175% | mean l^2: first   0.04638, all  0.01291, ratio     3.59
+   table  total sum l^2   25939.9165 over  2088015 tokens | first token: sum l^2     47.4969 over  1020 tokens, share  0.183% | mean l^2: first   0.04657, all  0.01242, ratio     3.75
+== A2 (tokens 1991126; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   27217.4358 over  1991126 tokens | first token: sum l^2      2.9709 over  1024 tokens, share  0.011% | mean l^2: first   0.00290, all  0.01367, ratio     0.21
+   table  total sum l^2   26279.0919 over  1968857 tokens | first token: sum l^2      2.9709 over  1024 tokens, share  0.011% | mean l^2: first   0.00290, all  0.01335, ratio     0.22
+== A3 (tokens 2141448; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   30260.8916 over  2141448 tokens | first token: sum l^2      2.0457 over  1024 tokens, share  0.007% | mean l^2: first   0.00200, all  0.01413, ratio     0.14
+   table  total sum l^2   29168.8021 over  2116927 tokens | first token: sum l^2      2.0457 over  1024 tokens, share  0.007% | mean l^2: first   0.00200, all  0.01378, ratio     0.14
+== B1 (tokens 2374581; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2  349194.1108 over  2374581 tokens | first token: sum l^2  16053.7311 over  1024 tokens, share  4.597% | mean l^2: first  15.67747, all  0.14706, ratio   106.61
+   table  total sum l^2  338567.8267 over  2342549 tokens | first token: sum l^2  12998.3568 over   687 tokens, share  3.839% | mean l^2: first  18.92046, all  0.14453, ratio   130.91
+== B2 (tokens 2452890; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2  320148.2158 over  2452890 tokens | first token: sum l^2   3030.3416 over  1024 tokens, share  0.947% | mean l^2: first   2.95932, all  0.13052, ratio    22.67
+   table  total sum l^2  314135.8980 over  2428972 tokens | first token: sum l^2   1889.5324 over   984 tokens, share  0.602% | mean l^2: first   1.92026, all  0.12933, ratio    14.85
+== B3 (tokens 2407119; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2  108429.8113 over  2407119 tokens | first token: sum l^2   1380.1505 over  1024 tokens, share  1.273% | mean l^2: first   1.34780, all  0.04505, ratio    29.92
+   table  total sum l^2  106808.1815 over  2386059 tokens | first token: sum l^2   1311.9656 over  1015 tokens, share  1.228% | mean l^2: first   1.29258, all  0.04476, ratio    28.88
+== C1 (tokens 2257858; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   22328.5389 over  2257858 tokens | first token: sum l^2      0.0213 over  1024 tokens, share  0.000% | mean l^2: first   0.00002, all  0.00989, ratio     0.00
+   table  total sum l^2   21155.6396 over  2231587 tokens | first token: sum l^2      0.0213 over  1024 tokens, share  0.000% | mean l^2: first   0.00002, all  0.00948, ratio     0.00
+== C2 (tokens 2045704; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   28332.2078 over  2045704 tokens | first token: sum l^2      0.0136 over  1024 tokens, share  0.000% | mean l^2: first   0.00001, all  0.01385, ratio     0.00
+   table  total sum l^2   27185.4044 over  2022037 tokens | first token: sum l^2      0.0136 over  1024 tokens, share  0.000% | mean l^2: first   0.00001, all  0.01344, ratio     0.00
+== C3 (tokens 2354674; cells cover every token: yes; first tokens in cells 1024)
+   cells  total sum l^2   32667.8797 over  2354674 tokens | first token: sum l^2      0.0005 over  1024 tokens, share  0.000% | mean l^2: first   0.00000, all  0.01387, ratio     0.00
+   table  total sum l^2   31298.7094 over  2329502 tokens | first token: sum l^2      0.0005 over  1024 tokens, share  0.000% | mean l^2: first   0.00000, all  0.01344, ratio     0.00
+
+untrained, int8 over BF16, total sum l^2: cells 20602.5 / 1348.7 = 15.28; table 19354.0 / 1279.9 = 15.12
+untrained int8, largest strings by sum l^2 (share of the table's total; of all cells):
+   '1|3'          n  27532  sum l^2   2017.3   10.4%    9.8%
+   '1|1'          n  52554  sum l^2   1026.4    5.3%    5.0%
+   '1|7'          n   9151  sum l^2    972.1    5.0%    4.7%
+   '1| '          n  84382  sum l^2    631.0    3.3%    3.1%
+   '1|\n\n'       n  18663  sum l^2    630.0    3.3%    3.1%
+   '1|2'          n  50643  sum l^2    619.1    3.2%    3.0%
+   '1|9'          n   9356  sum l^2    510.1    2.6%    2.5%
+   '1|6'          n  13775  sum l^2    397.5    2.1%    1.9%
+B1, first-token strings: '0|We' n 407 mean l -3.570 sum l^2 10220.8; '0|Let' n 98 mean l -3.431 sum l^2 1534.1; '0|Okay' n 57 mean l -1.511 sum l^2 391.3
+A1 first-token sum l^2: cells 47.4969, table 47.4969
+B1 first-token sum l^2: cells 16053.7311, table 12998.3568
+C1 first-token sum l^2: cells 0.0213, table 0.0213
+
+roundings for the paper (B1): over all tokens, the first token holds 16,054 of 349,194 (4.6%), and per token its mean l^2 is about 107 times the mean over all tokens; in the table, 12,998 of 338,568 (3.8%), about 131 times

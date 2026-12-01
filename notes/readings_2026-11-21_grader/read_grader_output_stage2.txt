@@ -1,0 +1,101 @@
+A1: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-a1-math5000-3676531/predictions.jsonl; R0 differs from the recorded score on 0
+A2: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S0C0-cmp-rs2-math5000-3676628/predictions.jsonl; R0 differs from the recorded score on 0
+A3: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S0C0-cmp-rs3-math5000-3677323/predictions.jsonl; R0 differs from the recorded score on 0
+B1: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S2C0-cmp-rs1-math5000-3677312/predictions.jsonl; R0 differs from the recorded score on 0
+B2: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S2C0-cmp-rs2-math5000-3677466/predictions.jsonl; R0 differs from the recorded score on 0
+B3: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-S2C0-cmp-rs3-math5000-3677477/predictions.jsonl; R0 differs from the recorded score on 0
+C1: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-S2C1-cmp-rs1-math5000-3688058/predictions.jsonl; R0 differs from the recorded score on 0
+C2: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-S2C1-cmp-rs2-math5000-3688076/predictions.jsonl; R0 differs from the recorded score on 0
+C3: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-S2C1-cmp-rs3-math5000-3688094/predictions.jsonl; R0 differs from the recorded score on 0
+A1_8k: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-cap8k-A1-math5000-3678457/predictions.jsonl; R0 differs from the recorded score on 0
+A2_8k: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-cap8k-A2-math5000-3678461/predictions.jsonl; R0 differs from the recorded score on 0
+A3_8k: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-cap8k-A3-math5000-3678465/predictions.jsonl; R0 differs from the recorded score on 0
+B1_8k: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-cap8k-B1-math5000-3678458/predictions.jsonl; R0 differs from the recorded score on 0
+B2_8k: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-cap8k-B2-math5000-3678462/predictions.jsonl; R0 differs from the recorded score on 0
+B3_8k: 5000 answers from ~/Projects/mismatch-lab-results/v1/results/baseline-cap8k-B3-math5000-3678466/predictions.jsonl; R0 differs from the recorded score on 0
+C1_8k: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-cap8k-C1-math5000-3688062/predictions.jsonl; R0 differs from the recorded score on 0
+C2_8k: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-cap8k-C2-math5000-3688080/predictions.jsonl; R0 differs from the recorded score on 0
+C3_8k: 5000 answers from ~/Projects/mismatch-lab-results/v2/results/baseline-cap8k-C3-math5000-3688098/predictions.jsonl; R0 differs from the recorded score on 0
+IDENTITY CHECK PASSED: R0 reproduces every recorded score.
+
+Per run, all answers (accuracy in %):
+A1       n  5000 | R0  75.20 R1  75.20 R2  75.12 R3  75.04 R4  75.26 | no box  531, 2+ boxes   40, think tag    0, cut  547 (credited   4), fbox only 0
+A2       n  5000 | R0  75.60 R1  75.60 R2  75.60 R3  75.38 R4  75.70 | no box  487, 2+ boxes   42, think tag    0, cut  493 (credited   0), fbox only 0
+A3       n  5000 | R0  75.62 R1  75.62 R2  75.58 R3  75.30 R4  75.66 | no box  474, 2+ boxes   47, think tag    0, cut  492 (credited   2), fbox only 0
+B1       n  5000 | R0  74.30 R1  73.74 R2  73.64 R3  73.98 R4  74.48 | no box  668, 2+ boxes   68, think tag  620, cut  716 (credited  33), fbox only 0
+B2       n  5000 | R0  74.82 R1  74.08 R2  74.00 R3  74.56 R4  74.86 | no box  708, 2+ boxes   48, think tag  283, cut  759 (credited  41), fbox only 0
+B3       n  5000 | R0  74.86 R1  74.82 R2  74.82 R3  74.72 R4  74.86 | no box  647, 2+ boxes   44, think tag   18, cut  649 (credited   2), fbox only 0
+C1       n  5000 | R0  74.90 R1  74.90 R2  74.88 R3  74.54 R4  75.02 | no box  517, 2+ boxes   63, think tag    0, cut  531 (credited   1), fbox only 0
+C2       n  5000 | R0  75.40 R1  75.40 R2  75.34 R3  75.00 R4  75.56 | no box  444, 2+ boxes   77, think tag    0, cut  476 (credited   3), fbox only 0
+C3       n  5000 | R0  76.28 R1  76.28 R2  76.24 R3  76.00 R4  76.42 | no box  538, 2+ boxes   55, think tag    0, cut  554 (credited   2), fbox only 0
+A1_8k    n  5000 | R0  76.78 R1  76.78 R2  76.72 R3  76.64 R4  76.82 | no box  358, 2+ boxes   56, think tag    0, cut  378 (credited   3), fbox only 0
+A2_8k    n  5000 | R0  76.96 R1  76.96 R2  76.90 R3  76.66 R4  77.10 | no box  330, 2+ boxes   60, think tag    0, cut  357 (credited   3), fbox only 0
+A3_8k    n  5000 | R0  76.58 R1  76.58 R2  76.56 R3  76.30 R4  76.60 | no box  265, 2+ boxes   69, think tag    0, cut  281 (credited   1), fbox only 0
+B1_8k    n  5000 | R0  78.20 R1  78.04 R2  78.02 R3  78.04 R4  78.50 | no box  323, 2+ boxes   85, think tag  717, cut  342 (credited   9), fbox only 0
+B2_8k    n  5000 | R0  79.36 R1  79.16 R2  79.12 R3  79.10 R4  79.54 | no box  333, 2+ boxes   70, think tag  362, cut  352 (credited  12), fbox only 0
+B3_8k    n  5000 | R0  77.28 R1  77.20 R2  77.18 R3  77.10 R4  77.28 | no box  355, 2+ boxes   51, think tag   39, cut  363 (credited   5), fbox only 0
+C1_8k    n  5000 | R0  76.06 R1  76.06 R2  75.94 R3  75.64 R4  76.18 | no box  318, 2+ boxes   80, think tag    0, cut  351 (credited   6), fbox only 0
+C2_8k    n  5000 | R0  77.26 R1  77.26 R2  77.20 R3  76.86 R4  77.40 | no box  252, 2+ boxes   88, think tag    0, cut  288 (credited   3), fbox only 0
+C3_8k    n  5000 | R0  79.14 R1  79.14 R2  79.12 R3  78.80 R4  79.32 | no box  265, 2+ boxes   75, think tag    0, cut  278 (credited   1), fbox only 0
+
+Per run, thinking-style answers only:
+A1       none
+A2       none
+A3       none
+B1       n   966 | R0  72.57 R1  69.67 R2  69.46 R3  72.36 R4  72.57 | no box  175, 2+ boxes   10, think tag  620, cut  215 (credited  30), fbox only 0
+B2       n   576 | R0  65.80 R1  59.38 R2  59.03 R3  65.10 R4  65.80 | no box  156, 2+ boxes    7, think tag  283, cut  199 (credited  39), fbox only 0
+B3       n    19 | R0  42.11 R1  31.58 R2  31.58 R3  42.11 R4  42.11 | no box    2, 2+ boxes    0, think tag   18, cut    6 (credited   2), fbox only 0
+C1       none
+C2       none
+C3       none
+A1_8k    none
+A2_8k    none
+A3_8k    none
+B1_8k    n   991 | R0  80.73 R1  79.92 R2  79.92 R3  80.63 R4  80.93 | no box   62, 2+ boxes   14, think tag  717, cut   77 (credited   8), fbox only 0
+B2_8k    n   576 | R0  76.56 R1  74.83 R2  74.83 R3  76.22 R4  76.56 | no box   70, 2+ boxes    7, think tag  362, cut   83 (credited  10), fbox only 0
+B3_8k    n    40 | R0  40.00 R1  30.00 R2  30.00 R3  37.50 R4  40.00 | no box    1, 2+ boxes    2, think tag   39, cut    9 (credited   4), fbox only 0
+C1_8k    none
+C2_8k    none
+C3_8k    none
+
+Arm means of run accuracy (%), and the change from R0:
+A 4k (3 runs): R0 75.47 (+0.00), R1 75.47 (+0.00), R2 75.43 (-0.04), R3 75.24 (-0.23), R4 75.54 (+0.07)
+A 8k (3 runs): R0 76.77 (+0.00), R1 76.77 (+0.00), R2 76.73 (-0.05), R3 76.53 (-0.24), R4 76.84 (+0.07)
+B 4k (3 runs): R0 74.66 (+0.00), R1 74.21 (-0.45), R2 74.15 (-0.51), R3 74.42 (-0.24), R4 74.73 (+0.07)
+B 8k (3 runs): R0 78.28 (+0.00), R1 78.13 (-0.15), R2 78.11 (-0.17), R3 78.08 (-0.20), R4 78.44 (+0.16)
+C 4k (3 runs): R0 75.53 (+0.00), R1 75.53 (+0.00), R2 75.49 (-0.04), R3 75.18 (-0.35), R4 75.67 (+0.14)
+C 8k (3 runs): R0 77.49 (+0.00), R1 77.49 (+0.00), R2 77.42 (-0.07), R3 77.10 (-0.39), R4 77.63 (+0.15)
+
+What matters (README): under R1 or R2, an arm mean or a difference of arm means moving >= 1.0 pp.
+B - A at 4k under R0: -0.81 pp (R0 -0.81, change +0.00)
+B - A at 4k under R1: -1.26 pp (R0 -0.81, change -0.45)
+B - A at 4k under R2: -1.28 pp (R0 -0.81, change -0.47)
+B - A at 4k under R3: -0.82 pp (R0 -0.81, change -0.01)
+B - A at 4k under R4: -0.81 pp (R0 -0.81, change +0.01)
+B - C at 4k under R0: -0.87 pp (R0 -0.87, change +0.00)
+B - C at 4k under R1: -1.31 pp (R0 -0.87, change -0.45)
+B - C at 4k under R2: -1.33 pp (R0 -0.87, change -0.47)
+B - C at 4k under R3: -0.76 pp (R0 -0.87, change +0.11)
+B - C at 4k under R4: -0.93 pp (R0 -0.87, change -0.07)
+C - A at 4k under R0: +0.05 pp (R0 +0.05, change +0.00)
+C - A at 4k under R1: +0.05 pp (R0 +0.05, change +0.00)
+C - A at 4k under R2: +0.05 pp (R0 +0.05, change +0.00)
+C - A at 4k under R3: -0.06 pp (R0 +0.05, change -0.11)
+C - A at 4k under R4: +0.13 pp (R0 +0.05, change +0.07)
+B - A at 8k under R0: +1.51 pp (R0 +1.51, change +0.00)
+B - A at 8k under R1: +1.36 pp (R0 +1.51, change -0.15)
+B - A at 8k under R2: +1.38 pp (R0 +1.51, change -0.13)
+B - A at 8k under R3: +1.55 pp (R0 +1.51, change +0.04)
+B - A at 8k under R4: +1.60 pp (R0 +1.51, change +0.09)
+B - C at 8k under R0: +0.79 pp (R0 +0.79, change +0.00)
+B - C at 8k under R1: +0.65 pp (R0 +0.79, change -0.15)
+B - C at 8k under R2: +0.69 pp (R0 +0.79, change -0.11)
+B - C at 8k under R3: +0.98 pp (R0 +0.79, change +0.19)
+B - C at 8k under R4: +0.81 pp (R0 +0.79, change +0.01)
+C - A at 8k under R0: +0.71 pp (R0 +0.71, change +0.00)
+C - A at 8k under R1: +0.71 pp (R0 +0.71, change +0.00)
+C - A at 8k under R2: +0.69 pp (R0 +0.71, change -0.02)
+C - A at 8k under R3: +0.57 pp (R0 +0.71, change -0.15)
+C - A at 8k under R4: +0.79 pp (R0 +0.71, change +0.08)
+
+FLAGGED: nothing moves by 1.0 pp or more under R1 or R2

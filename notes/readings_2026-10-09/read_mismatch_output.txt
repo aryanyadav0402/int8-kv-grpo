@@ -1,0 +1,70 @@
+--- generation settings and volume
+bf16         dtype=bfloat16 quantization=None kv_cache_dtype=None attention_backend=None max_num_seqs=256 gpu_memory_utilization=0.65 max_tokens=4096 max_model_len=6144 n_prompts=256 samples=4 temperature=1.0 top_p=1.0 top_k=-1 seed=42 logprobs_mode=processed_logprobs rows=1024 generated_tokens=1403931 vllm_disabled_kernels=None
+             tokens/s=3596.8 gen_s=390.3 prompt_sha=57c5ee48dcab primary=recorded
+bf16-triton  dtype=bfloat16 quantization=None kv_cache_dtype=None attention_backend=TRITON_ATTN max_num_seqs=256 gpu_memory_utilization=0.65 max_tokens=4096 max_model_len=6144 n_prompts=256 samples=4 temperature=1.0 top_p=1.0 top_k=-1 seed=42 logprobs_mode=processed_logprobs rows=1024 generated_tokens=1409430 vllm_disabled_kernels=None
+             tokens/s=3922.3 gen_s=359.3 prompt_sha=57c5ee48dcab primary=recorded
+fp8w-marlin  dtype=bfloat16 quantization=fp8 kv_cache_dtype=None attention_backend=None max_num_seqs=256 gpu_memory_utilization=0.65 max_tokens=4096 max_model_len=6144 n_prompts=256 samples=4 temperature=1.0 top_p=1.0 top_k=-1 seed=42 logprobs_mode=processed_logprobs rows=1024 generated_tokens=1353854 vllm_disabled_kernels=CutlassFP8ScaledMMLinearKernel
+             tokens/s=3734.9 gen_s=362.5 prompt_sha=57c5ee48dcab primary=recorded
+int8kv       dtype=bfloat16 quantization=None kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN max_num_seqs=256 gpu_memory_utilization=0.65 max_tokens=4096 max_model_len=6144 n_prompts=256 samples=4 temperature=1.0 top_p=1.0 top_k=-1 seed=42 logprobs_mode=processed_logprobs rows=1024 generated_tokens=1403722 vllm_disabled_kernels=None
+             tokens/s=3919.9 gen_s=358.1 prompt_sha=57c5ee48dcab primary=recorded
+int4kv       dtype=bfloat16 quantization=None kv_cache_dtype=int4_per_token_head attention_backend=TRITON_ATTN max_num_seqs=256 gpu_memory_utilization=0.65 max_tokens=4096 max_model_len=6144 n_prompts=256 samples=4 temperature=1.0 top_p=1.0 top_k=-1 seed=42 logprobs_mode=processed_logprobs rows=1024 generated_tokens=1684155 vllm_disabled_kernels=None
+             tokens/s=3827.9 gen_s=440.0 prompt_sha=57c5ee48dcab primary=recorded
+
+--- the job's numbers (primary comparison)
+mode          seqs    tokens nonfin   mean|d|   p99|d|   max|d|         k1         k3    tok>2x  ESSraw  ESS C2  ESS C4 mean len
+bf16          1024   1403931      0   0.00875   0.1481    3.256  4.843e-04  4.778e-04  5.70e-06  0.2474  0.6052  0.4797   1371.0
+bf16-triton   1024   1409430      0   0.00879   0.1481    2.847  4.874e-04  4.748e-04  7.10e-06  0.3191  0.6032  0.4871   1376.4
+fp8w-marlin   1024   1353854      0   0.02346   0.3663   14.563  3.301e-03  3.235e-03  4.09e-04  0.0187  0.2084  0.1562   1322.1
+int8kv        1024   1403722      0   0.02560   0.3996   33.277  4.483e-03  4.511e-03  6.80e-04  0.0153  0.1654  0.1231   1370.8
+int4kv        1024   1684155      0   0.24267   3.6035   56.812  1.592e-01  1.546e-01  1.25e-02  0.0012  0.0012  0.0012   1644.7
+
+--- recomputed from the raw per-sequence lists, against the job's values
+bf16         ESS raw/C2/C4 0.2474/0.6052/0.4797 equal to the job's: True;  k1 from sequence sums 4.8428e-04 equal: True;  sequences outside a 2x ratio: 54.69%;  sum of lengths 1403931 vs tokens_total 1403931
+bf16-triton  ESS raw/C2/C4 0.3191/0.6032/0.4871 equal to the job's: True;  k1 from sequence sums 4.8742e-04 equal: True;  sequences outside a 2x ratio: 56.45%;  sum of lengths 1409430 vs tokens_total 1409430
+fp8w-marlin  ESS raw/C2/C4 0.0187/0.2084/0.1562 equal to the job's: True;  k1 from sequence sums 3.3013e-03 equal: True;  sequences outside a 2x ratio: 89.36%;  sum of lengths 1353854 vs tokens_total 1353854
+int8kv       ESS raw/C2/C4 0.0153/0.1654/0.1231 equal to the job's: True;  k1 from sequence sums 4.4834e-03 equal: True;  sequences outside a 2x ratio: 91.02%;  sum of lengths 1403722 vs tokens_total 1403722
+int4kv       ESS raw/C2/C4 0.0012/0.0012/0.0012 equal to the job's: True;  k1 from sequence sums 1.5920e-01 equal: True;  sequences outside a 2x ratio: 100.00%;  sum of lengths 1684155 vs tokens_total 1684155
+
+--- mean |d| by token position (the job's buckets)
+bf16         0-64: 0.00999  64-256: 0.01100  256-1024: 0.00861  1024-4096: 0.00793
+bf16-triton  0-64: 0.01010  64-256: 0.01100  256-1024: 0.00871  1024-4096: 0.00792
+fp8w-marlin  0-64: 0.02776  64-256: 0.03043  256-1024: 0.02289  1024-4096: 0.02080
+int8kv       0-64: 0.03252  64-256: 0.03275  256-1024: 0.02561  1024-4096: 0.02208
+int4kv       0-64: 0.30882  64-256: 0.25023  256-1024: 0.24146  1024-4096: 0.23614
+
+--- sequence-level ESS by answer length (weights = exp(sequence log ratio), +/-20 bound as in verl)
+mode                           0-64                 64-256               256-1024              1024-2048              2048-4096              4096-8192   (n, ESS raw, ESS C2, share outside 2x)
+bf16                            n=0      3 0.855 0.882 33%    474 0.445 0.698 42%    348 0.346 0.575 59%    176 0.103 0.432 77%     23 0.318 0.463 74%
+bf16-triton                     n=0      3 0.800 0.800 33%    471 0.555 0.694 44%    349 0.254 0.568 63%    176 0.191 0.459 72%     25 0.426 0.426 84%
+fp8w-marlin                     n=0      6 0.426 0.426 67%    491 0.025 0.308 83%    339 0.085 0.146 94%    168 0.034 0.061 98%    20 0.076 0.076 100%
+int8kv                          n=0     11 0.409 0.409 64%    463 0.041 0.246 86%    360 0.011 0.114 95%    163 0.047 0.062 96%    27 0.071 0.071 100%
+int4kv                          n=0     4 1.000 1.000 100%   365 0.003 0.003 100%   351 1.000 1.000 100%   243 1.000 1.000 100%    61 1.000 1.000 100%
+
+--- against the fresh BF16 run, and D18's yardstick (k3 > 1e-3 and at least 5 times BF16's)
+bf16         k3 4.778e-04 =     1.00 x BF16;  mean|d|    1.00 x;  p99|d|    1.00 x;  k3 > 1e-3: False;  >= 5x: False;  condition 1 met: False
+bf16-triton  k3 4.748e-04 =     0.99 x BF16;  mean|d|    1.00 x;  p99|d|    1.00 x;  k3 > 1e-3: False;  >= 5x: False;  condition 1 met: False;  our guess 0.5x to 2.0x: inside
+fp8w-marlin  k3 3.235e-03 =     6.77 x BF16;  mean|d|    2.68 x;  p99|d|    2.47 x;  k3 > 1e-3: True;  >= 5x: True;  condition 1 met: True;  our guess 30.0x to infx: OUTSIDE
+int8kv       k3 4.511e-03 =     9.44 x BF16;  mean|d|    2.93 x;  p99|d|    2.70 x;  k3 > 1e-3: True;  >= 5x: True;  condition 1 met: True;  our guess 1.5x to 10.0x: inside
+int4kv       k3 1.546e-01 =   323.64 x BF16;  mean|d|   27.73 x;  p99|d|   24.33 x;  k3 > 1e-3: True;  >= 5x: True;  condition 1 met: True;  our guess 30.0x to infx: inside
+
+--- rejection prediction (rejection-prediction-3673901): the two presets, overall and by length
+p1h-sail-bf16            seqs 1024  tokens 1403931 (non-finite 0)  token-TIS clip fraction 9.60e-06
+                         C2 (sequence ratio outside 2x): rejects 560 = 54.69%  mean length kept 1090.9 / rejected 1603.1
+                         C3 (mean K3 > 1e-3):            rejects 24 = 2.34%  mean length kept 1387.4 / rejected 690.1  per-sequence mean K3: mean 5.19e-04 p50 4.86e-04 p90 7.61e-04 p99 1.45e-03
+                         by length: 0-64: n=0  64-256: n=3 C2 33% C3 33%  256-1024: n=474 C2 42% C3 4%  1024-2048: n=348 C2 59% C3 1%  2048-4096: n=176 C2 77% C3 1%  4096-8192: n=23 C2 74% C3 0%
+p1h-sail-bf16-triton     seqs 1024  tokens 1409430 (non-finite 0)  token-TIS clip fraction 8.83e-06
+                         C2 (sequence ratio outside 2x): rejects 578 = 56.45%  mean length kept 1111.7 / rejected 1580.7
+                         C3 (mean K3 > 1e-3):            rejects 27 = 2.64%  mean length kept 1393.5 / rejected 745.4  per-sequence mean K3: mean 5.11e-04 p50 4.81e-04 p90 7.53e-04 p99 1.19e-03
+                         by length: 0-64: n=0  64-256: n=3 C2 33% C3 0%  256-1024: n=471 C2 44% C3 4%  1024-2048: n=349 C2 63% C3 2%  2048-4096: n=176 C2 72% C3 0%  4096-8192: n=25 C2 84% C3 0%
+p1h-sail-fp8w-marlin     seqs 1024  tokens 1353854 (non-finite 0)  token-TIS clip fraction 4.86e-04
+                         C2 (sequence ratio outside 2x): rejects 915 = 89.36%  mean length kept 778.6 / rejected 1386.9
+                         C3 (mean K3 > 1e-3):            rejects 1009 = 98.54%  mean length kept 1114.3 / rejected 1325.2  per-sequence mean K3: mean 3.70e-03 p50 3.19e-03 p90 5.72e-03 p99 1.08e-02
+                         by length: 0-64: n=0  64-256: n=6 C2 67% C3 100%  256-1024: n=491 C2 83% C3 98%  1024-2048: n=339 C2 94% C3 99%  2048-4096: n=168 C2 98% C3 99%  4096-8192: n=20 C2 100% C3 95%
+p1h-sail-int8kv          seqs 1024  tokens 1403722 (non-finite 0)  token-TIS clip fraction 7.84e-04
+                         C2 (sequence ratio outside 2x): rejects 932 = 91.02%  mean length kept 877.6 / rejected 1419.5
+                         C3 (mean K3 > 1e-3):            rejects 1016 = 99.22%  mean length kept 972.4 / rejected 1374.0  per-sequence mean K3: mean 4.92e-03 p50 3.91e-03 p90 8.08e-03 p99 2.18e-02
+                         by length: 0-64: n=0  64-256: n=11 C2 64% C3 100%  256-1024: n=463 C2 86% C3 99%  1024-2048: n=360 C2 95% C3 99%  2048-4096: n=163 C2 96% C3 100%  4096-8192: n=27 C2 100% C3 100%
+p1h-sail-int4kv          seqs 1024  tokens 1684155 (non-finite 0)  token-TIS clip fraction 1.25e-02
+                         C2 (sequence ratio outside 2x): rejects 1024 = 100.00%  mean length kept - / rejected 1644.7
+                         C3 (mean K3 > 1e-3):            rejects 1024 = 100.00%  mean length kept - / rejected 1644.7  per-sequence mean K3: mean 1.61e-01 p50 1.45e-01 p90 2.39e-01 p99 4.41e-01
+                         by length: 0-64: n=0  64-256: n=4 C2 100% C3 100%  256-1024: n=365 C2 100% C3 100%  1024-2048: n=351 C2 100% C3 100%  2048-4096: n=243 C2 100% C3 100%  4096-8192: n=61 C2 100% C3 100%

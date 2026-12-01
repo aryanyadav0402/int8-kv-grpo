@@ -1,0 +1,2 @@
+E gain from the 8k cap: A [1.56, 1.36, 0.96], B [3.9, 4.54, 2.4]; B - A +2.32 pp (Welch, 2.31 df, 95% -0.18 to +4.82)
+P gain from the 8k cap: A [10.01, 6.25, 7.18], B [10.64, 12.99, 12.3]; B - A +4.17 pp (Welch, 3.32 df, 95% +0.17 to +8.17)

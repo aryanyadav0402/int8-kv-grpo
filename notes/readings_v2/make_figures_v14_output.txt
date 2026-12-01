@@ -1,0 +1,43 @@
+== Figure 1, alpha (point, interval)
+  first study A1  0.5428 (0.5337 to 0.5498)
+  first study A2  0.3586 (0.3462 to 0.3689)
+  first study A3  0.2666 (0.2585 to 0.2734)
+  first study B1  0.8733 (0.8462 to 0.8942)
+  first study B2  0.8342 (0.8086 to 0.8549)
+  first study B3  1.0632 (1.0450 to 1.0775)
+  first study C1  0.4110 (0.3950 to 0.4230)
+  first study C2  0.1910 (0.1810 to 0.1990)
+  first study C3  0.4660 (0.4480 to 0.4800)
+  replication A  block 1  0.362 (0.347 to 0.374)
+  replication AT block 1  0.164 (0.154 to 0.172)
+  replication B  block 1  0.810 (0.787 to 0.828)
+  replication C  block 1  0.458 (0.442 to 0.471)
+  replication A  block 2  0.224 (0.210 to 0.235)
+  replication AT block 2  0.359 (0.347 to 0.369)
+  replication B  block 2  0.785 (0.761 to 0.804)
+  replication C  block 2  0.228 (0.208 to 0.244)
+  replication A  block 3  0.378 (0.365 to 0.389)
+  replication AT block 3  0.243 (0.232 to 0.253)
+  replication B  block 3  0.953 (0.929 to 0.972)
+  replication C  block 3  0.259 (0.245 to 0.272)
+== Figure 3 (fig:k2), k2 on the fixed corpus under int8 (replication, step 44)
+  A  block 1  7.1296e-03
+  AT block 1  9.1192e-03
+  B  block 1  8.2442e-02
+  C  block 1  6.6131e-03
+  A  block 2  9.2664e-03
+  AT block 2  1.0008e-02
+  B  block 2  1.6950e-01
+  C  block 2  8.7952e-03
+  A  block 3  1.1619e-02
+  AT block 3  7.1988e-03
+  B  block 3  2.3068e-01
+  C  block 3  9.6007e-03
+  untrained model (D24's scoring, the same seven sets and path; a description): 6.7566e-03
+    untrained model, set untrained_int8 k2 7.0272e-03
+    untrained model, set A1             k2 6.6956e-03
+    untrained model, set A2             k2 6.9073e-03
+    untrained model, set A3             k2 6.1724e-03
+    untrained model, set B1             k2 7.0465e-03
+    untrained model, set B2             k2 7.0434e-03
+    untrained model, set B3             k2 6.4039e-03

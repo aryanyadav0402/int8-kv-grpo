@@ -1,0 +1,17 @@
+counts: E = correct of 4999, P = correct of 2048
+  block 1: A E 3760 (0.7522) P 1212 (0.5918); AT E 3763 (0.7528) P 1204 (0.5879); B E 3678 (0.7357) P 1058 (0.5166); C E 3768 (0.7538) P 1135 (0.5542)
+  block 2: A E 3791 (0.7584) P 1212 (0.5918); AT E 3793 (0.7588) P 1213 (0.5923); B E 3759 (0.7520) P 1034 (0.5049); C E 3777 (0.7556) P 1189 (0.5806)
+  block 3: A E 3809 (0.7620) P 1223 (0.5972); AT E 3777 (0.7556) P 1207 (0.5894); B E 3664 (0.7329) P 980 (0.4785); C E 3804 (0.7610) P 1247 (0.6089)
+differences in pp, from the counts
+  E B - AT: -1.70, -0.68, -2.26; mean -1.55 | P B - AT: -7.13, -8.74, -11.08; mean -8.98
+  E B - A: -1.64, -0.64, -2.90; mean -1.73 | P B - A: -7.52, -8.69, -11.87; mean -9.36
+  E C - B: +1.80, +0.36, +2.80; mean +1.65 | P C - B: +3.76, +7.57, +13.04; mean +8.12
+  E C - AT: +0.10, -0.32, +0.54; mean +0.11 | P C - AT: -3.37, -1.17, +1.95; mean -0.86
+  E C - A: +0.16, -0.28, -0.10; mean -0.07 | P C - A: -3.76, -1.12, +1.17; mean -1.24
+V2 and V3 moves of the made k2 contrasts, from Y at full precision
+  P1 B - AT primary (int8)                 per block +2.201710, +2.829476, +3.467123; mean +2.832770
+  P1 B - AT V2 forced decode               per block +2.202178, +2.840499, +3.455209; mean +2.832629; moved 0.005% (rounded 0.00%); sign flips none
+  P1 B - AT V3 other batching and order    per block +2.199249, +2.857651, +3.456316; mean +2.837739; moved 0.175% (rounded 0.18%); sign flips none
+  R5 C - B  primary (int8)                 per block -2.523046, -2.958641, -3.179201; mean -2.886962
+  R5 C - B  V2 forced decode               per block -2.526540, -2.968737, -3.172373; mean -2.889217; moved 0.078% (rounded 0.08%); sign flips none
+  R5 C - B  V3 other batching and order    per block -2.527792, -2.985110, -3.175863; mean -2.896255; moved 0.322% (rounded 0.32%); sign flips none

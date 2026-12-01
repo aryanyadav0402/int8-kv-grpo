@@ -1,0 +1,36 @@
+--- per file
+standalone  rows=500 score_values=[0.0, 1.0] correct=340 acc=0.6800 index_in_order=True clipped=16 mean_len=833.194 finish={'length': 16, 'stop': 484}
+verlset-a   rows=500 score_values=[0.0, 1.0] correct=356 acc=0.7120 index_in_order=True clipped=17 mean_len=815.038 finish={'length': 17, 'stop': 483} output_decoded_differs=0 score_decoded_differs=0
+verlset-b   rows=500 score_values=[0.0, 1.0] correct=356 acc=0.7120 index_in_order=True clipped=17 mean_len=815.038 finish={'length': 17, 'stop': 483} output_decoded_differs=0 score_decoded_differs=0
+valdump-a   rows=500 score_values=[0.0, 1.0] correct=353 acc=0.7060 reward!=score=0 acc!=score=0 steps=[0]
+valdump-b   rows=500 score_values=[0.0, 1.0] correct=345 acc=0.6900 reward!=score=0 acc!=score=0 steps=[0]
+--- same problems in the same order? (ground truth, row by row)
+standalone  gt equal to standalone in order: 500/500
+verlset-a   gt equal to standalone in order: 500/500
+verlset-b   gt equal to standalone in order: 500/500
+valdump-a   gt equal to standalone in order: 500/500
+valdump-b   gt equal to standalone in order: 500/500
+--- dump inputs
+valdump-a input == valdump-b input, row by row: 500 / 500
+distinct inputs in valdump-a: 500
+inputs starting with "user\n": 500  ending with "assistant\n": 0
+example input, full:
+"user\nWhat is the number of units in the distance from the origin to the point $(-8,6)$ in a coordinate system? Let's think step by step and output the final answer within \\boxed{}.\nassistant\n<think>\n\n</think>\n\n"
+--- pairs (file order)
+standalone  vs verlset-a   identical=104  2x2=(324,16,32,128)  McNemar p=0.0293  identical-output-but-different-score=0
+standalone  vs verlset-b   identical=104  2x2=(324,16,32,128)  McNemar p=0.0293  identical-output-but-different-score=0
+standalone  vs valdump-a   identical=111  2x2=(319,21,34,126)  McNemar p=0.1048  identical-output-but-different-score=0
+standalone  vs valdump-b   identical=107  2x2=(319,21,26,134)  McNemar p=0.5601  identical-output-but-different-score=0
+verlset-a   vs verlset-b   identical=500  2x2=(356,0,0,144)  McNemar p=1.0000  identical-output-but-different-score=0
+verlset-a   vs valdump-a   identical=106  2x2=(324,32,29,115)  McNemar p=0.7982  identical-output-but-different-score=0
+verlset-a   vs valdump-b   identical=126  2x2=(327,29,18,126)  McNemar p=0.1439  identical-output-but-different-score=0
+verlset-b   vs valdump-a   identical=106  2x2=(324,32,29,115)  McNemar p=0.7982  identical-output-but-different-score=0
+verlset-b   vs valdump-b   identical=126  2x2=(327,29,18,126)  McNemar p=0.1439  identical-output-but-different-score=0
+valdump-a   vs valdump-b   identical=111  2x2=(323,30,22,125)  McNemar p=0.3317  identical-output-but-different-score=0
+--- verl step-0 values and the D18 numbers
+verl step-0 values: [0.702, 0.712, 0.706, 0.69]  V=0.7025  SD=0.0093  range=0.022
+standalone at verl settings: [0.712, 0.712]  S=0.7120  S0=0.6800
+|S-V| = 0.95 pp   V-S = -0.95 pp   |S-S0| = 3.20 pp   V-S0 = 2.25 pp
+criterion-4 band for later runs, V +/- 3 pp: 0.6725 to 0.7325
+correct in all five files: 303  wrong in all five: 105  mixed: 92
+over the four distinct generations: all correct 303  all wrong 105  mixed 92

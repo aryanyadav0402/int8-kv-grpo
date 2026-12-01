@@ -1,0 +1,64 @@
+=== part 1: did each run load the weights and use the engine it was meant to?
+untrained int8   p1h-sail-int8kv-3673897            READ
+untrained bf16   p1h-sail-bf16-triton-3673893       READ
+untrained flash  p1h-sail-bf16-3673891              READ
+A1 (arm A): /disk/scratch/USER/mismatch-lab/models/A1-lr3e6 | weight hash must start with aa0c56d1cb6c
+   int8   p1t-a1-int8kv-3677673              MODEL line: equal | hash aa0c56d1cb6c | kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN | READ
+   bf16   p1t-a1-bf16-triton-3677674         MODEL line: equal | hash aa0c56d1cb6c | kv_cache_dtype=None attention_backend=TRITON_ATTN | READ
+A2 (arm A): /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs2/global_step_44/actor/huggingface | weight hash must start with 3b0005a6bb44
+   int8   p1t-a2-int8kv-3677492              MODEL line: equal | hash 3b0005a6bb44 | kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN | READ
+   bf16   p1t-a2-bf16-triton-3677671         MODEL line: equal | hash 3b0005a6bb44 | kv_cache_dtype=None attention_backend=TRITON_ATTN | READ
+A3 (arm A): /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs3/global_step_44/actor/huggingface | weight hash must start with 9d6dbf570a1d
+   int8   p1t-a3-int8kv-3677675              MODEL line: equal | hash 9d6dbf570a1d | kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN | READ
+   bf16   p1t-a3-bf16-triton-3677676         MODEL line: equal | hash 9d6dbf570a1d | kv_cache_dtype=None attention_backend=TRITON_ATTN | READ
+B1 (arm B): /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs1/global_step_44/actor/huggingface | weight hash must start with d8a5b086f0fc
+   int8   p1t-b1-int8kv-3677491              MODEL line: equal | hash d8a5b086f0fc | kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN | READ
+   bf16   p1t-b1-bf16-triton-3677493         MODEL line: equal | hash d8a5b086f0fc | kv_cache_dtype=None attention_backend=TRITON_ATTN | READ
+   flash  p1t-b1-bf16-flash-3677672          MODEL line: equal | hash d8a5b086f0fc | kv_cache_dtype=None attention_backend=None | READ
+B2 (arm B): /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs2/global_step_44/actor/huggingface | weight hash must start with MISSING
+   int8   p1t-b2-int8kv-3677677              not there yet (no analysis/summary.json)
+   bf16   p1t-b2-bf16-triton-3677678         not there yet (no analysis/summary.json)
+B3 (arm B): /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs3/global_step_44/actor/huggingface | weight hash must start with MISSING
+   int8   p1t-b3-int8kv-3677679              not there yet (no analysis/summary.json)
+   bf16   p1t-b3-bf16-triton-3677680         not there yet (no analysis/summary.json)
+runs read: 12 of 16 named (4 not there yet); all took their prompts from the same file: True
+
+=== part 2: the job's numbers (trainer log-prob minus writer log-prob of the sampled token)
+run             seqs    tokens   mean|d|   p99|d|   max|d|         k1         k3    tok>2x  ESSraw  ESS C2 mean len at cap   our recount of k1 and ESS equal
+untrained/int8  1024   1403722   0.02560   0.3996   33.277  4.483e-03  4.511e-03  6.80e-04  0.0153  0.1654   1370.8     27   True
+untrained/bf16  1024   1409430   0.00879   0.1481    2.847  4.874e-04  4.748e-04  7.10e-06  0.3191  0.6032   1376.4     25   True
+untrained/flash  1024   1403931   0.00875   0.1481    3.256  4.843e-04  4.778e-04  5.70e-06  0.2474  0.6052   1371.0     23   True
+A1/int8         1024   2108980   0.02847   0.4302   34.526  4.741e-03  4.747e-03  7.63e-04  0.0205  0.0911   2059.6    158   True
+A1/bf16         1024   2183725   0.00967   0.1484    2.840  4.822e-04  5.076e-04  5.04e-06  0.0929  0.5252   2132.5    184   True
+A2/int8         1024   1991126   0.02802   0.4163   32.862  4.615e-03  4.726e-03  7.40e-04  0.0268  0.1134   1944.5    114   True
+A2/bf16         1024   2061997   0.00945   0.1481    5.253  5.317e-04  4.885e-04  3.88e-06  0.0846  0.5174   2013.7    147   True
+A3/int8         1024   2141448   0.02987   0.4319   35.527  4.948e-03  5.026e-03  7.99e-04  0.0046  0.0906   2091.3    165   True
+A3/bf16         1024   2125006   0.01016   0.1611    1.657  5.680e-04  5.424e-04  7.06e-06  0.1605  0.4915   2075.2    148   True
+B1/int8         1024   2374581   0.05018   1.1501   47.748  2.816e-02  2.781e-02  3.48e-03  0.0056  0.0056   2318.9    252   True
+B1/bf16         1024   2503304   0.00957   0.2291   12.478  1.554e-03  1.532e-03  2.83e-04  0.0970  0.2823   2444.6    313   True
+B1/flash        1024   2450414   0.00946   0.2281   12.557  1.519e-03  1.497e-03  2.98e-04  0.0303  0.2657   2393.0    287   True
+
+=== part 3: TK-46's reading (lines fixed on 13 Oct at 14:13; B1's and A2's F8 were known then)
+F8 = K3 with the 8-bit cache; untrained 4.511e-03. F16 = K3 under BF16 on Triton; untrained 4.748e-04. Default backend, untrained: 4.778e-04.
+model arm           F8  x untr                         F16  x untr                   K3 in training at steps 43 and 44 (arm B)
+A1    A      4.747e-03    1.05 as untrained      5.076e-04    1.07 as untrained      
+A2    A      4.726e-03    1.05 as untrained      4.885e-04    1.03 as untrained      
+A3    A      5.026e-03    1.11 as untrained      5.424e-04    1.14 as untrained      
+B1    B      2.781e-02    6.17 more disturbed    1.532e-03    3.23 more disturbed    2.02e-02, 2.11e-02
+B2    B              -       - not read                  -       - not read          
+B3    B              -       - not read                  -       - not read          
+F8, the 8-bit cache: arm B at 1e-02 or more: 1 of 1 read; arm A at 7e-03 or less: 3 of 3 read; arm A at 1e-02 or more: 0. The rule needs three models read in each arm; so far 3 and 1. No statement about the arms.
+F16, BF16 on Triton: arm B at 1e-03 or more: 1 of 1 read; arm A at 7e-04 or less: 3 of 3 read; arm A at 1e-03 or more: 0. The rule needs three models read in each arm; so far 3 and 1. No statement about the arms.
+B1 on the default backend: 1.497e-03 (on Triton 1.532e-03; untrained on the default backend 4.778e-04) -> shows on both BF16 backends
+
+=== part 4: our guesses (TK-46), scored where the number exists
+   A1 on F8, guess 4e-3 to 6e-3 (85%) 4.747e-03 -> inside 4e-03 to 6e-03
+   A3 on F8, guess 4e-3 to 6e-3 (85%) 5.026e-03 -> inside 4e-03 to 6e-03
+   B2 on F8 at 1e-2 or more (60%)     not there yet
+   B3 on F8 at 1e-2 or more (60%)     not there yet
+   A1 on F16, guess 4e-4 to 7e-4 (85%) 5.076e-04 -> inside 4e-04 to 7e-04
+   A2 on F16, guess 4e-4 to 7e-4 (85%) 4.885e-04 -> inside 4e-04 to 7e-04
+   A3 on F16, guess 4e-4 to 7e-4 (85%) 5.424e-04 -> inside 4e-04 to 7e-04
+   B2 on F16 at 1e-3 or more (50%)    not there yet
+   B3 on F16 at 1e-3 or more (50%)    not there yet
+   B1, default backend, 1e-3 or more (70%) 1.497e-03 -> YES, at 1e-03 or more

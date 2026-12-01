@@ -1,0 +1,159 @@
+=== the yardstick (D19; fixed by stage C0)
+E0 = 0.6991, E(A1) = 0.7522; G = 5.30 pp; T = 1.77 pp.  P0 = 0.4333, P(A1) = 0.5752; G on P = 14.18 pp; T on P = 4.73 pp
+runs in this reading: A1 (S0C0), A2 (S0C0), B1 (S2C0), A3 (S0C0), B2 (S2C0), B3 (S2C0) | the run being read: B3
+
+=== part 1: the run B3 (S2C0), beside A1
+job 3677475: state COMPLETED 0:0; arm S2C0; lr 3e-06; steps 44; data seed 1; rollout seed 3; save mode hf_model; tag cmp-rs3
+submission environment: [('ARM', 'S2C0'), ('DATA_DIR', '/home/USER/mismatch-lab/data/sail_math_1460/v2'), ('EXPECT_CONFIG_SHA256', 'withheld'), ('LR', '3e-6'), ('MAX_RESPONSE', '4096'), ('MIN_FREE_GB', '15'), ('ROLLOUT_SEED', '3'), ('RUN_TAG', 'cmp-rs3'), ('SAMPLER_CHECK', '1'), ('SAVE_MODE', 'hf_model'), ('SEED', '1'), ('STEPS', '44'), ('TOKEN_BUDGET', '8192'), ('VAL_DIR', '/home/USER/mismatch-lab/data/math_lighteval/v1-val500')]
+  ok   arm is the spec's
+  ok   normalised config hash is the expected one
+  ok   no checkpoint folder at start
+  ok   no resume
+  n/a  no requeue (field present only when the submission wrote it)
+  ok   4 CPUs, 96G requested in the manifest
+  ok   verl source tree equals the pilot's
+  ok   verl commit equals the pilot's
+  ok   data files equal the pilot's
+  ok   native sampler (the launcher's own check)
+  ok   staged launcher and arms file equal the reviewed ones
+  ok   8-bit overrides present exactly when the arm is S2C0
+  ok   no correction in either arm (rollout_is and rollout_rs null)
+  free at start: 52.82 GB | git at submission 94adba525ec5 | peak GPU memory 32.06506013870239 | MaxRSS 59321216K
+metric records: 45 (steps 0 to 44); complete 0..44: True
+learning rate the optimiser reported: [3e-06]
+steps with a NaN or infinite loss, gradient norm, reward or K3: none
+K3 over the run: 4.004e-03 to 1.101e-02; TK-43's acceptance band for arm B is 2e-3 to 1e-2 (D19 set it for the 2-step run); steps outside it: [43, 44] -> FAIL
+validation by step, B3: {0: 0.686, 10: 0.704, 20: 0.742, 30: 0.738, 40: 0.736, 44: 0.724}
+                    A1: {0: 0.696, 10: 0.698, 20: 0.718, 30: 0.738, 40: 0.742, 44: 0.756}
+                    A2: {0: 0.706, 10: 0.728, 20: 0.746, 30: 0.732, 40: 0.768, 44: 0.766}
+                    B1: {0: 0.694, 10: 0.718, 20: 0.742, 30: 0.754, 40: 0.732, 44: 0.752}
+                    A3: {0: 0.696, 10: 0.72, 20: 0.73, 30: 0.746, 40: 0.736, 44: 0.748}
+                    B2: {0: 0.698, 10: 0.724, 20: 0.754, 30: 0.744, 40: 0.738, 44: 0.728}
+step-0 validation 0.686; within 3 pp of V = 0.7025: True (for arm B this is the 8-bit engine on untrained weights)
+step-1 reward 0.3828 (BF16 runs on the same prompts: A1 0.4102, A2 0.4238, B1 0.4141, A3 0.4121, B2 0.4062 )
+prompt-length statistics equal the pilot's at every step (same prompts in the same order): True
+                                                steps 1-10                               steps 35-44                                steps 1-44   (B3 / A1 / A2 / B1 / A3 / B2)
+reward          0.43594 / 0.44551 / 0.45391 / 0.44902 / 0.44453 / 0.442580.51914 / 0.57227 / 0.59609 / 0.54316 / 0.55703 / 0.52480.48975 / 0.50932 / 0.53418 / 0.51629 / 0.49743 / 0.50466
+answer length   1468 / 1429.4 / 1492.6 / 1503.4 / 1439.5 / 1492.32580.7 / 2217.8 / 2189.1 / 2384.9 / 2137.7 / 2600.51997.7 / 1852.7 / 1921.4 / 1968.3 / 1760.8 / 2093.1
+clip ratio      0.041211 / 0.033984 / 0.042773 / 0.047461 / 0.038672 / 0.0429690.33047 / 0.19883 / 0.18184 / 0.24434 / 0.15566 / 0.303710.16979 / 0.12145 / 0.13326 / 0.14644 / 0.088157 / 0.17676
+K3              0.0044677 / 0.00046505 / 0.00046831 / 0.0045808 / 0.00047386 / 0.00445830.0087203 / 0.00048853 / 0.0004999 / 0.012895 / 0.00053805 / 0.0131980.0058205 / 0.00047368 / 0.00048492 / 0.0072714 / 0.00049656 / 0.0072336
+chi2_token      0.016994 / 0.00094857 / 0.00097394 / 0.022699 / 0.00095516 / 0.0169020.030118 / 0.00096548 / 0.00098314 / 0.095984 / 0.0010659 / 0.213630.019487 / 0.00095698 / 0.0010575 / 0.038071 / 0.0010092 / 0.12204
+chi2_seq        304.55 / 4.3426 / 11.293 / 44.62 / 2.3596 / 58.865-0.60232 / 7.3773 / 26.074 / 7.3327 / 12.996 / 313.7782.135 / 6.4454 / 13.043 / 35.504 / 5.6191 / 90.737
+entropy         0.24546 / 0.22927 / 0.22567 / 0.22783 / 0.23568 / 0.225780.15453 / 0.26997 / 0.28356 / 0.10945 / 0.27412 / 0.108650.22687 / 0.25305 / 0.25878 / 0.17992 / 0.25187 / 0.18059
+gradient norm   0.16896 / 0.15496 / 0.15517 / 0.17272 / 0.15246 / 0.172040.21796 / 0.13008 / 0.13618 / 0.32747 / 0.14096 / 0.301040.18151 / 0.14197 / 0.14096 / 0.218 / 0.14761 / 0.20374
+step seconds    470.12 / 451.85 / 475.68 / 482.47 / 453.15 / 477.83923.75 / 795.01 / 769.9 / 824.33 / 743.67 / 911.87679.87 / 630.96 / 657.38 / 659.97 / 583.58 / 711.08
+gen ms/token    0.29752 / 0.28735 / 0.29508 / 0.29958 / 0.28636 / 0.297770.37267 / 0.36923 / 0.36545 / 0.35416 / 0.35823 / 0.366720.33494 / 0.33349 / 0.34145 / 0.32965 / 0.32041 / 0.33755
+update ms/token 0.22887 / 0.22952 / 0.22939 / 0.22898 / 0.22875 / 0.22920.23658 / 0.23224 / 0.23187 / 0.23232 / 0.23138 / 0.232160.23174 / 0.23068 / 0.23077 / 0.23041 / 0.22944 / 0.23104
+   (chi2_seq is dominated by single sequences and reads -1.00 when every sequence weight underflows, so its means are not interpretable)
+median step, steps 3-44: 670.8 s; sum of all steps 8.31 h
+
+step  reward B3/A1      length B3/A1     clip B3/A1        K3        chi2_seq   step s
+   1  0.3828/0.4102   1443.9/ 1398.1  0.0332/0.0371  4.004e-03      143.51     473.0
+   2  0.4570/0.4375   1687.8/ 1643.8  0.0566/0.0508  4.418e-03       -0.67     541.1
+   3  0.3730/0.4121   1299.4/ 1320.9  0.0176/0.0195  4.603e-03       41.10     408.0
+   4  0.4102/0.4512   1302.9/ 1294.5  0.0312/0.0332  4.747e-03       10.98     413.2
+   5  0.4551/0.4375   1486.9/ 1499.9  0.0391/0.0312  4.490e-03        7.34     479.6
+   6  0.4531/0.4785   1416.0/ 1334.4  0.0371/0.0332  4.889e-03        5.56     454.3
+   7  0.4453/0.4551   1467.2/ 1426.8  0.0332/0.0176  4.511e-03        4.76     466.2
+   8  0.5000/0.5215   1550.0/ 1512.8  0.0762/0.0527  4.566e-03     2823.82     504.2
+   9  0.3906/0.3945   1455.7/ 1357.4  0.0410/0.0215  4.266e-03        6.91     456.6
+  10  0.4922/0.4570   1569.5/ 1505.8  0.0469/0.0430  4.182e-03        2.20     505.0
+  11  0.4121/0.4219   1459.8/ 1358.0  0.0430/0.0234  4.597e-03       90.87     467.5
+  12  0.4688/0.5000   1359.1/ 1263.1  0.0527/0.0332  5.045e-03        7.27     431.8
+  13  0.4648/0.4473   1546.1/ 1468.7  0.0547/0.0430  4.590e-03        2.31     498.9
+  14  0.4473/0.4395   1711.4/ 1688.9  0.0820/0.0625  4.533e-03        5.94     566.1
+  15  0.4062/0.3789   1988.2/ 1960.5  0.1211/0.1074  4.510e-03       14.27     666.0
+  16  0.4043/0.4121   1869.7/ 1850.6  0.1289/0.1426  4.795e-03       94.66     622.9
+  17  0.4805/0.4961   1803.9/ 1790.1  0.1035/0.1035  4.487e-03        1.93     588.3
+  18  0.4629/0.4824   1820.0/ 1750.6  0.0977/0.0801  4.844e-03        1.81     597.3
+  19  0.4824/0.4727   1965.3/ 1922.6  0.1348/0.1406  4.423e-03       66.42     652.4
+  20  0.4609/0.4629   1978.7/ 1927.5  0.1523/0.1230  4.854e-03      162.30     664.5
+  21  0.4883/0.5000   1944.0/ 1817.8  0.1523/0.1055  4.915e-03       31.60     650.5
+  22  0.5312/0.5293   2170.0/ 1975.0  0.1953/0.1465  4.677e-03       -0.19     744.3
+  23  0.5059/0.4902   1978.7/ 1963.3  0.1582/0.1387  4.802e-03        0.53     672.9
+  24  0.5020/0.5332   2149.8/ 2039.6  0.2266/0.1855  5.151e-03        4.71     739.2
+  25  0.6055/0.5664   1913.1/ 1813.2  0.1562/0.1309  5.138e-03        3.55     639.1
+  26  0.5332/0.5098   1975.3/ 1903.4  0.1719/0.1660  5.486e-03       14.59     668.7
+  27  0.5703/0.5879   2050.0/ 1829.4  0.1895/0.1328  5.125e-03        0.45     691.7
+  28  0.5078/0.5156   2197.4/ 2076.4  0.2129/0.1484  5.658e-03        2.26     761.1
+  29  0.5625/0.5508   2023.3/ 2045.5  0.1484/0.1582  5.708e-03       -0.36     682.7
+  30  0.4785/0.5410   2215.1/ 2099.4  0.2188/0.1875  5.783e-03       -0.63     760.9
+  31  0.5879/0.6230   2118.7/ 1979.0  0.1836/0.1582  5.998e-03       20.78     710.5
+  32  0.5430/0.5801   2466.9/ 2307.8  0.2754/0.1992  6.339e-03        3.61     855.9
+  33  0.5195/0.5703   2533.0/ 2296.7  0.2910/0.1953  6.429e-03       27.06     890.7
+  34  0.5723/0.6211   2176.0/ 1917.8  0.2031/0.1035  6.335e-03       18.73     751.4
+  35  0.5488/0.5449   2525.7/ 2369.8  0.3086/0.2441  6.537e-03       -0.39     884.1
+  36  0.5859/0.5645   2290.0/ 2067.6  0.2266/0.1797  6.878e-03       -0.35     786.8
+  37  0.5039/0.5234   2583.3/ 2345.2  0.3145/0.2266  7.534e-03       -0.09     900.1
+  38  0.5469/0.5586   2474.0/ 2137.3  0.2910/0.1836  8.490e-03       -0.82     872.9
+  39  0.4766/0.5430   2780.8/ 2423.8  0.3750/0.2324  8.121e-03       -0.84    1011.2
+  40  0.5137/0.5801   2773.1/ 2280.7  0.3926/0.2227  8.766e-03       -0.40    1035.6
+  41  0.5254/0.6270   2530.8/ 1985.0  0.3223/0.1445  9.944e-03       -0.55     902.8
+  42  0.4902/0.5820   2597.9/ 2209.8  0.3691/0.1641  9.144e-03       -0.70     941.9
+  43  0.5137/0.5840   2534.3/ 2095.3  0.3359/0.1836  1.101e-02       -0.98     891.1
+  44  0.4863/0.6152   2717.1/ 2263.5  0.3691/0.2070  1.078e-02       -0.90    1010.8
+memstat: 1049 samples; peak anon+shmem 49.38 GiB; peak total 53.99 GiB; 'unavailable' lines: 0
+train.log: engine lines 1 (bfloat16 in it: True); FlashAttention line 0; Triton backend line 1; 8-bit cache line 1; kv_cache_dtype=int8_per_token_head in the engine line: True; native-sampler line 1; training KV cache 356,016 tokens (BF16 183,552; 8-bit rehearsal 356,016); greedy generation lines 7 (A1: 7); rollout dumps 44; tracebacks 2 (A1: 3); 'out of memory' 0
+the log's backend and cache lines are the arm's (S2C0): True (the log is written out in full only when the run has ended)
+saved step folder named in the log: /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs3/global_step_44
+
+=== part 2: the paired test of B3 on its own training reward, and its reward beside the other runs
+exit codes of the three scripts: ['paired=0', 'zero_advantage=0', 'dump_groups=0']
+the job read: /disk/scratch/USER/mismatch-lab/rollouts/S2C0-s1-b8192-cmp-rs3 | /home/USER/mismatch-lab/results/run-arm-S2C0-s1-b8192-cmp-rs3-3677475/metrics-3677475.jsonl
+steps read 44; rows 22,528; rows per step all 512: True; distinct prompts 1458; kept 1358
+paired.json names this run's rollout folder and metrics file: True and True
+job's test: mean d +7.71 pp, 95% [+6.17, +9.29]; our recount: +7.71 pp on 1358 pairs, own bootstrap [+6.11, +9.30]; equal to 1e-12: True
+    (in arm B the training reward is sampled by the 8-bit engine, so d mixes the policy and the sampler)
+    A1: mean d +10.74 pp, 95% [+9.42, +12.04]
+    A2: mean d +10.47 pp, 95% [+9.16, +11.79]
+    B1: mean d +7.73 pp, 95% [+6.34, +9.09]
+    A3: mean d +8.88 pp, 95% [+7.68, +10.11]
+    B2: mean d +7.23 pp, 95% [+5.59, +8.84]
+    reward B3 minus A1, same prompt and step (2,816 groups): steps 1-10 -0.96 pp (-2.44 to +0.68); steps 11-34 -0.98 pp (-2.12 to +0.11); steps 35-44 -5.31 pp (-7.32 to -3.26); steps 1-44 -1.96 pp (-2.84 to -1.12);
+    reward B3 minus A2, same prompt and step (2,816 groups): steps 1-10 -1.80 pp (-3.30 to -0.27); steps 11-34 -4.19 pp (-5.31 to -3.11); steps 35-44 -7.70 pp (-9.80 to -5.53); steps 1-44 -4.44 pp (-5.25 to -3.58);
+    reward B3 minus B1, same prompt and step (2,816 groups): steps 1-10 -1.31 pp (-2.85 to +0.20); steps 11-34 -3.32 pp (-4.35 to -2.31); steps 35-44 -2.40 pp (-4.26 to -0.49); steps 1-44 -2.65 pp (-3.42 to -1.85);
+    reward B3 minus A3, same prompt and step (2,816 groups): steps 1-10 -0.86 pp (-2.52 to +0.80); steps 11-34 +0.53 pp (-0.57 to +1.64); steps 35-44 -3.79 pp (-6.00 to -1.58); steps 1-44 -0.77 pp (-1.64 to +0.08);
+    reward B3 minus B2, same prompt and step (2,816 groups): steps 1-10 -0.66 pp (-2.21 to +0.78); steps 11-34 -2.22 pp (-3.37 to -1.13); steps 35-44 -0.57 pp (-2.46 to +1.21); steps 1-44 -1.49 pp (-2.32 to -0.67);
+groups with all-equal rewards: steps 1-10 0.259; steps 35-44 0.256
+
+=== part 3: E, greedy accuracy of each final model on the 4,999 test problems
+run   arm    correct        E     gain  clip %  mean len  cache tokens  compile s  weights
+E0             3,495   0.6991            3.44%     837.9
+A1    S0C0     3,760   0.7522   +5.30   10.94%    1178.2       181,296      70.60  aa0c56d1cb6c
+A2    S0C0     3,779   0.7560   +5.68    9.86%    1172.9       181,296      71.03  3b0005a6bb44
+B1    S2C0     3,715   0.7431   +4.40   14.30%    1527.3       181,296      70.88  d8a5b086f0fc
+A3    S0C0     3,781   0.7564   +5.72    9.82%    1207.0       181,296      70.31  9d6dbf570a1d
+B2    S2C0     3,740   0.7481   +4.90   15.18%    1514.7       181,296      71.75  e8f7da7a006f
+B3    S2C0     3,743   0.7487   +4.96   12.96%    1307.5       181,296      74.79  3a270dd6879a
+B3's evaluation: test file equals C0's: True; engine block equal to E0's apart from the model path: True; BF16 FlashAttention evaluator: True; no 8-bit cache line in the evaluator: True; native-sampler line: True; max_prompt_tokens 1363 (E0: 1363); weights differ from every earlier run's: True
+    A1 -> B3: only A1 right 344; only B3 right 327; difference -0.34 pp (95% -1.36 to +0.68 from the test set's size); sign test p = 0.54
+    A2 -> B3: only A2 right 366; only B3 right 330; difference -0.72 pp (95% -1.75 to +0.31 from the test set's size); sign test p = 0.18
+    B1 -> B3: only B1 right 332; only B3 right 360; difference +0.56 pp (95% -0.47 to +1.59 from the test set's size); sign test p = 0.3
+    A3 -> B3: only A3 right 370; only B3 right 332; difference -0.76 pp (95% -1.80 to +0.28 from the test set's size); sign test p = 0.16
+    B2 -> B3: only B2 right 347; only B3 right 350; difference +0.06 pp (95% -0.98 to +1.10 from the test set's size); sign test p = 0.94
+on the 3,645 problems no model here cut off: E0 0.8354; A1 0.8930; A2 0.8900; B1 0.8963; A3 0.8941; B2 0.8993; B3 0.8933
+E, first-load evaluations: arm A [0.7522, 0.756, 0.7564] mean 0.7548, SD 0.23 pp; arm B [0.7431, 0.7481, 0.7487] mean 0.7467, SD 0.31 pp
+    difference of the arm means (B minus A): -0.81 pp; threshold T = 1.77 pp
+    pooled SD of the runs 0.27 pp (4 df); 95% interval for the difference -1.43 to -0.20 pp; largest loss the interval allows 1.43 pp
+    D19's verdict on E: NO DIFFERENCE SHOWN; no loss as large as T (the whole interval is above -T)
+
+=== part 4: P, sampled pass rate of each final model on the 256 training prompts (BF16 evaluator)
+run   arm    correct        P     gain  clip %  mean len  cache tokens
+P0                     0.4333
+A1    S0C0      1178   0.5752  +14.18   20.26%    2201.5       183,728
+A2    S0C0      1218   0.5947  +16.14   16.65%    2106.3       183,728
+B1    S2C0      1031   0.5034   +7.01   31.01%    2510.6       183,728
+A3    S0C0      1155   0.5640  +13.06   15.28%    2138.7       183,728
+B2    S2C0      1063   0.5190   +8.57   31.93%    2639.8       183,728
+B3    S2C0      1058   0.5166   +8.33   31.01%    2493.9       183,728
+B3's pass-rate job: same 256 prompts in the same order as the untrained runs: True; data file equal: True; script equal: True; BF16 FlashAttention evaluator: True; no 8-bit cache line: True; model /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs3/global_step_44/actor/huggingface
+    B3 minus A1: -5.86 pp (95% -9.08 to -2.64, bootstrap over prompts); prompts up 70, down 118
+    B3 minus A2: -7.81 pp (95% -10.99 to -4.64, bootstrap over prompts); prompts up 67, down 118
+    B3 minus B1: +1.32 pp (95% -1.46 to +4.15, bootstrap over prompts); prompts up 91, down 91
+    B3 minus A3: -4.74 pp (95% -8.40 to -1.07, bootstrap over prompts); prompts up 77, down 114
+    B3 minus B2: -0.24 pp (95% -2.83 to +2.34, bootstrap over prompts); prompts up 83, down 78
+    sampling noise of a difference of two P values with the weights fixed (1 SD): about 1.15 pp
+P, sampled pass rate: arm A [0.5752, 0.5947, 0.564] mean 0.5780, SD 1.56 pp; arm B [0.5034, 0.519, 0.5166] mean 0.5130, SD 0.84 pp
+    difference of the arm means (B minus A): -6.49 pp; threshold T = 4.73 pp
+    pooled SD of the runs 1.25 pp (4 df); 95% interval for the difference -9.33 to -3.66 pp; largest loss the interval allows 9.33 pp
+    D19's verdict on P: THE 8-BIT ROLLOUT HURTS (all three B below all three A, and the difference is at least T)

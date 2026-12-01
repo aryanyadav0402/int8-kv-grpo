@@ -1,0 +1,507 @@
+#!/usr/bin/env -S python3 -I
+"""tools/check_run: the integrity of v3 training runs, read from the Mac over `ssh <login-host>`.
+
+BLIND. v3 is not read before its confirmatory reading (the decision log: D25 as amended on 28 Oct, and
+"v3 released", 21 Nov). This tool prints integrity facts only, and no training metric beyond the step number and
+the step time: no K3, reward, accuracy, entropy, grad norm or length. The reader that runs on the cluster takes
+only the fields listed below from each file, so nothing else leaves the cluster.
+
+Usage (standard library only, Python 3.9, as on the Mac):
+    tools/check_run JOBID [JOBID...]     e.g. tools/check_run 3743529 3743530 3743531
+    tools/check_run --self-test          offline: the reader and the report on synthetic files, no ssh
+
+For each JOBID, one ssh call runs a small read-only reader, sent on stdin (`python3 -I -B - JOBID`), over
+~/mismatch-lab/results/run-arm-<RUN_NAME>-<JOBID>/. A v3 block job trains three or four runs under one job ID,
+so one JOBID can have several run folders. It prints:
+  - the job state from sacct;
+  - per run folder:
+    - resolved_config_norm_sha256 from manifest.json, against EXPECT_CONFIG_SHA256 in submission_manifest.json
+      (under resolved_submission_environment): OK, MISMATCH or MISSING;
+    - kv_cache_dtype and attention_backend from resolved_config.yaml, with their paths ("absent" when not set);
+    - the last training/global_step and the median timing_s/step from metrics-*.jsonl;
+    - the number of lines in train.log with "unauthenticated requests to the HF Hub" (0 when the model loaded
+      offline) and with " INFO " (vLLM's INFO lines);
+    - the train-<RUN_NAME> and copy-<RUN_NAME> rows of the block's steps.tsv
+      (~/mismatch-lab/results/tk56-block<k>-<JOBID>/), with their exit codes.
+
+Exit status: 0 when every job was read without an error, has at least one run folder, every run's config hash
+is OK and no step in steps.tsv has a non-zero exit code; 1 otherwise; 2 for a usage error. A file not written
+yet (a run that has just started) is shown, and fails the check only through the config hash.
+
+The cluster is only read: sacct, glob and open. ssh runs with BatchMode=yes, so it never asks for a password
+(run kinit first), and with ControlPersist=no, so it reuses an open shared connection but never
+leaves a new one behind. The reader needs python3 (3.6 or later, standard library) on the login node.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HOST = "<login-host>"
+SSH_OPTIONS = ("-o", "BatchMode=yes", "-o", "ControlPersist=no", "-o", "ConnectTimeout=30")
+TIMEOUT_S = 300
+SACCT_FIELDS = ("JobID", "JobName", "State", "ExitCode", "Elapsed", "Start", "End")
+CONFIG_KEYS = ("kv_cache_dtype", "attention_backend")
+
+# The reader that runs on the cluster. Read-only; Python 3.6+, standard library only; prints one JSON object.
+REMOTE = r'''
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+SACCT_FIELDS = ("JobID", "JobName", "State", "ExitCode", "Elapsed", "Start", "End")
+CONFIG_KEYS = ("kv_cache_dtype", "attention_backend")
+HF_WARNING = b"unauthenticated requests to the HF Hub"
+INFO_MARK = b" INFO "
+
+
+def median(values):
+    values = sorted(values)
+    n = len(values)
+    if not n:
+        return None
+    return values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2.0
+
+
+def field(obj, *keys):
+    for key in keys:
+        obj = obj.get(key) if isinstance(obj, dict) else None
+    return obj
+
+
+def read_json(path):
+    with open(path, encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def yaml_values(path):
+    """[dotted path, value] of each key in CONFIG_KEYS, from verl's block-style YAML (--cfg job)."""
+    found, stack = [], []
+    with open(path, encoding="utf-8", errors="replace") as stream:
+        for line in stream:
+            m = re.match(r"( *)([A-Za-z0-9_.-]+):( .*)?$", line.rstrip("\n"))
+            if not m:
+                continue
+            indent, key, value = len(m.group(1)), m.group(2), (m.group(3) or "").strip()
+            while stack and stack[-1][0] >= indent:
+                stack.pop()
+            if key in CONFIG_KEYS:
+                found.append([".".join([k for _, k in stack] + [key]), value])
+            if not value:
+                stack.append((indent, key))
+    return found
+
+
+def metrics(paths):
+    """The step number and the step time, and nothing else: v3 is blind until its confirmatory reading."""
+    last, times, rows, unparsed = None, [], 0, 0
+    for path in paths:
+        with open(path, "rb") as stream:
+            for raw in stream:
+                if not raw.strip():
+                    continue
+                try:
+                    record = json.loads(raw.decode("utf-8"))
+                except ValueError:
+                    unparsed += 1
+                    continue
+                data = field(record, "data")
+                if not isinstance(data, dict):
+                    unparsed += 1
+                    continue
+                rows += 1
+                step, seconds = data.get("training/global_step"), data.get("timing_s/step")
+                if isinstance(step, int) and not isinstance(step, bool):
+                    last = step
+                if isinstance(seconds, (int, float)) and not isinstance(seconds, bool):
+                    times.append(float(seconds))
+    return {"metrics_rows": rows, "unparsed_rows": unparsed, "last_global_step": last,
+            "median_step_s": median(times), "timed_steps": len(times)}
+
+
+def log_counts(path):
+    """Lines as grep counts them (split on newline only), with the HF Hub warning and with " INFO "."""
+    hf = info = 0
+    with open(path, "rb") as stream:
+        for line in stream:
+            hf += HF_WARNING in line
+            info += INFO_MARK in line
+    return {"hf_hub_warnings": hf, "vllm_info_lines": info}
+
+
+def block_steps(path, run_name):
+    with open(path, encoding="utf-8", errors="replace") as stream:
+        lines = stream.read().split("\n")
+    header = lines[0].split("\t")
+    wanted = ("train-" + run_name, "copy-" + run_name)
+    return [dict(zip(header, line.split("\t"))) for line in lines[1:] if line.split("\t")[0] in wanted]
+
+
+def attempt(run, item, fn, *args):
+    """fn(*args), or None with the reason recorded: one unreadable file must not hide the others."""
+    try:
+        return fn(*args)
+    except Exception as exc:
+        run["errors"][item] = "missing" if isinstance(exc, FileNotFoundError) else "%s: %s" % (
+            type(exc).__name__, exc)
+        return None
+
+
+def read_run(folder, jobid, steps_path):
+    name = os.path.basename(folder)
+    run = {"folder": name, "run": name[len("run-arm-"):len(name) - len(jobid) - 1], "errors": {}}
+    manifest = attempt(run, "manifest.json", read_json, os.path.join(folder, "manifest.json"))
+    run["config_sha256"] = field(manifest, "resolved_config_norm_sha256")
+    submission = attempt(run, "submission_manifest.json", read_json,
+                         os.path.join(folder, "submission_manifest.json"))
+    run["expect_sha256"] = field(submission, "resolved_submission_environment", "EXPECT_CONFIG_SHA256")
+    run["config"] = attempt(run, "resolved_config.yaml", yaml_values, os.path.join(folder, "resolved_config.yaml"))
+    files = sorted(glob.glob(os.path.join(glob.escape(folder), "metrics-*.jsonl")))
+    run["metrics_files"] = [os.path.basename(f) for f in files]
+    if files:
+        run.update(attempt(run, "metrics", metrics, files) or {})
+    run.update(attempt(run, "train.log", log_counts, os.path.join(folder, "train.log")) or {})
+    if steps_path:
+        run["steps"] = attempt(run, "steps.tsv", block_steps, steps_path, run["run"])
+    return run
+
+
+def collect(jobid, root, sacct_text, sacct_error=None):
+    facts = {"job": jobid, "results": root, "sacct": [], "errors": {}, "block": None, "runs": []}
+    if sacct_error:
+        facts["errors"]["sacct"] = sacct_error
+    else:
+        facts["sacct"] = [dict(zip(SACCT_FIELDS, line.split("|"))) for line in sacct_text.splitlines()
+                          if line.strip()]
+    blocks = sorted(glob.glob(os.path.join(glob.escape(root), "tk56-block*-" + jobid)))
+    steps_path = None
+    if len(blocks) > 1:
+        facts["errors"]["block"] = "several block folders: " + " ".join(os.path.basename(b) for b in blocks)
+    elif blocks:
+        facts["block"] = os.path.basename(blocks[0])
+        steps_path = os.path.join(blocks[0], "steps.tsv")
+    for folder in sorted(glob.glob(os.path.join(glob.escape(root), "run-arm-*-" + jobid))):
+        facts["runs"].append(read_run(folder, jobid, steps_path))
+    return facts
+
+
+def main(argv):
+    if len(argv) != 1 or not re.match(r"[0-9]{1,12}\Z", argv[0]):
+        sys.exit("usage: python3 - JOBID (digits only)")
+    jobid, text, error = argv[0], "", None
+    try:
+        proc = subprocess.Popen(["sacct", "-X", "-n", "-P", "-j", jobid, "-o", ",".join(SACCT_FIELDS)],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+        text, err = proc.communicate()
+        if proc.returncode:
+            error = "exit %d: %s" % (proc.returncode, err.strip()[-200:])
+    except OSError as exc:
+        error = str(exc)
+    print(json.dumps(collect(jobid, os.path.expanduser("~/mismatch-lab/results"), text, error)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
+'''
+
+
+def valid_job_id(text):
+    return re.fullmatch(r"[0-9]{1,12}", text) is not None
+
+
+def ssh_command(jobid):
+    if not valid_job_id(jobid):
+        raise ValueError("a JOBID is digits only: %r" % jobid)
+    return ["ssh", *SSH_OPTIONS, HOST, "python3 -I -B - " + jobid]
+
+
+def fetch(jobid):
+    """One ssh call: (facts, None), or (None, error lines). The reader's stdout is never echoed raw."""
+    try:
+        proc = subprocess.run(ssh_command(jobid), input=REMOTE, capture_output=True, text=True, timeout=TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        return None, ["ssh timed out after %d s" % TIMEOUT_S]
+    except OSError as exc:
+        return None, ["ssh could not start: %s" % exc]
+    if proc.returncode != 0:
+        return None, ["ssh or the reader failed, exit %d:" % proc.returncode] + proc.stderr.strip().splitlines()[-5:]
+    return parse_reader_output(proc.stdout)
+
+
+def parse_reader_output(stdout):
+    """The reader's JSON is its last line, after anything a login shell may print. Nothing else is shown."""
+    try:
+        facts = json.loads((stdout.strip().splitlines() or [""])[-1])
+    except ValueError:
+        facts = None
+    if not isinstance(facts, dict) or "runs" not in facts:
+        return None, ["the reader's output is not its JSON (%d bytes)" % len(stdout)]
+    return facts, None
+
+
+def hash_verdict(got, want):
+    if not (got and want):
+        return "MISSING"
+    return "OK" if got.lower() == want.lower() else "MISMATCH"
+
+
+def report(facts):
+    """The lines to print for one job, and whether it passed (see "Exit status" above)."""
+    lines, ok = ["== job %s (%s)" % (facts["job"], facts["results"])], True
+    for row in facts["sacct"]:
+        lines.append("   sacct  " + "  ".join("%s %s" % (k, row.get(k, "?")) for k in SACCT_FIELDS))
+    if not facts["sacct"] and "sacct" not in facts["errors"]:
+        lines.append("   sacct  no record of this job")
+    for item, why in sorted(facts["errors"].items()):
+        lines.append("   %s: %s" % (item, why))
+        ok = False
+    lines.append("   block folder: %s" % (facts["block"] or "none (no tk56-block*-%s)" % facts["job"]))
+    if not facts["runs"]:
+        lines.append("   no run folder run-arm-*-%s" % facts["job"])
+        ok = False
+    for run in facts["runs"]:
+        errors = run["errors"]
+        verdict = hash_verdict(run.get("config_sha256"), run.get("expect_sha256"))
+        ok = ok and verdict == "OK"
+        lines.append("-- %s (%s)" % (run["run"], run["folder"]))
+        lines.append("   resolved_config_norm_sha256 %s%s" % (
+            run.get("config_sha256"), "  (manifest.json: %s)" % errors["manifest.json"] if "manifest.json" in errors
+            else ""))
+        lines.append("   EXPECT_CONFIG_SHA256        %s  %s%s" % (
+            run.get("expect_sha256"), verdict, "  (submission_manifest.json: %s)" % errors["submission_manifest.json"]
+            if "submission_manifest.json" in errors else ""))
+        for key in CONFIG_KEYS:
+            if run.get("config") is None:
+                text = "not read (resolved_config.yaml: %s)" % errors.get("resolved_config.yaml")
+            else:
+                found = ["%s: %s" % (path, value) for path, value in run["config"] if path.split(".")[-1] == key]
+                text = "; ".join(found) or "absent"
+            lines.append("   %-27s %s" % (key, text))
+        if not run["metrics_files"]:
+            lines.append("   metrics: no metrics-*.jsonl yet")
+        elif "metrics" in errors:
+            lines.append("   metrics: %s" % errors["metrics"])
+        else:
+            median = run["median_step_s"]
+            lines.append("   last training/global_step %s; median timing_s/step %s over %d steps (%s%s)" % (
+                run["last_global_step"], "none" if median is None else "%.1f s" % median, run["timed_steps"],
+                ", ".join(run["metrics_files"]),
+                "; %d unparsed line(s)" % run["unparsed_rows"] if run["unparsed_rows"] else ""))
+        if "train.log" in errors:
+            lines.append("   train.log: %s" % errors["train.log"])
+        else:
+            lines.append('   train.log: %d line(s) with "unauthenticated requests to the HF Hub"; '
+                         '%d line(s) with " INFO "' % (run["hf_hub_warnings"], run["vllm_info_lines"]))
+        if facts["block"] is None:
+            continue
+        if run.get("steps") is None:
+            lines.append("   steps.tsv: %s" % errors.get("steps.tsv"))
+            continue
+        rows = {row.get("step"): row for row in run["steps"]}
+        for kind in ("train", "copy"):
+            name = "%s-%s" % (kind, run["run"])
+            row = rows.get(name)
+            if row is None:
+                lines.append("   steps.tsv %s: not recorded yet" % name)
+                continue
+            lines.append("   steps.tsv %s: exit %s (%s to %s)" % (name, row.get("exit_code"), row.get("start"),
+                                                                 row.get("end")))
+            ok = ok and row.get("exit_code") == "0"
+    return lines, ok
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
+                                 epilog="v3 is blind: no training metric beyond the step and the step time.")
+    ap.add_argument("jobids", nargs="*", metavar="JOBID")
+    ap.add_argument("--self-test", action="store_true", help="run the reader and the report on synthetic files")
+    a = ap.parse_args(argv)
+    if a.self_test:
+        self_test()
+        return 0
+    if not a.jobids:
+        ap.error("give at least one JOBID")
+    bad = [j for j in a.jobids if not valid_job_id(j)]
+    if bad:
+        ap.error("a JOBID is digits only: %s" % ", ".join(repr(j) for j in bad))
+    all_ok = True
+    for jobid in a.jobids:
+        facts, failure = fetch(jobid)
+        if failure:
+            print("== job %s\n   " % jobid + "\n   ".join(failure))
+            all_ok = False
+            continue
+        lines, ok = report(facts)
+        print("\n".join(lines))
+        all_ok = all_ok and ok
+    return 0 if all_ok else 1
+
+
+# --- self-test: synthetic files only, no ssh -------------------------------------------------------------------
+
+JOB = "123456"
+SACCT_LINE = "123456|tk56-block|RUNNING|0:0|06:05:04|2026-11-21T08:46:13|Unknown"
+HASH_B, HASH_A, HASH_OTHER = "b" * 64, "a" * 64, "c" * 64
+# Values planted in the synthetic metrics and train.log; none of them, nor these names, may come out.
+SENTINELS = {"actor/entropy": 0.912345678, "critic/score/mean": 0.734567891, "actor/grad_norm": 0.176543219,
+             "response_length/mean": 1437.4321, "actor/pg_loss": -0.0123987, "rollout_corr/k3": 0.00471234,
+             "val-core/math/acc/mean@1": 0.6234567, "val-core/math/reward/mean@1": 0.758123}
+BLIND_WORDS = ("entropy", "score", "grad_norm", "response_length", "pg_loss", "k3", "/acc", "reward")
+YAML = """actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-1.7B
+  rollout:
+    name: vllm
+    engine_kwargs:
+      vllm:
+        kv_cache_dtype: int8_per_token_head
+        attention_backend: TRITON_ATTN
+      sglang:
+        attention_backend: null
+    temperature: 1.0
+trainer:
+  total_training_steps: 44
+"""
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as stream:
+        stream.write(text)
+
+
+def synthetic_tree(root):
+    """A block job with one finished run (B) and one running run (A), plus another job's folders."""
+    b = os.path.join(root, "run-arm-S2C0-s11-b8192-v3-" + JOB)
+    write(os.path.join(b, "manifest.json"), json.dumps({"resolved_config_norm_sha256": HASH_B, "seed": 11}))
+    write(os.path.join(b, "submission_manifest.json"), json.dumps({
+        "resolved_submission_environment": {"ARM": "S2C0", "EXPECT_CONFIG_SHA256": HASH_B},
+        "resolved_config": {"EXPECT_CONFIG_SHA256": HASH_OTHER}}))
+    write(os.path.join(b, "resolved_config.yaml"), YAML)
+    rows = [{"step": 0, "data": {"val-core/math/reward/mean@1": SENTINELS["val-core/math/reward/mean@1"]}}]
+    for step, seconds in ((1, 400.0), (2, 500.0), (3, 450.0)):
+        data = dict(SENTINELS, **{"training/global_step": step, "timing_s/step": seconds})
+        rows.append({"step": step, "data": data})
+    write(os.path.join(b, "metrics-%s.jsonl" % JOB),
+          "".join(json.dumps(r) + "\n" for r in rows) + '{"step": 4, "data": {"timing_s/st')
+    write(os.path.join(b, "train.log"), "".join([
+        "(TaskRunner pid=1) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN\n",
+        "(TaskRunner pid=1) WARNING:2026-11-21 08:47:00,000:Warning: You are sending unauthenticated requests to "
+        "the HF Hub.\n",
+        "(vLLMHttpServer pid=2) INFO 11-21 08:48:00 [model.py:610] Enabling cumem allocator\n",
+        "(vLLMHttpServer pid=2) INFO 11-21 08:48:01 [model.py:684] Resolved architecture: Qwen3ForCausalLM\n",
+        "Loading weights:  50%|#####     |\rLoading weights: 100%|##########| INFO 11-21 done\r\n",
+        "step:1 - actor/entropy:%r - critic/score/mean:%r - actor/grad_norm:%r\n" % (
+            SENTINELS["actor/entropy"], SENTINELS["critic/score/mean"], SENTINELS["actor/grad_norm"]),
+    ]))
+    a = os.path.join(root, "run-arm-S0C0-s11-b8192-v3-" + JOB)
+    write(os.path.join(a, "manifest.json"), json.dumps({"resolved_config_norm_sha256": HASH_A}))
+    write(os.path.join(a, "submission_manifest.json"), json.dumps(
+        {"resolved_submission_environment": {"EXPECT_CONFIG_SHA256": HASH_OTHER}}))
+    write(os.path.join(a, "resolved_config.yaml"), "trainer:\n  total_training_steps: 44\n")
+    write(os.path.join(a, "metrics-%s.jsonl" % JOB), json.dumps(
+        {"step": 1, "data": dict(SENTINELS, **{"training/global_step": 1, "timing_s/step": 300.0})}) + "\n")
+    write(os.path.join(root, "tk56-block1-" + JOB, "steps.tsv"),
+          "step\tstart\tend\texit_code\n"
+          "train-S2C0-s11-b8192-v3\t2026-11-21T08:46:20Z\t2026-11-21T14:40:02Z\t0\n"
+          "copy-S2C0-s11-b8192-v3\t2026-11-21T14:40:02Z\t2026-11-21T14:52:10Z\t0\n")
+    # Another job whose ID ends in this one's: never picked up.
+    write(os.path.join(root, "run-arm-S0T0-s11-b8192-v3-1" + JOB, "manifest.json"), "{}")
+    write(os.path.join(root, "tk56-block2-1" + JOB, "steps.tsv"), "step\tstart\tend\texit_code\n")
+
+
+def self_test():
+    reader = {"__name__": "check_run_reader"}
+    exec(compile(REMOTE, "<check_run reader>", "exec"), reader)
+    assert reader["SACCT_FIELDS"] == SACCT_FIELDS and reader["CONFIG_KEYS"] == CONFIG_KEYS
+    with tempfile.TemporaryDirectory() as tmp:
+        home = os.path.join(tmp, "home")
+        root = os.path.join(home, "mismatch-lab", "results")
+        synthetic_tree(root)
+        facts = json.loads(json.dumps(reader["collect"](JOB, root, SACCT_LINE + "\n")))
+        assert facts["block"] == "tk56-block1-" + JOB and not facts["errors"], facts
+        assert facts["sacct"] == [dict(zip(SACCT_FIELDS, SACCT_LINE.split("|")))], facts["sacct"]
+        a, b = facts["runs"]
+        assert (a["run"], b["run"]) == ("S0C0-s11-b8192-v3", "S2C0-s11-b8192-v3"), (a["run"], b["run"])
+        assert (b["config_sha256"], b["expect_sha256"]) == (HASH_B, HASH_B), b
+        assert b["config"] == [
+            ["actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype", "int8_per_token_head"],
+            ["actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend", "TRITON_ATTN"],
+            ["actor_rollout_ref.rollout.engine_kwargs.sglang.attention_backend", "null"]], b["config"]
+        assert (b["last_global_step"], b["median_step_s"], b["timed_steps"]) == (3, 450.0, 3), b
+        assert (b["metrics_rows"], b["unparsed_rows"]) == (4, 1), b
+        assert (b["hf_hub_warnings"], b["vllm_info_lines"]) == (2, 3), b
+        assert [s["exit_code"] for s in b["steps"]] == ["0", "0"] and not b["errors"], b
+        assert (a["config_sha256"], a["expect_sha256"], a["config"]) == (HASH_A, HASH_OTHER, []), a
+        assert (a["last_global_step"], a["median_step_s"]) == (1, 300.0), a
+        assert a["errors"] == {"train.log": "missing"} and a["steps"] == [], a
+
+        lines, ok = report(facts)
+        text = "\n".join(lines)
+        assert not ok, text
+        for want in ("sacct  JobID 123456  JobName tk56-block  State RUNNING  ExitCode 0:0",
+                     "EXPECT_CONFIG_SHA256        %s  MISMATCH" % HASH_OTHER,
+                     "EXPECT_CONFIG_SHA256        %s  OK" % HASH_B,
+                     "kv_cache_dtype              absent",
+                     "kv_cache_dtype              actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype: "
+                     "int8_per_token_head",
+                     "last training/global_step 3; median timing_s/step 450.0 s over 3 steps (metrics-123456.jsonl; "
+                     "1 unparsed line(s))",
+                     'train.log: 2 line(s) with "unauthenticated requests to the HF Hub"; 3 line(s) with " INFO "',
+                     "train.log: missing",
+                     "steps.tsv train-S2C0-s11-b8192-v3: exit 0 (2026-11-21T08:46:20Z to 2026-11-21T14:40:02Z)",
+                     "steps.tsv train-S0C0-s11-b8192-v3: not recorded yet"):
+            assert want in text, (want, text)
+        assert report(dict(facts, runs=[b]))[1], "run B alone passes"
+        failed = json.loads(json.dumps(b))
+        failed["steps"][1]["exit_code"] = "1"
+        assert not report(dict(facts, runs=[failed]))[1], "a failed copy step fails the job"
+        assert not report(dict(facts, runs=[]))[1], "no run folder fails the job"
+        assert not report(dict(facts, runs=[b], errors={"sacct": "exit 1: x"}))[1], "a job-level error fails"
+
+        # Blind: no planted metric value or metric name leaves the reader or reaches the screen.
+        for name, out in (("reader output", json.dumps(facts)), ("report", text)):
+            out = out.replace(root, "<root>").lower()
+            for value in SENTINELS.values():
+                digits = repr(abs(value)).lstrip("0.")
+                assert digits not in out, (name, value)
+            for word in BLIND_WORDS:
+                assert word not in out, (name, word)
+
+        # The reader as ssh runs it: `python3 -I -B - JOBID` with the script on stdin, here with a fake sacct
+        # that accepts only the expected arguments, and HOME pointing at the synthetic tree.
+        bin_dir = os.path.join(tmp, "bin")
+        write(os.path.join(bin_dir, "sacct"),
+              '#!/bin/sh\n[ "$*" = "-X -n -P -j %s -o %s" ] || { echo "unexpected arguments: $*" >&2; exit 3; }\n'
+              "echo '%s'\n" % (JOB, ",".join(SACCT_FIELDS), SACCT_LINE))
+        os.chmod(os.path.join(bin_dir, "sacct"), 0o755)
+        env = dict(os.environ, HOME=home, PATH=bin_dir + os.pathsep + os.environ.get("PATH", ""))
+        proc = subprocess.run([sys.executable, "-I", "-B", "-", JOB], input=REMOTE, capture_output=True,
+                              text=True, env=env, timeout=60)
+        assert proc.returncode == 0, proc.stderr
+        assert parse_reader_output("Welcome to the login node\n" + proc.stdout) == (facts, None), proc.stdout
+        assert parse_reader_output("no JSON here") == (None, ["the reader's output is not its JSON (12 bytes)"])
+        refused = subprocess.run([sys.executable, "-I", "-B", "-", JOB + "; id"], input=REMOTE,
+                                 capture_output=True, text=True, env=env, timeout=60)
+        assert refused.returncode != 0 and not refused.stdout, refused.stdout
+
+    # The Mac side: job IDs are digits only (the ID goes into the remote command), one fixed ssh call per job.
+    for good in ("3743529", "1"):
+        assert valid_job_id(good), good
+    for bad in ("", "3743529\n", "3743529; id", "-1", "3743529 3743530", "37435$9", "٣٤", "1" * 13):
+        assert not valid_job_id(bad), bad
+    assert ssh_command("3743529") == ["ssh", "-o", "BatchMode=yes", "-o", "ControlPersist=no",
+                                      "-o", "ConnectTimeout=30", "<login-host>", "python3 -I -B - 3743529"]
+    print("\n".join(lines))
+    print("SELF_TEST_PASSED: reader on synthetic files (in process and as ssh runs it), report, exit status, "
+          "blind check, job IDs and ssh command")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

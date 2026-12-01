@@ -1,0 +1,461 @@
+% Titles and arXiv ids: notes/lit_check_2026-10-14/candidates.csv and verdict.md.
+% Authors and dates: the arXiv abstract pages (read on 2026-10-15).
+% EfficientRollout: the lit-check files give only "EfficientRollout" (verdict.md, amendment of
+% 2026-10-15); the full title is from its arXiv abstract page.
+% The two vLLM blog posts have no arXiv id; their authors and URLs are not in the lit-check files.
+% Blog authors and URLs (vllm2025bitwise, vllm2026isoexec, skyrl2026fp8, tm2025nondeterminism,
+% praxis2025mismatch): read on each post's own page on 2026-10-15 (its byline, author list or
+% suggested citation). The URLs are those in notes/lit_check_2026-10-14/search_log.csv, as each
+% page resolved; the SkyRL post's address really is spelled "reinfinforcement".
+% yao2025offpolicy, liu2025flashrl, liu2025speedkills (added 2026-10-27 after the two ratings of v1):
+% title, byline and "first published" date read on each post's own page on 2026-10-27; the first two
+% also match the BibTeX in github.com/yaof20/Flash-RL's README.
+
+@misc{yu2026rethinking,
+  title        = {{Rethinking Training-Inference Mismatch in LLM Reinforcement Learning: Where It Arises and How to Correct It}},
+  author       = {Yu, Tianrun and Zhao, Kaixiang and Li, Shangzhe and Yang, Yuxiao and Jenkins, Porter and Zhang, Weitong and Killian, Taylor W.},
+  year         = {2026},
+  howpublished = {arXiv:2609.32444},
+  url          = {https://arxiv.org/abs/2609.32444}
+}
+
+@misc{park2026kv4rl,
+  title        = {{KV4-RL: Unlocking Faster Asynchronous Rollouts for RLVR with INT4 KV Cache Quantization}},
+  author       = {Park, Sihwan and Kim, Sung-Yub and Jang, Doohyuk and Yang, Eunho},
+  year         = {2026},
+  howpublished = {arXiv:2610.14448},
+  url          = {https://arxiv.org/abs/2610.14448}
+}
+
+@misc{gu2026qarl,
+  title        = {{QaRL: Rollout-Aligned Quantization-Aware RL for Fast and Stable Training under Training-Inference Mismatch}},
+  author       = {Gu, Hao and Wang, Hao and Liu, Jiacheng and Li, Lujun and Zhu, Qiyuan and Liu, Bei and Xu, Binxing and Wang, Lei and Yang, Xintong and Lin, Sida and Han, Sirui and Guo, Yike},
+  year         = {2026},
+  howpublished = {arXiv:2604.07853},
+  note         = {ACL Findings 2026},
+  url          = {https://arxiv.org/abs/2604.07853}
+}
+
+@misc{zhou2026ais,
+  title        = {{AIS: Adaptive Importance Sampling for Quantized RL}},
+  author       = {Zhou, Jiajun and Shao, Wei and Zheng, Lingchao and Fan, Yuwei and Wong, Ngai},
+  year         = {2026},
+  howpublished = {arXiv:2605.13907},
+  url          = {https://arxiv.org/abs/2605.13907}
+}
+
+@misc{li2026qurl,
+  title        = {{QuRL: Efficient Reinforcement Learning with Quantized Rollout}},
+  author       = {Li, Yuhang and Elangovan, Reena and Dong, Xin and Panda, Priyadarshini and Khailany, Brucek},
+  year         = {2026},
+  howpublished = {arXiv:2602.13953},
+  note         = {ICLR 2026},
+  url          = {https://arxiv.org/abs/2602.13953}
+}
+
+@misc{fan2026acrl,
+  title        = {{ACRL: Adaptive Control of Training-Inference Discrepancy for Stable Reinforcement Learning}},
+  author       = {Fan, Wenwu and Lin, Qihong and Xia, Zhijie and Zheng, Zhuo and Wang, Sihao and Chen, Qiang and Zhu, Liangsheng},
+  year         = {2026},
+  howpublished = {arXiv:2607.24062},
+  note         = {TMLR},
+  url          = {https://arxiv.org/abs/2607.24062}
+}
+
+@misc{zhuge2026quads,
+  title        = {{QUADS: Stabilizing NVFP4 Reinforcement Learning for MoE via QUantization-error Alignment across Dual Sides}},
+  author       = {Zhuge, Zhengyang and Yu, Hao and Wang, Xin and Li, Zheng and Cao, Yizhong and Liu, Dayiheng and Zhang, Jianwei},
+  year         = {2026},
+  howpublished = {arXiv:2607.15810},
+  url          = {https://arxiv.org/abs/2607.15810}
+}
+
+@misc{li2026triage,
+  title        = {{TRIAGE: Direction-Aware Mismatch Stabilization of Native NVFP4 Reinforcement Learning}},
+  author       = {Li, Zhen and Zhang, Shuai and Gu, Yanggan and Zhang, Yiming and Yu, Yang and Feng, Mingfa and Xie, Congkai and Yu, Shuang and Lai, Junjie and Yang, Hongxia},
+  year         = {2026},
+  howpublished = {arXiv:2610.07043},
+  url          = {https://arxiv.org/abs/2610.07043}
+}
+
+@misc{liang2026mirage,
+  title        = {{The Mirage of Optimizing Training Policies: Monotonic Inference Policies as the Real Objective for LLM Reinforcement Learning}},
+  author       = {Liang, Jing and Tang, Hongyao and Ma, Yi and He, Yancheng and Wang, Weixun and Li, Xiaoyang and Huang, Ju and Su, Wenbo and Liu, Jinyi and Zheng, Yan and Hao, Jianye and Zheng, Bo},
+  year         = {2026},
+  howpublished = {arXiv:2606.29526},
+  url          = {https://arxiv.org/abs/2606.29526}
+}
+
+@misc{li2026mxfp4,
+  title        = {{Decomposing MXFP4 quantization error for LLM reinforcement learning: reducible bias, recoverable deadzone, and an irreducible floor}},
+  author       = {Li, Xiaocan and Wu, Shiliang and Shen, Zheng},
+  year         = {2026},
+  howpublished = {arXiv:2605.20402},
+  url          = {https://arxiv.org/abs/2605.20402}
+}
+
+@misc{kim2026efficientrollout,
+  title        = {{EfficientRollout: System-Aware Self-Speculative Decoding for RL Rollouts}},
+  author       = {Kim, Minseo and Lee, Minjae and Oh, Seunghyuk and Galim, Kevin and Kim, Donghoon and Hooper, Coleman and Singh, Harman and Gholami, Amir and Koo, Hyung Il and Kang, Wonjun},
+  year         = {2026},
+  howpublished = {arXiv:2606.18967},
+  note         = {NeurIPS 2026},
+  url          = {https://arxiv.org/abs/2606.18967}
+}
+
+@misc{zhu2026thinking,
+  title        = {{The Thinking Leakage in Reinforcement Learning for LLMs}},
+  author       = {Zhu, Wenxuan and Liu, Shuming and An, Bang and Aliev, Aznaur and Li, Bing and Yang, Yibo and Ghanem, Bernard},
+  year         = {2026},
+  howpublished = {arXiv:2610.14270},
+  url          = {https://arxiv.org/abs/2610.14270}
+}
+
+@misc{liu2026thinking,
+  title        = {{Thinking Leakage: A Causal Audit of NoThink Post-Training in Hybrid Reasoning Models}},
+  author       = {Liu, Zehao and Honavar, Vasant G.},
+  year         = {2026},
+  howpublished = {arXiv:2609.28682},
+  url          = {https://arxiv.org/abs/2609.28682}
+}
+
+@misc{zhong2026diagnosing,
+  title        = {{Diagnosing Training Inference Mismatch in LLM Reinforcement Learning via a Zero-Mismatch Reference}},
+  author       = {Zhong, Tianle and Ling, Neiwen and Pi, Yifan and Wei, Zijun and Yu, Tianshu and Fox, Geoffrey and Wu, Peng and Yu, Xiao},
+  year         = {2026},
+  howpublished = {arXiv:2605.14220},
+  url          = {https://arxiv.org/abs/2605.14220}
+}
+
+@misc{vllm2025bitwise,
+  title        = {{No More Train-Inference Mismatch: Bitwise Consistent On-Policy Reinforcement Learning with vLLM and TorchTitan}},
+  author       = {Wasti, Bram and Ye, Wentao and Rao, Teja and Goin, Michael and Zhang, Paul and Liu, Tianyu and Gimelshein, Natalia and Kwon, Woosuk and You, Kaichao and Li, Zhuohan},
+  year         = {2025},
+  howpublished = {vLLM blog, 2025-11-10},
+  note         = {\url{https://vllm.ai/blog/2025-11-10-bitwise-consistent-train-inference}}
+}
+
+@misc{vllm2026consistency,
+  title        = {{Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven}},
+  author       = {Bai, Yan and Shen, Ao},
+  year         = {2026},
+  howpublished = {vLLM blog, 2026-10-14},
+  note         = {\url{https://vllm.ai/blog/2026-10-14-train-inference-consistency}}
+}
+
+@misc{vllm2026isoexec,
+  title        = {{IsoExec: Unified Execution to Eliminate Trainer-Inference Mismatch in SkyRL}},
+  author       = {Jiang, Alexander and {SkyRL Team}},
+  year         = {2026},
+  howpublished = {vLLM blog, 2026-08-21},
+  note         = {\url{https://vllm.ai/blog/2026-08-21-isoexec}}
+}
+
+% ---- Added in the second pass (2026-10-15). Standard citations: id, title and authors confirmed on
+% each arXiv abstract page. Must-cites: titles and ids from notes/lit_check_2026-10-14/, authors from
+% the arXiv abstract pages. Blogs: titles and dates from candidates.csv; authors not confirmed.
+% (Update, 2026-10-15: the blogs' authors and URLs were since read on each page; see the top note.)
+
+@misc{yang2025qwen3,
+  title        = {{Qwen3 Technical Report}},
+  author       = {Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and others},
+  year         = {2025},
+  howpublished = {arXiv:2505.09388},
+  url          = {https://arxiv.org/abs/2505.09388}
+}
+
+@misc{hendrycks2021math,
+  title        = {{Measuring Mathematical Problem Solving With the MATH Dataset}},
+  author       = {Hendrycks, Dan and Burns, Collin and Kadavath, Saurav and Arora, Akul and Basart, Steven and Tang, Eric and Song, Dawn and Steinhardt, Jacob},
+  year         = {2021},
+  howpublished = {arXiv:2103.03874},
+  url          = {https://arxiv.org/abs/2103.03874}
+}
+
+@misc{shao2024deepseekmath,
+  title        = {{DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models}},
+  author       = {Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
+  year         = {2024},
+  howpublished = {arXiv:2402.03300},
+  url          = {https://arxiv.org/abs/2402.03300}
+}
+
+@misc{sheng2024hybridflow,
+  title        = {{HybridFlow: A Flexible and Efficient RLHF Framework}},
+  author       = {Sheng, Guangming and Zhang, Chi and Ye, Zilingfeng and Wu, Xibin and Zhang, Wang and Zhang, Ru and Peng, Yanghua and Lin, Haibin and Wu, Chuan},
+  year         = {2024},
+  howpublished = {arXiv:2409.19256},
+  url          = {https://arxiv.org/abs/2409.19256}
+}
+
+@misc{kwon2023pagedattention,
+  title        = {{Efficient Memory Management for Large Language Model Serving with PagedAttention}},
+  author       = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph E. and Zhang, Hao and Stoica, Ion},
+  year         = {2023},
+  howpublished = {arXiv:2309.06180},
+  url          = {https://arxiv.org/abs/2309.06180}
+}
+
+@misc{wang2026trace,
+  title        = {{TRACE: Rollout-Guided Quantization-Aware Training for FP4 Reinforcement Learning of MoE Language Models}},
+  author       = {Wang, Xin and Yu, Hao and Zhuge, Zhengyang and Mao, Bochao and Li, Zheng and Feng, Junda and Luo, Yuyan and Zhang, Yi and Cao, Yizhong and Zhang, Mi and Liu, Dayiheng and Zhang, Jianwei},
+  year         = {2026},
+  howpublished = {arXiv:2610.07767},
+  url          = {https://arxiv.org/abs/2610.07767}
+}
+
+@misc{dong2026probing,
+  title        = {{Probing RLVR Training Instability through the Lens of Objective-Level Hacking}},
+  author       = {Dong, Yiming and Fu, Kun and Li, Haoyu and Zhu, Xinyuan and Liu, Yurou and Shao, Lijing and Ye, Jieping and Wang, Zheng},
+  year         = {2026},
+  howpublished = {arXiv:2602.01103},
+  note         = {ICML 2026},
+  url          = {https://arxiv.org/abs/2602.01103}
+}
+
+@misc{zhang2026beyond,
+  title        = {{Beyond Precision: Training-Inference Mismatch is an Optimization Problem and Simple LR Scheduling Fixes It}},
+  author       = {Zhang, Yaxiang and Li, Yingru and Liu, Jiacai and Xu, Jiawei and Li, Ziniu and Liu, Qian and Li, Haoyuan},
+  year         = {2026},
+  howpublished = {arXiv:2602.01826},
+  url          = {https://arxiv.org/abs/2602.01826}
+}
+
+@misc{qi2025defeating,
+  title        = {{Defeating the Training-Inference Mismatch via FP16}},
+  author       = {Qi, Penghui and Liu, Zichen and Zhou, Xiangxin and Pang, Tianyu and Du, Chao and Lee, Wee Sun and Lin, Min},
+  year         = {2025},
+  howpublished = {arXiv:2510.26788},
+  url          = {https://arxiv.org/abs/2510.26788}
+}
+
+@misc{ma2025stabilizing,
+  title        = {{Stabilizing MoE Reinforcement Learning by Aligning Training and Inference Routers}},
+  author       = {Ma, Wenhan and Zhang, Hailin and Zhao, Liang and Song, Yifan and Wang, Yudong and Sui, Zhifang and Luo, Fuli},
+  year         = {2025},
+  howpublished = {arXiv:2510.11370},
+  note         = {ICML 2026},
+  url          = {https://arxiv.org/abs/2510.11370}
+}
+
+@misc{qiu2026fp8rl,
+  title        = {{FP8-RL: A Practical and Stable Low-Precision Stack for LLM Reinforcement Learning}},
+  author       = {Qiu, Zhaopeng and Yu, Shuang and Zhang, Jingqi and Zhang, Shuai and Huang, Xue and Yang, Jingyi and Lai, Junjie},
+  year         = {2026},
+  howpublished = {arXiv:2601.18150},
+  url          = {https://arxiv.org/abs/2601.18150}
+}
+
+@misc{marek2026score,
+  title        = {{Score Centering Stabilizes Off-policy Reinforcement Learning}},
+  author       = {Marek, Martin and Ryabinin, Max},
+  year         = {2026},
+  howpublished = {arXiv:2609.20807},
+  url          = {https://arxiv.org/abs/2609.20807}
+}
+
+@misc{gan2026thinking,
+  title        = {{Thinking-Based Non-Thinking: Solving the Reward Hacking Problem in Training Hybrid Reasoning Models via Reinforcement Learning}},
+  author       = {Gan, Siyuan and Liu, Jiaheng and Wang, Boyan and Yang, Tianpei and Miao, Runqing and Zhang, Yuyao and Meng, Fanyu and Feng, Junlan and Meng, Linjian and Huo, Jing and Gao, Yang},
+  year         = {2026},
+  howpublished = {arXiv:2601.04805},
+  url          = {https://arxiv.org/abs/2601.04805}
+}
+
+@misc{zheng2025stabilizing,
+  title        = {{Stabilizing Reinforcement Learning with LLMs: Formulation and Practices}},
+  author       = {Zheng, Chujie and Dang, Kai and Yu, Bowen and Li, Mingze and Jiang, Huiqiang and Lin, Junrong and Liu, Yuqiong and Lin, Hao and Wu, Chencan and Hu, Feng and Yang, An and Zhou, Jingren and Lin, Junyang},
+  year         = {2025},
+  howpublished = {arXiv:2512.01374},
+  url          = {https://arxiv.org/abs/2512.01374}
+}
+
+@misc{zhu2026smd,
+  title        = {{How to Compress KV Cache in RL Post-Training? Shadow Mask Distillation for Memory-Efficient Alignment}},
+  author       = {Zhu, Rui and Bai, Weiheng and Wu, Qiushi and Ren, Yang and Tang, Haixu and Liu, Yuchu},
+  year         = {2026},
+  howpublished = {arXiv:2605.06850},
+  url          = {https://arxiv.org/abs/2605.06850}
+}
+
+@misc{he2026s3r,
+  title        = {{S$^3$R: Fast and Faithful RL Rollouts via Self-Sparse Speculative Decoding}},
+  author       = {He, Yuhang and Ge, Hongyu and Lin, Zihan and Liu, Siyi and Zhang, Yongqi},
+  year         = {2026},
+  howpublished = {arXiv:2610.13202},
+  url          = {https://arxiv.org/abs/2610.13202}
+}
+
+@misc{zhou2026sparrow,
+  title        = {{Sparrow: Sparse Rollout for Stable and Efficient Long-context RL of Large Language Models}},
+  author       = {Zhou, Yang and Sadhukhan, Ranajoy and Sun, Zhaofeng and Chen, Zhuoming and Kundu, Souvik and Dingliwal, Saket and Jayanthi, Sai Muralidhar and Galstyan, Aram and Zheng, Haizhong and Chen, Beidi},
+  year         = {2026},
+  howpublished = {arXiv:2606.08446},
+  url          = {https://arxiv.org/abs/2606.08446}
+}
+
+@misc{skyrl2026fp8,
+  title        = {{FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout}},
+  author       = {Yao, Jinghan and Tang, Eric and Hegde, Sumanth and Hakhamaneshi, Kourosh},
+  year         = {2026},
+  howpublished = {Anyscale blog, 2026-08-25},
+  note         = {\url{https://www.anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl}}
+}
+
+@misc{tm2025nondeterminism,
+  title        = {{Defeating Nondeterminism in LLM Inference}},
+  author       = {He, Horace and {Thinking Machines Lab}},
+  year         = {2025},
+  howpublished = {Thinking Machines Lab blog, 2025-09-10},
+  url          = {https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/}
+}
+
+@misc{praxis2025mismatch,
+  title        = {{Mismatch Praxis: Rollout Settings and IS Corrections}},
+  author       = {Fang, Qi and Khazi, Daanish},
+  year         = {2025},
+  howpublished = {Paper Instruments Blog, Dec 2025},
+  note         = {\url{https://www.paperinstruments.com/blog/mismatch-praxis}}
+}
+
+@misc{yao2025offpolicy,
+  title        = {{Your Efficient RL Framework Secretly Brings You Off-Policy RL Training}},
+  author       = {Yao, Feng and Liu, Liyuan and Zhang, Dinghuai and Dong, Chengyu and Shang, Jingbo and Gao, Jianfeng},
+  year         = {2025},
+  howpublished = {Blog post, first published 2025-08-05},
+  note         = {\url{https://fengyao.notion.site/off-policy-rl}}
+}
+
+@misc{liu2025flashrl,
+  title        = {{FlashRL: 8Bit Rollouts, Full Power RL}},
+  author       = {Liu, Liyuan and Yao, Feng and Zhang, Dinghuai and Dong, Chengyu and Shang, Jingbo and Gao, Jianfeng},
+  year         = {2025},
+  howpublished = {Blog post, first published 2025-08-11},
+  note         = {\url{https://fengyao.notion.site/flash-rl}}
+}
+
+@misc{liu2025speedkills,
+  title        = {{When Speed Kills Stability: Demystifying RL Collapse from the Training-Inference Mismatch}},
+  author       = {Liu, Jiacai and Li, Yingru and Fu, Yuqian and Wang, Jiawei and Liu, Qian and Shen, Yu},
+  year         = {2025},
+  howpublished = {Blog post, first published 2025-09-17},
+  note         = {\url{https://yingru.notion.site/When-Speed-Kills-Stability-271211a558b7808d8b12d403fd15edda}}
+}
+
+% Candidate citations for paper v1.1, checked on 2026-11-21 (clock read at 07:55 GMT).
+% arXiv entries: title, authors and first-version year from the arXiv API (export.arxiv.org, the
+% same record as each abstract page), read 2026-11-21; the full texts were read through the alphaXiv
+% connector where a claim depends on detail (see summary.md).
+% OpenReview entries (author = Anonymous): title, venue and forum id from the OpenReview search API
+% (api2.openreview.net/notes/search), read 2026-11-21. They are ICLR 2027 submissions under
+% double-blind review; their forum pages and PDFs answer with a bot check, so only the abstracts were
+% read. arXiv, Semantic Scholar and Hugging Face held no copy of them on 21 Nov (notes/lit_check_2026-11-21_v11/summary.md, last section).
+% None of these ids or titles is in paper/refs.bib, and no key below collides with a refs.bib key.
+% hao2026interqrl is also ICLR 2027 submission xv3yebiu6S on OpenReview, with the same abstract.
+% patodiya2026same: the arXiv v3 comment and the PDF's first page give IEEE Access (Early Access),
+% DOI 10.1109/ACCESS.2026.3749922, received 10 Oct 2026, accepted 29 Oct 2026.
+
+@misc{zhang2026mxfp8,
+  title        = {{End-to-End MXFP8 Reinforcement Learning on Blackwell: What Matching Buys, When It Pays Off, and How It Fails}},
+  author       = {Zhang, Wengee},
+  year         = {2026},
+  howpublished = {arXiv:2610.34915},
+  url          = {https://arxiv.org/abs/2610.34915}
+}
+
+@misc{hao2026interqrl,
+  title        = {{InterQ-RL: Interaction-Aware Correction of Execution Mismatch in Quantized Agentic RL}},
+  author       = {Hao, Yingbo and Liu, Song and Yu, Guanghua and Zhou, Zhaojing and Zhu, Jianchen and Zou, Yi},
+  year         = {2026},
+  howpublished = {arXiv:2610.35303},
+  url          = {https://arxiv.org/abs/2610.35303}
+}
+
+@misc{wang2026signlaw,
+  title        = {{A Sign Law for Entropy Drift under Sampler Mismatch in RLVR}},
+  author       = {Wang, Zhiyuan and Steeves, Jacob and Liu, Chang},
+  year         = {2026},
+  howpublished = {arXiv:2610.34044},
+  url          = {https://arxiv.org/abs/2610.34044}
+}
+
+@misc{patodiya2026same,
+  title        = {{Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving}},
+  author       = {Patodiya, Aditi},
+  year         = {2026},
+  howpublished = {arXiv:2609.04748},
+  note         = {IEEE Access, Early Access},
+  url          = {https://arxiv.org/abs/2609.04748}
+}
+
+@misc{ke2026rounding,
+  title        = {{Where Rounding Happens Matters: Rounding-Location Alignment Stabilizes LLM Reinforcement Learning}},
+  author       = {Ke, Yijing and Cai, Tianle and Wang, Ruosong},
+  year         = {2026},
+  howpublished = {arXiv:2610.32951},
+  url          = {https://arxiv.org/abs/2610.32951}
+}
+
+@misc{anon2026eris,
+  title        = {{When Mismatch Misleads: Stabilizing Low-Precision Reinforcement Learning via Reliable Correction}},
+  author       = {Anonymous},
+  year         = {2026},
+  howpublished = {OpenReview, submitted to ICLR 2027},
+  url          = {https://openreview.net/forum?id=cA6zJCAZVg}
+}
+
+@misc{anon2026fewerbits,
+  title        = {{Fewer Bits, More Tokens: Rethinking KV Cache Quantization in Agentic Coding}},
+  author       = {Anonymous},
+  year         = {2026},
+  howpublished = {OpenReview, submitted to ICLR 2027},
+  url          = {https://openreview.net/forum?id=Y0Ww5DnHS4}
+}
+
+@misc{anon2026grading,
+  title        = {{When Grading Is Not Mode-Invariant: Answer-Extraction and Normalization Errors in Think/No-Think Comparisons}},
+  author       = {Anonymous},
+  year         = {2026},
+  howpublished = {OpenReview, submitted to ICLR 2027},
+  url          = {https://openreview.net/forum?id=ztAkCqmCnT}
+}
+
+% Added 2026-11-22 after the step-5 rerun of literature check C (notes/lit_check_2026-11-21_recency/verdict.md).
+% wei2026foursight, li2026origin, gao2026faircast, du2026bitdecodingfp4: titles, authors and dates from the arXiv
+% abstract pages (export API, read 2026-11-21 and 22) and the first page of each PDF (paper connector).
+% verl2026fp8kv: title, author and merge date from the pull request (gh pr view, 2026-11-22).
+@misc{wei2026foursight,
+  title        = {{FourSight: Stable FP4 RL Post-Training via Sequence Filtering and Sparse Channel Compensation}},
+  author       = {Wei, Yining and Wu, Tianyuan and Gong, Gu and Tao, Yuechen and Yu, Yinghao and Chu, Xiaowen and Wang, Wei},
+  year         = {2026},
+  howpublished = {arXiv:2611.04887},
+  url          = {https://arxiv.org/abs/2611.04887}
+}
+@misc{li2026origin,
+  title        = {{On the Origin and Evolution of Training-Inference Mismatch in LLM Reinforcement Learning}},
+  author       = {Li, Yu and Zhou, Yufa and Lan, Tian},
+  year         = {2026},
+  howpublished = {arXiv:2610.40945},
+  url          = {https://arxiv.org/abs/2610.40945}
+}
+@misc{gao2026faircast,
+  title        = {{bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix}},
+  author       = {Gao, Andrew and Gao, William},
+  year         = {2026},
+  howpublished = {arXiv:2610.41073},
+  url          = {https://arxiv.org/abs/2610.41073}
+}
+@misc{du2026bitdecodingfp4,
+  title        = {{BitDecoding-FP4: Native FP4 KV Cache Decoding via Algorithm-System Co-Design}},
+  author       = {Du, Dayou and Ng, Woon Yee and Sheng, Guangming and Lau, Nick and Cheng, Jianyi and Mai, Luo},
+  year         = {2026},
+  howpublished = {arXiv:2611.09825},
+  url          = {https://arxiv.org/abs/2611.09825}
+}
+@misc{verl2026fp8kv,
+  title        = {{[doc] feat: add H20 results with an FP8 KV cache to the FP8 guide}},
+  author       = {Huang, Beichen},
+  year         = {2026},
+  howpublished = {verl pull request \#8484, merged 2026-11-02},
+  note         = {\url{https://github.com/verl-project/verl/pull/8484}}
+}

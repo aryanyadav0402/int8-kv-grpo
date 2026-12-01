@@ -1,0 +1,2 @@
+  mean |l| ('C1', 'int8', 'B2'): 5 at the cut (recomputed 0.02505, reading 0.0251); either rounding
+112 of 112 values agree (16 ratios T, 96 per-set values)

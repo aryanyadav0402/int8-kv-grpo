@@ -1,0 +1,53 @@
+== cross-check: 48 of D24's printed values (points and limits) equal these at four decimals
+== Table 10, top (D24): cells as printed in the paper
+  table10 top: untrained & 1.04 (0.93 to 1.14) & 1.04 (1.01 to 1.08) & 0.96 (0.95 to 0.98) & 0.97 (0.95 to 0.99) \\
+  table10 top: C1 & 1.02 (0.94 to 1.10) & 0.98 (0.95 to 1.01) & 0.93 (0.91 to 0.95) & 0.93 (0.91 to 0.95) \\
+  table10 top: C2 & 0.99 (0.92 to 1.06) & 0.93 (0.90 to 0.95) & 0.89 (0.87 to 0.91) & 0.90 (0.88 to 0.92) \\
+  table10 top: C3 & 0.93 (0.87 to 0.99) & 0.85 (0.75 to 0.92) & 0.87 (0.85 to 0.88) & 0.88 (0.86 to 0.90) \\
+== Table 10, middle (D24, int8; point values, k2 / mean |l|)
+  table10 middle: [0, 64) & 1.33 / 1.22 & 1.33 / 1.16 & 1.10 / 1.10 & 1.02 / 1.08 \\
+  table10 middle: [64, 256) & 1.04 / 1.01 & 0.97 / 0.97 & 0.89 / 0.91 & 0.92 / 0.92 \\
+  table10 middle: [256, 1024) & 0.97 / 0.95 & 0.98 / 0.92 & 0.99 / 0.88 & 0.93 / 0.86 \\
+  table10 middle: [1024, 4096) & 1.09 / 0.96 & 1.05 / 0.92 & 1.04 / 0.89 & 0.96 / 0.86 \\
+  table10 middle: equal-prompt, int8 & 1.02 / 0.97 & 0.98 / 0.93 & 0.97 / 0.90 & 0.90 / 0.87 \\
+  table10 middle: equal-prompt, bf16 & 1.03 / 0.98 & 0.97 / 0.94 & 0.91 / 0.91 & 0.82 / 0.89 \\
+== Table 10, bottom (post hoc: the replication's models at step 44)
+  table10 bottom: A, block 1 & 0.99 (0.91 to 1.08) & 0.99 (0.96 to 1.03) & 0.91 (0.90 to 0.93) & 0.93 (0.91 to 0.95) \\
+  table10 bottom: AT, block 1 & 0.98 (0.89 to 1.06) & 1.00 (0.96 to 1.06) & 0.92 (0.91 to 0.94) & 0.93 (0.91 to 0.95) \\
+  table10 bottom: B, block 1 & 0.58 (0.55 to 0.61) & 0.57 (0.54 to 0.60) & 0.56 (0.55 to 0.57) & 0.57 (0.56 to 0.59) \\
+  table10 bottom: C, block 1 & 1.01 (0.93 to 1.09) & 1.03 (0.94 to 1.18) & 0.93 (0.91 to 0.94) & 0.94 (0.92 to 0.96) \\
+  table10 bottom: A, block 2 & 0.98 (0.89 to 1.07) & 0.95 (0.92 to 0.98) & 0.91 (0.89 to 0.92) & 0.92 (0.90 to 0.94) \\
+  table10 bottom: AT, block 2 & 0.92 (0.81 to 1.03) & 0.92 (0.89 to 0.96) & 0.89 (0.88 to 0.91) & 0.90 (0.88 to 0.92) \\
+  table10 bottom: B, block 2 & 0.46 (0.44 to 0.48) & 0.48 (0.47 to 0.50) & 0.47 (0.46 to 0.48) & 0.49 (0.48 to 0.50) \\
+  table10 bottom: C, block 2 & 0.92 (0.85 to 0.99) & 1.01 (0.94 to 1.12) & 0.90 (0.89 to 0.92) & 0.93 (0.91 to 0.95) \\
+  table10 bottom: A, block 3 & 0.92 (0.85 to 0.99) & 0.83 (0.78 to 0.88) & 0.85 (0.84 to 0.87) & 0.86 (0.85 to 0.88) \\
+  table10 bottom: AT, block 3 & 1.00 (0.91 to 1.10) & 0.94 (0.87 to 1.01) & 0.93 (0.92 to 0.95) & 0.94 (0.92 to 0.96) \\
+  table10 bottom: B, block 3 & 0.45 (0.43 to 0.47) & 0.50 (0.49 to 0.52) & 0.46 (0.45 to 0.47) & 0.49 (0.48 to 0.50) \\
+  table10 bottom: C, block 3 & 0.90 (0.83 to 0.97) & 0.91 (0.88 to 0.94) & 0.88 (0.86 to 0.89) & 0.89 (0.87 to 0.91) \\
+== ranges for the text (each extreme at full precision, then rounded once)
+  D24's four scorers               k2       int8 points 0.93 to 1.04; lower limits 0.87 to 0.94; upper limits 0.99 to 1.14
+  D24's four scorers               mean|l|  int8 points 0.87 to 0.96; lower limits 0.85 to 0.95; upper limits 0.88 to 0.98
+  D24's four scorers               k2       bf16 points 0.85 to 1.04; lower limits 0.75 to 1.01; upper limits 0.92 to 1.08
+  D24's four scorers               mean|l|  bf16 points 0.88 to 0.97; lower limits 0.86 to 0.95; upper limits 0.90 to 0.99
+  D24's four scorers               int8 by position: first 64 tokens k2 1.02 to 1.33, mean|l| 1.08 to 1.22; later buckets k2 0.89 to 1.09, mean|l| 0.86 to 1.01
+  D24's four scorers               equal-prompt: k2 int8 0.90 to 1.02, k2 bf16 0.82 to 1.03, mean|l| int8 0.87 to 0.97, mean|l| bf16 0.89 to 0.98
+  the replication's 8-bit models   k2       int8 points 0.45 to 0.58; lower limits 0.43 to 0.55; upper limits 0.47 to 0.61
+  the replication's 8-bit models   mean|l|  int8 points 0.46 to 0.56; lower limits 0.45 to 0.55; upper limits 0.47 to 0.57
+  the replication's 8-bit models   k2       bf16 points 0.48 to 0.57; lower limits 0.47 to 0.54; upper limits 0.50 to 0.60
+  the replication's 8-bit models   mean|l|  bf16 points 0.49 to 0.57; lower limits 0.48 to 0.56; upper limits 0.50 to 0.59
+  the replication's 8-bit models   int8 by position: first 64 tokens k2 0.91 to 1.25, mean|l| 0.77 to 0.91; later buckets k2 0.42 to 0.67, mean|l| 0.43 to 0.67
+  the replication's 8-bit models   equal-prompt: k2 int8 0.46 to 0.60, k2 bf16 0.49 to 0.58, mean|l| int8 0.47 to 0.58, mean|l| bf16 0.51 to 0.59
+  the replication's nine others    k2       int8 points 0.90 to 1.01; lower limits 0.81 to 0.93; upper limits 0.97 to 1.10
+  the replication's nine others    mean|l|  int8 points 0.85 to 0.93; lower limits 0.84 to 0.92; upper limits 0.87 to 0.95
+  the replication's nine others    k2       bf16 points 0.83 to 1.03; lower limits 0.78 to 0.96; upper limits 0.88 to 1.18
+  the replication's nine others    mean|l|  bf16 points 0.86 to 0.94; lower limits 0.85 to 0.92; upper limits 0.88 to 0.96
+  the replication's nine others    int8 by position: first 64 tokens k2 0.58 to 1.38, mean|l| 1.03 to 1.17; later buckets k2 0.88 to 1.05, mean|l| 0.85 to 0.97
+  the replication's nine others    equal-prompt: k2 int8 0.87 to 1.00, k2 bf16 0.81 to 1.03, mean|l| int8 0.86 to 0.94, mean|l| bf16 0.87 to 0.95
+  D24's four scorers, highest and lowest point value per column: k2 int8: highest untrained, lowest C3; mean|l| int8: highest untrained, lowest C3; k2 bf16: highest untrained, lowest C3; mean|l| bf16: highest untrained, lowest C3
+  D24 untrained k2 int8 interval contains 1: True; k2 bf16 interval above 1: True; mean|l| intervals below 1: True
+  D24 C1        k2 int8 interval contains 1: True; k2 bf16 interval above 1: False; mean|l| intervals below 1: True
+  D24 C2        k2 int8 interval contains 1: True; k2 bf16 interval above 1: False; mean|l| intervals below 1: True
+  D24 C3        k2 int8 interval contains 1: False; k2 bf16 interval above 1: False; mean|l| intervals below 1: True
+  D24 mean|l| lower by 3 to 13% (1 minus the largest and the smallest point value)
+== the confirmatory reading's per-source B - AT in log k2 (means over blocks; printed to four decimals there)
+  on A1 to A3's texts +3.08 to +3.14; on B1 to B3's texts +2.28 to +2.69

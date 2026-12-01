@@ -1,0 +1,65 @@
+S0C0:
+  - algorithm.rollout_correction.rollout_is=null
+  - algorithm.rollout_correction.rollout_rs=null
+  - algorithm.rollout_correction.bypass_mode=false
+
+S1C0:
+  - algorithm.rollout_correction.rollout_is=null
+  - algorithm.rollout_correction.rollout_rs=null
+  - algorithm.rollout_correction.bypass_mode=false
+  - actor_rollout_ref.rollout.dtype=float16
+  - ++actor_rollout_ref.actor.fsdp_config.mixed_precision.param_dtype=fp16
+  - ++actor_rollout_ref.actor.fsdp_config.mixed_precision.reduce_dtype=fp32
+  - ++actor_rollout_ref.actor.fsdp_config.mixed_precision.buffer_dtype=fp32
+
+S0C2:
+  - algorithm.rollout_correction.rollout_is=sequence
+  - algorithm.rollout_correction.rollout_is_threshold=2.0
+  - algorithm.rollout_correction.rollout_rs=seq_sum_k1
+  - 'algorithm.rollout_correction.rollout_rs_threshold="0.5_2.0"'
+  - algorithm.rollout_correction.bypass_mode=false
+
+S0C1: # dropped by D13, do not run
+  - algorithm.rollout_correction.rollout_is=token
+  - algorithm.rollout_correction.rollout_is_threshold=2.0
+  - algorithm.rollout_correction.rollout_rs=null
+  - algorithm.rollout_correction.bypass_mode=false
+
+S1C2: # dropped by D13, do not run
+  - algorithm.rollout_correction.rollout_is=sequence
+  - algorithm.rollout_correction.rollout_is_threshold=2.0
+  - algorithm.rollout_correction.rollout_rs=seq_sum_k1
+  - 'algorithm.rollout_correction.rollout_rs_threshold="0.5_2.0"'
+  - algorithm.rollout_correction.bypass_mode=false
+  - actor_rollout_ref.rollout.dtype=float16
+  - ++actor_rollout_ref.actor.fsdp_config.mixed_precision.param_dtype=fp16
+  - ++actor_rollout_ref.actor.fsdp_config.mixed_precision.reduce_dtype=fp32
+  - ++actor_rollout_ref.actor.fsdp_config.mixed_precision.buffer_dtype=fp32
+
+S0C3:
+  - algorithm.rollout_correction.rollout_is=token
+  - algorithm.rollout_correction.rollout_is_threshold=2.0
+  - algorithm.rollout_correction.rollout_rs=seq_mean_k3
+  - algorithm.rollout_correction.rollout_rs_threshold=0.001
+  - algorithm.rollout_correction.bypass_mode=false
+
+S2C0:
+  - algorithm.rollout_correction.rollout_is=null
+  - algorithm.rollout_correction.rollout_rs=null
+  - algorithm.rollout_correction.bypass_mode=false
+  - ++actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype=int8_per_token_head
+  - ++actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=TRITON_ATTN
+
+S2C1:
+  - algorithm.rollout_correction.rollout_is=token
+  - algorithm.rollout_correction.rollout_is_threshold=2.0
+  - algorithm.rollout_correction.rollout_rs=null
+  - algorithm.rollout_correction.bypass_mode=false
+  - ++actor_rollout_ref.rollout.engine_kwargs.vllm.kv_cache_dtype=int8_per_token_head
+  - ++actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=TRITON_ATTN
+
+S0T0:
+  - algorithm.rollout_correction.rollout_is=null
+  - algorithm.rollout_correction.rollout_rs=null
+  - algorithm.rollout_correction.bypass_mode=false
+  - ++actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=TRITON_ATTN

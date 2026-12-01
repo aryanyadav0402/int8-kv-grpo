@@ -1,0 +1,622 @@
+{
+  "date_utc": "2026-11-21T08:12:35Z",
+  "decision": "the decision log, 'v3 amendment before the data of runs 2 to 12: the model loads offline' (2026-11-21 08:08 GMT)",
+  "old_to_new_block_ids": {
+    "3691646": "3743529",
+    "3691647": "3743530",
+    "3691648": "3743531"
+  },
+  "added_env_on_blocks": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "old_chain": "/home/USER/mismatch-lab/code/tk56/block-submissions-2026-10-29/chain.json",
+  "jobs": [
+    {
+      "id": "3743529",
+      "role": "block",
+      "name": "tk56-block1",
+      "deps": [],
+      "replaces": "3691646"
+    },
+    {
+      "id": "3743530",
+      "role": "block",
+      "name": "tk56-block2",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": "3691647"
+    },
+    {
+      "id": "3743531",
+      "role": "block",
+      "name": "tk56-block3",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": "3691648"
+    },
+    {
+      "id": "3691649",
+      "role": "E4k",
+      "name": "tk56-b-s11-e4k",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691650",
+      "role": "P4k",
+      "name": "tk56-b-s11-p4k",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691651",
+      "role": "F8",
+      "name": "tk56-b-s11-f8",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691652",
+      "role": "F16",
+      "name": "tk56-b-s11-f16",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691653",
+      "role": "listing",
+      "name": "tk56-b-s11-listing",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691654",
+      "role": "E4k",
+      "name": "tk56-a-s11-e4k",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691655",
+      "role": "P4k",
+      "name": "tk56-a-s11-p4k",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691656",
+      "role": "F8",
+      "name": "tk56-a-s11-f8",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691657",
+      "role": "F16",
+      "name": "tk56-a-s11-f16",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691658",
+      "role": "listing",
+      "name": "tk56-a-s11-listing",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691659",
+      "role": "E4k",
+      "name": "tk56-at-s11-e4k",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691660",
+      "role": "P4k",
+      "name": "tk56-at-s11-p4k",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691661",
+      "role": "F8",
+      "name": "tk56-at-s11-f8",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691662",
+      "role": "F16",
+      "name": "tk56-at-s11-f16",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691663",
+      "role": "listing",
+      "name": "tk56-at-s11-listing",
+      "deps": [
+        "3743529"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691664",
+      "role": "E4k",
+      "name": "tk56-c-s12-e4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691665",
+      "role": "P4k",
+      "name": "tk56-c-s12-p4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691666",
+      "role": "F8",
+      "name": "tk56-c-s12-f8",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691667",
+      "role": "F16",
+      "name": "tk56-c-s12-f16",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691668",
+      "role": "listing",
+      "name": "tk56-c-s12-listing",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691669",
+      "role": "E4k",
+      "name": "tk56-a-s12-e4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691670",
+      "role": "P4k",
+      "name": "tk56-a-s12-p4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691671",
+      "role": "F8",
+      "name": "tk56-a-s12-f8",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691672",
+      "role": "F16",
+      "name": "tk56-a-s12-f16",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691673",
+      "role": "listing",
+      "name": "tk56-a-s12-listing",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691674",
+      "role": "E4k",
+      "name": "tk56-b-s12-e4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691675",
+      "role": "P4k",
+      "name": "tk56-b-s12-p4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691676",
+      "role": "F8",
+      "name": "tk56-b-s12-f8",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691677",
+      "role": "F16",
+      "name": "tk56-b-s12-f16",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691678",
+      "role": "listing",
+      "name": "tk56-b-s12-listing",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691679",
+      "role": "E4k",
+      "name": "tk56-at-s12-e4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691680",
+      "role": "P4k",
+      "name": "tk56-at-s12-p4k",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691681",
+      "role": "F8",
+      "name": "tk56-at-s12-f8",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691682",
+      "role": "F16",
+      "name": "tk56-at-s12-f16",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691683",
+      "role": "listing",
+      "name": "tk56-at-s12-listing",
+      "deps": [
+        "3743530"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691684",
+      "role": "E4k",
+      "name": "tk56-at-s13-e4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691685",
+      "role": "P4k",
+      "name": "tk56-at-s13-p4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691686",
+      "role": "F8",
+      "name": "tk56-at-s13-f8",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691687",
+      "role": "F16",
+      "name": "tk56-at-s13-f16",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691688",
+      "role": "listing",
+      "name": "tk56-at-s13-listing",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691689",
+      "role": "E4k",
+      "name": "tk56-b-s13-e4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691690",
+      "role": "P4k",
+      "name": "tk56-b-s13-p4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691691",
+      "role": "F8",
+      "name": "tk56-b-s13-f8",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691692",
+      "role": "F16",
+      "name": "tk56-b-s13-f16",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691693",
+      "role": "listing",
+      "name": "tk56-b-s13-listing",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691694",
+      "role": "E4k",
+      "name": "tk56-a-s13-e4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691695",
+      "role": "P4k",
+      "name": "tk56-a-s13-p4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691696",
+      "role": "F8",
+      "name": "tk56-a-s13-f8",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691697",
+      "role": "F16",
+      "name": "tk56-a-s13-f16",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691698",
+      "role": "listing",
+      "name": "tk56-a-s13-listing",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691699",
+      "role": "E4k",
+      "name": "tk56-c-s13-e4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691700",
+      "role": "P4k",
+      "name": "tk56-c-s13-p4k",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691701",
+      "role": "F8",
+      "name": "tk56-c-s13-f8",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691702",
+      "role": "F16",
+      "name": "tk56-c-s13-f16",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691703",
+      "role": "listing",
+      "name": "tk56-c-s13-listing",
+      "deps": [
+        "3743531"
+      ],
+      "replaces": null
+    },
+    {
+      "id": "3691704",
+      "role": "alpha",
+      "name": "tk56-alpha",
+      "deps": [
+        "3743529",
+        "3743530",
+        "3743531"
+      ],
+      "replaces": null
+    }
+  ],
+  "also_held_unchanged": [
+    "3690749",
+    "3690750",
+    "3690751",
+    "3690752",
+    "3690753",
+    "3691631"
+  ],
+  "all_held_ids": [
+    "3743529",
+    "3743530",
+    "3743531",
+    "3691649",
+    "3691650",
+    "3691651",
+    "3691652",
+    "3691653",
+    "3691654",
+    "3691655",
+    "3691656",
+    "3691657",
+    "3691658",
+    "3691659",
+    "3691660",
+    "3691661",
+    "3691662",
+    "3691663",
+    "3691664",
+    "3691665",
+    "3691666",
+    "3691667",
+    "3691668",
+    "3691669",
+    "3691670",
+    "3691671",
+    "3691672",
+    "3691673",
+    "3691674",
+    "3691675",
+    "3691676",
+    "3691677",
+    "3691678",
+    "3691679",
+    "3691680",
+    "3691681",
+    "3691682",
+    "3691683",
+    "3691684",
+    "3691685",
+    "3691686",
+    "3691687",
+    "3691688",
+    "3691689",
+    "3691690",
+    "3691691",
+    "3691692",
+    "3691693",
+    "3691694",
+    "3691695",
+    "3691696",
+    "3691697",
+    "3691698",
+    "3691699",
+    "3691700",
+    "3691701",
+    "3691702",
+    "3691703",
+    "3691704",
+    "3690749",
+    "3690750",
+    "3690751",
+    "3690752",
+    "3690753",
+    "3691631"
+  ]
+}

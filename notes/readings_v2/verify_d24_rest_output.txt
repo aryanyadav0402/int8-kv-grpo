@@ -1,0 +1,98 @@
+D24's reading against an independent recomputation from the archived per_prompt.json files
+  point          k2 int8 untrained        recomputed 1.037664, printed 1.0377
+  lower limit    k2 int8 untrained        recomputed 0.934132, printed 0.9341
+  upper limit    k2 int8 untrained        recomputed 1.142343, printed 1.1423
+  point          mabs int8 untrained      recomputed 0.963545, printed 0.9635
+  lower limit    mabs int8 untrained      recomputed 0.946848, printed 0.9468
+  upper limit    mabs int8 untrained      recomputed 0.981106, printed 0.9811
+  point          k2 bf16 untrained        recomputed 1.042045, printed 1.0420
+  lower limit    k2 bf16 untrained        recomputed 1.011034, printed 1.0110
+  upper limit    k2 bf16 untrained        recomputed 1.075686, printed 1.0757
+  point          mabs bf16 untrained      recomputed 0.970009, printed 0.9700
+  lower limit    mabs bf16 untrained      recomputed 0.951778, printed 0.9518
+  upper limit    mabs bf16 untrained      recomputed 0.989884, printed 0.9899
+  point          k2 int8 C1               recomputed 1.019814, printed 1.0198
+  lower limit    k2 int8 C1               recomputed 0.941608, printed 0.9416
+  upper limit    k2 int8 C1               recomputed 1.100138, printed 1.1001
+  point          mabs int8 C1             recomputed 0.928477, printed 0.9285
+  lower limit    mabs int8 C1             recomputed 0.911467, printed 0.9115
+  upper limit    mabs int8 C1             recomputed 0.946799, printed 0.9468
+  point          k2 bf16 C1               recomputed 0.979592, printed 0.9796
+  lower limit    k2 bf16 C1               recomputed 0.949853, printed 0.9499
+  upper limit    k2 bf16 C1               recomputed 1.011467, printed 1.0115
+  point          mabs bf16 C1             recomputed 0.931087, printed 0.9311
+  lower limit    mabs bf16 C1             recomputed 0.911911, printed 0.9119
+  upper limit    mabs bf16 C1             recomputed 0.951876, printed 0.9519
+  point          k2 int8 C2               recomputed 0.988551, printed 0.9886
+  lower limit    k2 int8 C2               recomputed 0.917288, printed 0.9173
+  upper limit    k2 int8 C2               recomputed 1.059229, printed 1.0592
+  point          mabs int8 C2             recomputed 0.890275, printed 0.8903
+  lower limit    mabs int8 C2             recomputed 0.874576, printed 0.8746
+  upper limit    mabs int8 C2             recomputed 0.907014, printed 0.9070
+  point          k2 bf16 C2               recomputed 0.925735, printed 0.9257
+  lower limit    k2 bf16 C2               recomputed 0.901894, printed 0.9019
+  upper limit    k2 bf16 C2               recomputed 0.950738, printed 0.9507
+  point          mabs bf16 C2             recomputed 0.899123, printed 0.8991
+  lower limit    mabs bf16 C2             recomputed 0.881600, printed 0.8816
+  upper limit    mabs bf16 C2             recomputed 0.918050, printed 0.9181
+  point          k2 int8 C3               recomputed 0.927598, printed 0.9276
+  lower limit    k2 int8 C3               recomputed 0.869672, printed 0.8697
+  upper limit    k2 int8 C3               recomputed 0.991083, printed 0.9911
+  point          mabs int8 C3             recomputed 0.865694, printed 0.8657
+  lower limit    mabs int8 C3             recomputed 0.850181, printed 0.8502
+  upper limit    mabs int8 C3             recomputed 0.882143, printed 0.8821
+  point          k2 bf16 C3               recomputed 0.847438, printed 0.8474
+  lower limit    k2 bf16 C3               recomputed 0.749873, printed 0.7499
+  upper limit    k2 bf16 C3               recomputed 0.917462, printed 0.9175
+  point          mabs bf16 C3             recomputed 0.880180, printed 0.8802
+  lower limit    mabs bf16 C3             recomputed 0.863197, printed 0.8632
+  upper limit    mabs bf16 C3             recomputed 0.898278, printed 0.8983
+  bucket         k2 int8 untrained 0      recomputed 1.334637, printed 1.3346
+  bucket         k2 int8 untrained 1      recomputed 1.041882, printed 1.0419
+  bucket         k2 int8 untrained 2      recomputed 0.967380, printed 0.9674
+  bucket         k2 int8 untrained 3      recomputed 1.088838, printed 1.0888
+  equal-prompt   k2 int8 untrained        recomputed 1.017994, printed 1.0180
+  equal-prompt   k2 bf16 untrained        recomputed 1.032322, printed 1.0323
+  bucket         mabs int8 untrained 0    recomputed 1.218251, printed 1.2183
+  bucket         mabs int8 untrained 1    recomputed 1.012438, printed 1.0124
+  bucket         mabs int8 untrained 2    recomputed 0.954339, printed 0.9543
+  bucket         mabs int8 untrained 3    recomputed 0.960519, printed 0.9605
+  equal-prompt   mabs int8 untrained      recomputed 0.973477, printed 0.9735
+  equal-prompt   mabs bf16 untrained      recomputed 0.984637, printed 0.9846
+  bucket         k2 int8 C1 0             recomputed 1.333958, printed 1.3340
+  bucket         k2 int8 C1 1             recomputed 0.973461, printed 0.9735
+  bucket         k2 int8 C1 2             recomputed 0.983838, printed 0.9838
+  bucket         k2 int8 C1 3             recomputed 1.049327, printed 1.0493
+  equal-prompt   k2 int8 C1               recomputed 0.982354, printed 0.9824
+  equal-prompt   k2 bf16 C1               recomputed 0.969234, printed 0.9692
+  bucket         mabs int8 C1 0           recomputed 1.155257, printed 1.1553
+  bucket         mabs int8 C1 1           recomputed 0.972021, printed 0.9720
+  bucket         mabs int8 C1 2           recomputed 0.921261, printed 0.9213
+  bucket         mabs int8 C1 3           recomputed 0.923267, printed 0.9233
+  equal-prompt   mabs int8 C1             recomputed 0.934263, printed 0.9343
+  equal-prompt   mabs bf16 C1             recomputed 0.943805, printed 0.9438
+  bucket         k2 int8 C2 0             recomputed 1.104994, printed 1.1050
+  bucket         k2 int8 C2 1             recomputed 0.885935, printed 0.8859
+  bucket         k2 int8 C2 2             recomputed 0.989945, printed 0.9899
+  bucket         k2 int8 C2 3             recomputed 1.038711, printed 1.0387
+  equal-prompt   k2 int8 C2               recomputed 0.968358, printed 0.9684
+  equal-prompt   k2 bf16 C2               recomputed 0.911503, printed 0.9115
+  bucket         mabs int8 C2 0           recomputed 1.101390, printed 1.1014
+  bucket         mabs int8 C2 1           recomputed 0.910531, printed 0.9105
+  bucket         mabs int8 C2 2           recomputed 0.882314, printed 0.8823
+  bucket         mabs int8 C2 3           recomputed 0.894104, printed 0.8941
+  equal-prompt   mabs int8 C2             recomputed 0.896421, printed 0.8964
+  equal-prompt   mabs bf16 C2             recomputed 0.907056, printed 0.9071
+  bucket         k2 int8 C3 0             recomputed 1.018892, printed 1.0189
+  bucket         k2 int8 C3 1             recomputed 0.915048, printed 0.9150
+  bucket         k2 int8 C3 2             recomputed 0.926591, printed 0.9266
+  bucket         k2 int8 C3 3             recomputed 0.960505, printed 0.9605
+  equal-prompt   k2 int8 C3               recomputed 0.901227, printed 0.9012
+  equal-prompt   k2 bf16 C3               recomputed 0.818980, printed 0.8190
+  bucket         mabs int8 C3 0           recomputed 1.079569, printed 1.0796
+  bucket         mabs int8 C3 1           recomputed 0.916367, printed 0.9164
+  bucket         mabs int8 C3 2           recomputed 0.863463, printed 0.8635
+  bucket         mabs int8 C3 3           recomputed 0.859093, printed 0.8591
+  equal-prompt   mabs int8 C3             recomputed 0.872130, printed 0.8721
+  equal-prompt   mabs bf16 C3             recomputed 0.892148, printed 0.8921
+96 of 96 values agree at the four decimals printed (16 points, 32 interval limits, 32 bucket ratios, 16 equal-prompt ratios)

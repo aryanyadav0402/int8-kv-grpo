@@ -1,0 +1,3068 @@
+{
+  "project_git_sha": "4bc21333a0307810754021ec08d6a8c274f5100b",
+  "blocks": {
+    "1": "3691646",
+    "2": "3691647",
+    "3": "3691648"
+  },
+  "table": [
+    {
+      "number": 2,
+      "block": "1",
+      "arm": "S2C0",
+      "seed": "11",
+      "train": "3691646",
+      "copy": "inside 3691646",
+      "E4k": "3691649",
+      "P4k": "3691650",
+      "F8": "3691651",
+      "F16": "3691652",
+      "listing": "3691653"
+    },
+    {
+      "number": 3,
+      "block": "1",
+      "arm": "S0C0",
+      "seed": "11",
+      "train": "3691646",
+      "copy": "inside 3691646",
+      "E4k": "3691654",
+      "P4k": "3691655",
+      "F8": "3691656",
+      "F16": "3691657",
+      "listing": "3691658"
+    },
+    {
+      "number": 4,
+      "block": "1",
+      "arm": "S0T0",
+      "seed": "11",
+      "train": "3691646",
+      "copy": "inside 3691646",
+      "E4k": "3691659",
+      "P4k": "3691660",
+      "F8": "3691661",
+      "F16": "3691662",
+      "listing": "3691663"
+    },
+    {
+      "number": 5,
+      "block": "2",
+      "arm": "S2C1",
+      "seed": "12",
+      "train": "3691647",
+      "copy": "inside 3691647",
+      "E4k": "3691664",
+      "P4k": "3691665",
+      "F8": "3691666",
+      "F16": "3691667",
+      "listing": "3691668"
+    },
+    {
+      "number": 6,
+      "block": "2",
+      "arm": "S0C0",
+      "seed": "12",
+      "train": "3691647",
+      "copy": "inside 3691647",
+      "E4k": "3691669",
+      "P4k": "3691670",
+      "F8": "3691671",
+      "F16": "3691672",
+      "listing": "3691673"
+    },
+    {
+      "number": 7,
+      "block": "2",
+      "arm": "S2C0",
+      "seed": "12",
+      "train": "3691647",
+      "copy": "inside 3691647",
+      "E4k": "3691674",
+      "P4k": "3691675",
+      "F8": "3691676",
+      "F16": "3691677",
+      "listing": "3691678"
+    },
+    {
+      "number": 8,
+      "block": "2",
+      "arm": "S0T0",
+      "seed": "12",
+      "train": "3691647",
+      "copy": "inside 3691647",
+      "E4k": "3691679",
+      "P4k": "3691680",
+      "F8": "3691681",
+      "F16": "3691682",
+      "listing": "3691683"
+    },
+    {
+      "number": 9,
+      "block": "3",
+      "arm": "S0T0",
+      "seed": "13",
+      "train": "3691648",
+      "copy": "inside 3691648",
+      "E4k": "3691684",
+      "P4k": "3691685",
+      "F8": "3691686",
+      "F16": "3691687",
+      "listing": "3691688"
+    },
+    {
+      "number": 10,
+      "block": "3",
+      "arm": "S2C0",
+      "seed": "13",
+      "train": "3691648",
+      "copy": "inside 3691648",
+      "E4k": "3691689",
+      "P4k": "3691690",
+      "F8": "3691691",
+      "F16": "3691692",
+      "listing": "3691693"
+    },
+    {
+      "number": 11,
+      "block": "3",
+      "arm": "S0C0",
+      "seed": "13",
+      "train": "3691648",
+      "copy": "inside 3691648",
+      "E4k": "3691694",
+      "P4k": "3691695",
+      "F8": "3691696",
+      "F16": "3691697",
+      "listing": "3691698"
+    },
+    {
+      "number": 12,
+      "block": "3",
+      "arm": "S2C1",
+      "seed": "13",
+      "train": "3691648",
+      "copy": "inside 3691648",
+      "E4k": "3691699",
+      "P4k": "3691700",
+      "F8": "3691701",
+      "F16": "3691702",
+      "listing": "3691703"
+    }
+  ],
+  "alpha": "3691704",
+  "jobs": [
+    {
+      "id": "3691646",
+      "role": "block",
+      "name": "tk56-block1",
+      "env": {
+        "BLOCK": "1",
+        "TEST_MODE": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b",
+        "BLOCK_SUBMISSION_MANIFEST": "/home/USER/mismatch-lab/code/tk56/block-submissions-2026-10-29/block1.json"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "96G",
+        "time": "40:00:00",
+        "node": "<node>",
+        "nice": 0
+      },
+      "deps": [],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_block.sh"
+    },
+    {
+      "id": "3691647",
+      "role": "block",
+      "name": "tk56-block2",
+      "env": {
+        "BLOCK": "2",
+        "TEST_MODE": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b",
+        "BLOCK_SUBMISSION_MANIFEST": "/home/USER/mismatch-lab/code/tk56/block-submissions-2026-10-29/block2.json"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "96G",
+        "time": "46:00:00",
+        "node": "<node>",
+        "nice": 0
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_block.sh"
+    },
+    {
+      "id": "3691648",
+      "role": "block",
+      "name": "tk56-block3",
+      "env": {
+        "BLOCK": "3",
+        "TEST_MODE": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b",
+        "BLOCK_SUBMISSION_MANIFEST": "/home/USER/mismatch-lab/code/tk56/block-submissions-2026-10-29/block3.json"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "96G",
+        "time": "46:00:00",
+        "node": "<node>",
+        "nice": 0
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_block.sh"
+    },
+    {
+      "id": "3691649",
+      "role": "E4k",
+      "name": "tk56-b-s11-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s11-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S2C0-s11-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691650",
+      "role": "P4k",
+      "name": "tk56-b-s11-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s11-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S2C0-s11",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691651",
+      "role": "F8",
+      "name": "tk56-b-s11-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s11-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s2c0-s11-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691652",
+      "role": "F16",
+      "name": "tk56-b-s11-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s11-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s2c0-s11-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691653",
+      "role": "listing",
+      "name": "tk56-b-s11-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691654",
+      "role": "E4k",
+      "name": "tk56-a-s11-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s11-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S0C0-s11-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691655",
+      "role": "P4k",
+      "name": "tk56-a-s11-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s11-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S0C0-s11",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691656",
+      "role": "F8",
+      "name": "tk56-a-s11-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s11-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s0c0-s11-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691657",
+      "role": "F16",
+      "name": "tk56-a-s11-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s11-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s0c0-s11-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691658",
+      "role": "listing",
+      "name": "tk56-a-s11-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691659",
+      "role": "E4k",
+      "name": "tk56-at-s11-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s11-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S0T0-s11-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691660",
+      "role": "P4k",
+      "name": "tk56-at-s11-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s11-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S0T0-s11",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691661",
+      "role": "F8",
+      "name": "tk56-at-s11-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s11-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s0t0-s11-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691662",
+      "role": "F16",
+      "name": "tk56-at-s11-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s11-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s0t0-s11-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691663",
+      "role": "listing",
+      "name": "tk56-at-s11-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s11-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691664",
+      "role": "E4k",
+      "name": "tk56-c-s12-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s12-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S2C1-s12-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691665",
+      "role": "P4k",
+      "name": "tk56-c-s12-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s12-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S2C1-s12",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691666",
+      "role": "F8",
+      "name": "tk56-c-s12-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s12-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s2c1-s12-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691667",
+      "role": "F16",
+      "name": "tk56-c-s12-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s12-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s2c1-s12-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691668",
+      "role": "listing",
+      "name": "tk56-c-s12-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s12-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691669",
+      "role": "E4k",
+      "name": "tk56-a-s12-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s12-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S0C0-s12-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691670",
+      "role": "P4k",
+      "name": "tk56-a-s12-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s12-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S0C0-s12",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691671",
+      "role": "F8",
+      "name": "tk56-a-s12-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s12-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s0c0-s12-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691672",
+      "role": "F16",
+      "name": "tk56-a-s12-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s12-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s0c0-s12-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691673",
+      "role": "listing",
+      "name": "tk56-a-s12-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691674",
+      "role": "E4k",
+      "name": "tk56-b-s12-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s12-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S2C0-s12-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691675",
+      "role": "P4k",
+      "name": "tk56-b-s12-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s12-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S2C0-s12",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691676",
+      "role": "F8",
+      "name": "tk56-b-s12-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s12-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s2c0-s12-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691677",
+      "role": "F16",
+      "name": "tk56-b-s12-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s12-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s2c0-s12-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691678",
+      "role": "listing",
+      "name": "tk56-b-s12-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691679",
+      "role": "E4k",
+      "name": "tk56-at-s12-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s12-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S0T0-s12-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691680",
+      "role": "P4k",
+      "name": "tk56-at-s12-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s12-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S0T0-s12",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691681",
+      "role": "F8",
+      "name": "tk56-at-s12-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s12-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s0t0-s12-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691682",
+      "role": "F16",
+      "name": "tk56-at-s12-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s12-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s0t0-s12-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691683",
+      "role": "listing",
+      "name": "tk56-at-s12-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s12-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691647"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691684",
+      "role": "E4k",
+      "name": "tk56-at-s13-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s13-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S0T0-s13-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691685",
+      "role": "P4k",
+      "name": "tk56-at-s13-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s13-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S0T0-s13",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691686",
+      "role": "F8",
+      "name": "tk56-at-s13-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s13-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s0t0-s13-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691687",
+      "role": "F16",
+      "name": "tk56-at-s13-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0T0-s13-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s0t0-s13-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691688",
+      "role": "listing",
+      "name": "tk56-at-s13-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0T0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691689",
+      "role": "E4k",
+      "name": "tk56-b-s13-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s13-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S2C0-s13-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691690",
+      "role": "P4k",
+      "name": "tk56-b-s13-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s13-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S2C0-s13",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691691",
+      "role": "F8",
+      "name": "tk56-b-s13-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s13-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s2c0-s13-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691692",
+      "role": "F16",
+      "name": "tk56-b-s13-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C0-s13-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s2c0-s13-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691693",
+      "role": "listing",
+      "name": "tk56-b-s13-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691694",
+      "role": "E4k",
+      "name": "tk56-a-s13-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s13-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S0C0-s13-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691695",
+      "role": "P4k",
+      "name": "tk56-a-s13-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s13-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S0C0-s13",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691696",
+      "role": "F8",
+      "name": "tk56-a-s13-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s13-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s0c0-s13-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691697",
+      "role": "F16",
+      "name": "tk56-a-s13-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S0C0-s13-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s0c0-s13-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691698",
+      "role": "listing",
+      "name": "tk56-a-s13-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S0C0-s13-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691699",
+      "role": "E4k",
+      "name": "tk56-c-s13-e4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s13-step44.sha256",
+        "ROLE": "E4k",
+        "BASELINE_ID": "v3-S2C1-s13-math5000",
+        "MODEL_ID": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATA_DIR": "/home/USER/mismatch-lab/data/math_lighteval/v1",
+        "MAX_RESPONSE": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "NO_THINK": "1",
+        "ENGINE_PRESET": "verl",
+        "WRITE_SCORES": "1",
+        "REQUIRE_MODEL_DIR": "1",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691700",
+      "role": "P4k",
+      "name": "tk56-c-s13-p4k",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s13-step44.sha256",
+        "ROLE": "P4k",
+        "RUN_TAG": "p-v3-S2C1-s13",
+        "MODEL_PATH": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "MAX_NUM_SEQS": "160",
+        "GPU_MEM_UTIL": "0.5",
+        "EAGER": "0",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691701",
+      "role": "F8",
+      "name": "tk56-c-s13-f8",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s13-step44.sha256",
+        "ROLE": "F8",
+        "CONFIG_ID": "p1v3-s2c1-s13-int8kv",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "KV_DTYPE": "int8_per_token_head",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691702",
+      "role": "F16",
+      "name": "tk56-c-s13-f16",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "MODEL_SIDECAR": "/home/USER/mismatch-lab/models/v3-S2C1-s13-step44.sha256",
+        "ROLE": "F16",
+        "CONFIG_ID": "p1v3-s2c1-s13-bf16-triton",
+        "MODEL": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "DATASET_MANIFEST": "/home/USER/mismatch-lab/data/sail_math_1460/v2/dataset_manifest.json",
+        "DTYPE": "bfloat16",
+        "MAX_TOKENS": "4096",
+        "MAX_MODEL_LEN": "6144",
+        "ATTN_BACKEND": "TRITON_ATTN",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "01:30:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh"
+    },
+    {
+      "id": "3691703",
+      "role": "listing",
+      "name": "tk56-c-s13-listing",
+      "env": {
+        "MODEL_FOLDER": "/disk/scratch/USER/mismatch-lab/ckpt/S2C1-s13-b8192-v3/global_step_44/actor/huggingface",
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 0,
+        "cpus": 1,
+        "mem": "2G",
+        "time": "00:10:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh"
+    },
+    {
+      "id": "3691704",
+      "role": "alpha",
+      "name": "tk56-alpha",
+      "env": {
+        "PROJECT_GIT_SHA": "4bc21333a0307810754021ec08d6a8c274f5100b"
+      },
+      "resources": {
+        "gpus": 1,
+        "cpus": 4,
+        "mem": "32G",
+        "time": "06:00:00",
+        "node": "<node>",
+        "nice": 100
+      },
+      "deps": [
+        "3691646",
+        "3691647",
+        "3691648"
+      ],
+      "script": "/home/USER/mismatch-lab/code/tk56/run_think_direction_v3.sh"
+    }
+  ],
+  "verification": [
+    {
+      "id": "3691646",
+      "name": "tk56-block1",
+      "role": "block",
+      "dependency": "(null)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "96G",
+        "TimeLimit": "1-16:00:00",
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "0",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691646 JobName=tk56-block1\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=0 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=1-16:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:23 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:23 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1989756\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=96G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_block.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-block1-3691646.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-block1-3691646.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691647",
+      "name": "tk56-block2",
+      "role": "block",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "96G",
+        "TimeLimit": "1-22:00:00",
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "0",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691647 JobName=tk56-block2\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=0 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=1-22:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:24 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:24 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1989821\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=96G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_block.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-block2-3691647.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-block2-3691647.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691648",
+      "name": "tk56-block3",
+      "role": "block",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "96G",
+        "TimeLimit": "1-22:00:00",
+        "ReqTRES": "cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "0",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691648 JobName=tk56-block3\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=0 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=1-22:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:24 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:24 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1989893\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=96G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=96G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_block.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-block3-3691648.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-block3-3691648.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691649",
+      "name": "tk56-b-s11-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691649 JobName=tk56-b-s11-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:25 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:25 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1989958\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s11-e4k-3691649.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s11-e4k-3691649.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691650",
+      "name": "tk56-b-s11-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691650 JobName=tk56-b-s11-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:25 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:25 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990044\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s11-p4k-3691650.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s11-p4k-3691650.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691651",
+      "name": "tk56-b-s11-f8",
+      "role": "F8",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691651 JobName=tk56-b-s11-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:26 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:26 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990130\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s11-f8-3691651.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s11-f8-3691651.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691652",
+      "name": "tk56-b-s11-f16",
+      "role": "F16",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691652 JobName=tk56-b-s11-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:26 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:26 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990216\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s11-f16-3691652.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s11-f16-3691652.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691653",
+      "name": "tk56-b-s11-listing",
+      "role": "listing",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691653 JobName=tk56-b-s11-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:27 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:27 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990302\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s11-listing-3691653.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s11-listing-3691653.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691654",
+      "name": "tk56-a-s11-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691654 JobName=tk56-a-s11-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:28 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:28 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990388\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s11-e4k-3691654.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s11-e4k-3691654.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691655",
+      "name": "tk56-a-s11-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691655 JobName=tk56-a-s11-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:28 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:28 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990474\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s11-p4k-3691655.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s11-p4k-3691655.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691656",
+      "name": "tk56-a-s11-f8",
+      "role": "F8",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691656 JobName=tk56-a-s11-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:29 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:29 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990560\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s11-f8-3691656.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s11-f8-3691656.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691657",
+      "name": "tk56-a-s11-f16",
+      "role": "F16",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691657 JobName=tk56-a-s11-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:32 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:32 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990647\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s11-f16-3691657.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s11-f16-3691657.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691658",
+      "name": "tk56-a-s11-listing",
+      "role": "listing",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691658 JobName=tk56-a-s11-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:32 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:32 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990733\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s11-listing-3691658.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s11-listing-3691658.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691659",
+      "name": "tk56-at-s11-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691659 JobName=tk56-at-s11-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:33 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:33 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990819\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s11-e4k-3691659.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s11-e4k-3691659.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691660",
+      "name": "tk56-at-s11-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691660 JobName=tk56-at-s11-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:33 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:33 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990905\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s11-p4k-3691660.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s11-p4k-3691660.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691661",
+      "name": "tk56-at-s11-f8",
+      "role": "F8",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691661 JobName=tk56-at-s11-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:34 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:34 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1990991\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s11-f8-3691661.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s11-f8-3691661.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691662",
+      "name": "tk56-at-s11-f16",
+      "role": "F16",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691662 JobName=tk56-at-s11-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:35 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:35 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991077\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s11-f16-3691662.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s11-f16-3691662.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691663",
+      "name": "tk56-at-s11-listing",
+      "role": "listing",
+      "dependency": "afterok:3691646(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691663 JobName=tk56-at-s11-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:35 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:35 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991163\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s11-listing-3691663.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s11-listing-3691663.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691664",
+      "name": "tk56-c-s12-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691664 JobName=tk56-c-s12-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:36 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:36 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991249\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s12-e4k-3691664.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s12-e4k-3691664.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691665",
+      "name": "tk56-c-s12-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691665 JobName=tk56-c-s12-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:37 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:37 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991335\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s12-p4k-3691665.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s12-p4k-3691665.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691666",
+      "name": "tk56-c-s12-f8",
+      "role": "F8",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691666 JobName=tk56-c-s12-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:37 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:37 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991421\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s12-f8-3691666.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s12-f8-3691666.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691667",
+      "name": "tk56-c-s12-f16",
+      "role": "F16",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691667 JobName=tk56-c-s12-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:38 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:38 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991507\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s12-f16-3691667.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s12-f16-3691667.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691668",
+      "name": "tk56-c-s12-listing",
+      "role": "listing",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691668 JobName=tk56-c-s12-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:39 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:39 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991593\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s12-listing-3691668.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s12-listing-3691668.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691669",
+      "name": "tk56-a-s12-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691669 JobName=tk56-a-s12-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:39 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:39 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991679\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s12-e4k-3691669.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s12-e4k-3691669.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691670",
+      "name": "tk56-a-s12-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691670 JobName=tk56-a-s12-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:40 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:40 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991765\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s12-p4k-3691670.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s12-p4k-3691670.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691671",
+      "name": "tk56-a-s12-f8",
+      "role": "F8",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691671 JobName=tk56-a-s12-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:40 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:40 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991851\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s12-f8-3691671.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s12-f8-3691671.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691672",
+      "name": "tk56-a-s12-f16",
+      "role": "F16",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691672 JobName=tk56-a-s12-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:41 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:41 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1991938\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s12-f16-3691672.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s12-f16-3691672.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691673",
+      "name": "tk56-a-s12-listing",
+      "role": "listing",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691673 JobName=tk56-a-s12-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:42 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:42 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992024\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s12-listing-3691673.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s12-listing-3691673.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691674",
+      "name": "tk56-b-s12-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691674 JobName=tk56-b-s12-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:43 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:43 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992110\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s12-e4k-3691674.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s12-e4k-3691674.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691675",
+      "name": "tk56-b-s12-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691675 JobName=tk56-b-s12-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:43 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:43 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992196\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s12-p4k-3691675.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s12-p4k-3691675.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691676",
+      "name": "tk56-b-s12-f8",
+      "role": "F8",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691676 JobName=tk56-b-s12-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:44 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:44 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992282\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s12-f8-3691676.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s12-f8-3691676.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691677",
+      "name": "tk56-b-s12-f16",
+      "role": "F16",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691677 JobName=tk56-b-s12-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:45 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:45 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992368\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s12-f16-3691677.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s12-f16-3691677.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691678",
+      "name": "tk56-b-s12-listing",
+      "role": "listing",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691678 JobName=tk56-b-s12-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:45 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:45 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992454\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s12-listing-3691678.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s12-listing-3691678.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691679",
+      "name": "tk56-at-s12-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691679 JobName=tk56-at-s12-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:46 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:46 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992540\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s12-e4k-3691679.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s12-e4k-3691679.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691680",
+      "name": "tk56-at-s12-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691680 JobName=tk56-at-s12-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:46 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:46 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992626\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s12-p4k-3691680.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s12-p4k-3691680.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691681",
+      "name": "tk56-at-s12-f8",
+      "role": "F8",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691681 JobName=tk56-at-s12-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:47 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:47 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992712\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s12-f8-3691681.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s12-f8-3691681.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691682",
+      "name": "tk56-at-s12-f16",
+      "role": "F16",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691682 JobName=tk56-at-s12-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:48 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:48 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992798\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s12-f16-3691682.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s12-f16-3691682.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691683",
+      "name": "tk56-at-s12-listing",
+      "role": "listing",
+      "dependency": "afterok:3691647(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691683 JobName=tk56-at-s12-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691647(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:48 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:48 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992884\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s12-listing-3691683.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s12-listing-3691683.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691684",
+      "name": "tk56-at-s13-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691684 JobName=tk56-at-s13-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:49 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:49 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1992996\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s13-e4k-3691684.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s13-e4k-3691684.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691685",
+      "name": "tk56-at-s13-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691685 JobName=tk56-at-s13-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:50 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:50 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993085\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s13-p4k-3691685.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s13-p4k-3691685.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691686",
+      "name": "tk56-at-s13-f8",
+      "role": "F8",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691686 JobName=tk56-at-s13-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:50 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:50 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993171\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s13-f8-3691686.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s13-f8-3691686.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691687",
+      "name": "tk56-at-s13-f16",
+      "role": "F16",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691687 JobName=tk56-at-s13-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:51 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:51 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993257\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s13-f16-3691687.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s13-f16-3691687.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691688",
+      "name": "tk56-at-s13-listing",
+      "role": "listing",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691688 JobName=tk56-at-s13-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:52 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:52 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993343\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-at-s13-listing-3691688.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-at-s13-listing-3691688.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691689",
+      "name": "tk56-b-s13-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691689 JobName=tk56-b-s13-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:52 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:52 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993429\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s13-e4k-3691689.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s13-e4k-3691689.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691690",
+      "name": "tk56-b-s13-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691690 JobName=tk56-b-s13-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:53 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:53 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993515\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s13-p4k-3691690.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s13-p4k-3691690.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691691",
+      "name": "tk56-b-s13-f8",
+      "role": "F8",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691691 JobName=tk56-b-s13-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:53 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:53 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993601\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s13-f8-3691691.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s13-f8-3691691.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691692",
+      "name": "tk56-b-s13-f16",
+      "role": "F16",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691692 JobName=tk56-b-s13-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:54 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:54 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993695\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s13-f16-3691692.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s13-f16-3691692.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691693",
+      "name": "tk56-b-s13-listing",
+      "role": "listing",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691693 JobName=tk56-b-s13-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:55 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:55 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993781\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-b-s13-listing-3691693.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-b-s13-listing-3691693.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691694",
+      "name": "tk56-a-s13-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691694 JobName=tk56-a-s13-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:55 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:55 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993867\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s13-e4k-3691694.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s13-e4k-3691694.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691695",
+      "name": "tk56-a-s13-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691695 JobName=tk56-a-s13-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:56 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:56 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1993953\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s13-p4k-3691695.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s13-p4k-3691695.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691696",
+      "name": "tk56-a-s13-f8",
+      "role": "F8",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691696 JobName=tk56-a-s13-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:56 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:56 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994039\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s13-f8-3691696.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s13-f8-3691696.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691697",
+      "name": "tk56-a-s13-f16",
+      "role": "F16",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691697 JobName=tk56-a-s13-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:57 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:57 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994126\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s13-f16-3691697.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s13-f16-3691697.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691698",
+      "name": "tk56-a-s13-listing",
+      "role": "listing",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691698 JobName=tk56-a-s13-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:58 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:58 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994212\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-a-s13-listing-3691698.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-a-s13-listing-3691698.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691699",
+      "name": "tk56-c-s13-e4k",
+      "role": "E4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691699 JobName=tk56-c-s13-e4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:59 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:59 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994298\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s13-e4k-3691699.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s13-e4k-3691699.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691700",
+      "name": "tk56-c-s13-p4k",
+      "role": "P4k",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691700 JobName=tk56-c-s13-p4k\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:11:59 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:11:59 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994384\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s13-p4k-3691700.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s13-p4k-3691700.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691701",
+      "name": "tk56-c-s13-f8",
+      "role": "F8",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691701 JobName=tk56-c-s13-f8\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:12:00 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:12:00 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994470\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s13-f8-3691701.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s13-f8-3691701.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691702",
+      "name": "tk56-c-s13-f16",
+      "role": "F16",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "01:30:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691702 JobName=tk56-c-s13-f16\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=01:30:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:12:01 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:12:01 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994556\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s13-f16-3691702.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s13-f16-3691702.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    },
+    {
+      "id": "3691703",
+      "name": "tk56-c-s13-listing",
+      "role": "listing",
+      "dependency": "afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "1",
+        "MinMemoryNode": "2G",
+        "TimeLimit": "00:10:00",
+        "ReqTRES": "cpu=1,mem=2G,node=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691703 JobName=tk56-c-s13-listing\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:10:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:12:01 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:12:01 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994642\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1-1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=2G,node=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=2G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-c-s13-listing-3691703.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-c-s13-listing-3691703.out\n   KillOInInvalidDependent=Yes\n   TresPerTask=cpu=1\n   \n\n"
+    },
+    {
+      "id": "3691704",
+      "name": "tk56-alpha",
+      "role": "alpha",
+      "dependency": "afterok:3691646(unfulfilled),afterok:3691647(unfulfilled),afterok:3691648(unfulfilled)",
+      "resources": {
+        "NumCPUs": "4",
+        "MinMemoryNode": "32G",
+        "TimeLimit": "06:00:00",
+        "ReqTRES": "cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1",
+        "Nice": "100",
+        "Requeue": "0",
+        "Partition": "<partition>",
+        "Account": "<account>",
+        "QOS": "<qos>",
+        "ReqNodeList": "<node>"
+      },
+      "scontrol": "JobId=3691704 JobName=tk56-alpha\n   UserId=USER(99999) GroupId=people(10000) MCS_label=N/A\n   Priority=0 Nice=100 Account=<account> QOS=<qos>\n   JobState=PENDING Reason=JobHeldUser Dependency=afterok:3691646(unfulfilled),afterok:3691647(unfulfilled),afterok:3691648(unfulfilled)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=06:00:00 TimeMin=N/A\n   SubmitTime=2026-10-29T05:12:02 EligibleTime=Unknown\n   AccrueTime=Unknown\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-29T05:12:02 Scheduler=Main\n   Partition=<partition> AllocNode:Sid=<login-host>:1994728\n   ReqNodeList=<node> ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=4,mem=32G,node=1,billing=2,gres/gpu=1,gres/gpu:nvidia_rtx_a6000=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=4 MinMemoryNode=32G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/USER/mismatch-lab/code/tk56/run_think_direction_v3.sh\n   WorkDir=/home/USER\n   StdErr=/home/USER/mismatch-lab/results/tk56-alpha-3691704.out\n   StdIn=/dev/null\n   StdOut=/home/USER/mismatch-lab/results/tk56-alpha-3691704.out\n   KillOInInvalidDependent=Yes\n   TresPerNode=gres/gpu:nvidia_rtx_a6000:1\n   TresPerTask=cpu=4\n   \n\n"
+    }
+  ],
+  "kept_old_jobs": [
+    "3690747",
+    "3690748",
+    "3690749",
+    "3690750",
+    "3690751",
+    "3690752",
+    "3690753"
+  ],
+  "cancelled": [
+    "3690754",
+    "3690755",
+    "3690756",
+    "3690757",
+    "3690758",
+    "3690759",
+    "3690760",
+    "3690761",
+    "3690762",
+    "3690763",
+    "3690764",
+    "3690765",
+    "3690766",
+    "3690767",
+    "3690768",
+    "3690769",
+    "3690770",
+    "3690771",
+    "3690772",
+    "3690773",
+    "3690774",
+    "3690775",
+    "3690776",
+    "3690777",
+    "3690778",
+    "3690779",
+    "3690780",
+    "3690781",
+    "3690782",
+    "3690783",
+    "3690784",
+    "3690785",
+    "3690786",
+    "3690787",
+    "3690788",
+    "3690789",
+    "3690790",
+    "3690791",
+    "3690792",
+    "3690793",
+    "3690794",
+    "3690795",
+    "3690796",
+    "3690797",
+    "3690798",
+    "3690799",
+    "3690800",
+    "3690801",
+    "3690802",
+    "3690803",
+    "3690804",
+    "3690805",
+    "3690806",
+    "3690807",
+    "3690808",
+    "3690809",
+    "3690810",
+    "3690811",
+    "3690812",
+    "3690813",
+    "3690814",
+    "3690815",
+    "3690816",
+    "3690817",
+    "3690818",
+    "3690819",
+    "3690820",
+    "3690821",
+    "3690822",
+    "3690823",
+    "3690824",
+    "3690825",
+    "3690826",
+    "3690827",
+    "3690828",
+    "3690829",
+    "3690830",
+    "3690831"
+  ],
+  "dry_run": "3691636",
+  "dry_output_sha256": "7be69a680902031020e7e50eaa95542cfe1e6621b4b2ef70eda34ddce0462914",
+  "staged_hashes": {
+    "/home/USER/mismatch-lab/code/tk55/run_arm.sh": "a3aa1ab325fe0dbe8769f119030e8d63f59d5943c3eba944c384bfedc39134e1",
+    "/home/USER/mismatch-lab/code/tk55/arms.yaml": "07d5a0f74b08dc11962771b3d26bf804329c855e8c6fe5b6306d4c5e2fa4d5c9",
+    "/home/USER/mismatch-lab/code/tree_hash.py": "c59aef97dab755253a3f12b78592e296de357bb826c40a56c1ecc5322c66cdb9",
+    "/home/USER/mismatch-lab/code/tk56/copy_run_checkpoints_cpu.sh": "634e1695c25057f5ee80a2dd791f7018a15d88857468466d5a68d58c1a44eaf1",
+    "/home/USER/mismatch-lab/code/tk56/run_v3_followup.sh": "6923fcffe36faf6a9d4abaad2d0d002164c5fafbf7155a1eed6729b0d7ea49fe",
+    "/home/USER/mismatch-lab/code/tk56/run_v3_listing.sh": "487f1a952343650eb4534ecc690e3d273c9e41ee41f8c7119c9ffd2bda3e0981",
+    "/home/USER/mismatch-lab/code/tk56/think_direction_v3.py": "770460627e64c166fa64d8cc5feceb812851b199629495555413ed438001f3ce",
+    "/home/USER/mismatch-lab/code/tk56/run_think_direction_v3.sh": "dc2159c7d61250d3ce8a768f017567eec5f1fd1cf77d95e52424441e3143151b",
+    "/home/USER/mismatch-lab/code/run_baseline.sh": "a566ce3fda0fb3d34ccb1a5ae117d284b63e533f3272b2fa07b8ef32189178dd",
+    "/home/USER/mismatch-lab/code/val_baseline.py": "932d873b42513489e7d006a19c33a0ffd781b8a5926cfc0e69c5e4f83dc9b823",
+    "/home/USER/mismatch-lab/code/scores_by_index.py": "3b726ce5080762070695970c610aabb5ffb9b9dc085e48189e717f001ead66bf",
+    "/home/USER/mismatch-lab/code/run_pass_rate.sh": "2c0f31494ab77a65be8930bc37226a8302e9e57a75e11e2fb52b3196d3494cf3",
+    "/home/USER/mismatch-lab/code/sampled_pass_rate.py": "d740732ed59982f95bed8ede6c8750c81581f4d937307852e3f4775345cd26d5",
+    "/home/USER/mismatch-lab/phase1/run_phase1_config.sh": "e1655d6d6370be6f05fd200bccb89b517946e0995da6afefe4d2844ab6ea9e62",
+    "/home/USER/mismatch-lab/phase1/gen_vllm.py": "462350ca2b5010687332a2c4feae2df13cc89735a0cafa44bc1ad912073ba118",
+    "/home/USER/mismatch-lab/phase1/recompute_trainer.py": "ce323162e61cd6dd6cac46bcfc95b60f38fdb167544f2c6094de5afc82c44d61",
+    "/home/USER/mismatch-lab/phase1/analyze_phase1.py": "b1f6d7f20000800977101976a9869c3c58a2a53c1bf330a7014b969635e4ae71",
+    "/home/USER/mismatch-lab/phase1/predict_rejection.py": "54e510b3ba8c292b5195273433141c23149143c1eb9f25009f3d9387b25aa800",
+    "/home/USER/mismatch-lab/code/mismatch_ref.py": "98af7d26b6dbb595fb3c6ba56d75aa726aacc1f349289dc8bdcc53fae7913c67",
+    "/home/USER/mismatch-lab/code/think_direction.py": "cd552e67120fe7fe0aacfccbdc07d09165660fbdfaec7d9387ef774e1ec0628a",
+    "/home/USER/mismatch-lab/code/tk51-alpha/think_direction_c.py": "2476d47cbd5b2990e2e7cac5b9e767ed4b4d4bc0a9cfdb3857cea0c22baaee1c",
+    "/home/USER/mismatch-lab/code/tk56/run_v3_block.sh": "c788604aac723179fe59302cb7ba895e7aaabee84f9bb0f27bb0fefd0a402a8c",
+    "/home/USER/mismatch-lab/code/tk56/copy_run_checkpoints_block.sh": "ae57d0ccac9c2b89663844980951c5684c4a3070cb425e48e0f2486a28436adc"
+  }
+}

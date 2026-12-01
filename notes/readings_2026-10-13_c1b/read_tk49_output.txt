@@ -1,0 +1,81 @@
+=== part 0: is this the intended job?
+   texts: 200; first ten as drawn: True; last five as drawn: True
+   primary hidden state: 14; bootstrap resamples: 1000
+   A1 weights equal TK-48's: True
+   A2 weights equal TK-48's: True
+   A3 weights equal TK-48's: True
+   B1 weights equal TK-48's: True
+   B2 weights equal TK-48's: True
+   B3 weights equal TK-48's: True
+   untrained: /disk/scratch/USER/mismatch-lab/hf/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e; weight files hashed: 2
+   alpha entries present: 21 of 21; heads.tsv rows: 6272 (expected 6272)
+
+=== part (a): alpha at hidden_states[14], BF16 cache, cross-fitted, 95% bootstrap interval
+   untrained +0.0000 (+0.0000 to +0.0000); halves +0.0000, +0.0000
+   A1        +0.5428 (+0.5337 to +0.5498); halves +0.5498, +0.5359
+   A2        +0.3586 (+0.3462 to +0.3689); halves +0.3625, +0.3547
+   A3        +0.2666 (+0.2585 to +0.2734); halves +0.2713, +0.2620
+   B1        +0.8733 (+0.8462 to +0.8942); halves +0.8832, +0.8634
+   B2        +0.8342 (+0.8086 to +0.8549); halves +0.8428, +0.8257
+   B3        +1.0632 (+1.0450 to +1.0775); halves +1.0750, +1.0515
+   B above A in 9 of 9 pairs; all three B above all three A: True; B3 lowest of B: False
+   READING (a): THE 8-BIT MODELS LIE FURTHER ALONG THE THINKING DIRECTION (B3 not the lowest of B)
+
+=== part (b): the emulated int8 cache on the untrained model
+   gate: KL(p_int8 || p_bf16), token mean = 4.522e-03; band 0.001 to 0.02 -> faithful: True
+   (description) reverse KL 0.004298253986447577; greedy-token K3 0.0020990652373900414; mean |dlogp| 0.0161841802941729; tokens 132094
+   (description) noise floor, a second BF16 pass: {"kl_repeat_first_token_mean": 0.0, "kl_first_repeat_token_mean": 0.0, "greedy_k3_token_mean": 0.0, "mean_absolute_logprob_difference": 0.0}
+   alpha, untrained under the emulated cache: +0.0128 (+0.0075 to +0.0177); halves +0.0169, +0.0087
+   L19H13 (layer0 19, head 13): BF16 0.00460, int8 0.00470, int8-BF16 +0.000103 (+0.000065 to +0.000149) weakened: False
+   L16H9 (layer0 16, head 9): BF16 0.00575, int8 0.00534, int8-BF16 -0.000418 (-0.000539 to -0.000303) weakened: True
+   L20H15 (layer0 20, head 15): BF16 0.01057, int8 0.01059, int8-BF16 +0.000019 (-0.000064 to +0.000098) weakened: False
+   READING (b): THE INT8 CACHE ALONE MOVES THE UNTRAINED MODEL TOWARDS THINK MODE [alpha interval above 0: True; heads weakened: 1 of 3]
+
+=== description: the six final models under the emulated cache (alpha against the untrained BF16, and paired against their own BF16)
+   A1  int8: +0.5343 (+0.5244 to +0.5415); halves +0.5454, +0.5231
+       paired: -0.0086 (-0.0139 to -0.0034); halves -0.0044, -0.0128
+   A2  int8: +0.3627 (+0.3496 to +0.3734); halves +0.3692, +0.3562
+       paired: +0.0041 (-0.0008 to +0.0086); halves +0.0067, +0.0014
+   A3  int8: +0.2687 (+0.2604 to +0.2756); halves +0.2766, +0.2607
+       paired: +0.0020 (-0.0031 to +0.0070); halves +0.0053, -0.0012
+   B1  int8: +0.8570 (+0.8313 to +0.8766); halves +0.8710, +0.8429
+       paired: -0.0163 (-0.0221 to -0.0111); halves -0.0122, -0.0205
+   B2  int8: +0.8199 (+0.7951 to +0.8394); halves +0.8339, +0.8060
+       paired: -0.0143 (-0.0198 to -0.0092); halves -0.0089, -0.0198
+   B3  int8: +1.0628 (+1.0447 to +1.0761); halves +1.0787, +1.0469
+       paired: -0.0004 (-0.0048 to +0.0037); halves +0.0038, -0.0045
+
+=== description: the named heads' attention to the empty block (BF16 cache, 0-based), per model; and the 1-based reading on the untrained model
+   untrained L19H13 0.0046->0.0047  L16H9 0.0058->0.0053  L20H15 0.0106->0.0106
+   A1        L19H13 0.0041->0.0043  L16H9 0.0054->0.0050  L20H15 0.0089->0.0091
+   A2        L19H13 0.0044->0.0044  L16H9 0.0049->0.0045  L20H15 0.0089->0.0088
+   A3        L19H13 0.0046->0.0047  L16H9 0.0063->0.0059  L20H15 0.0106->0.0107
+   B1        L19H13 0.0023->0.0026  L16H9 0.0047->0.0046  L20H15 0.0104->0.0099
+   B2        L19H13 0.0024->0.0026  L16H9 0.0044->0.0042  L20H15 0.0114->0.0106
+   B3        L19H13 0.0030->0.0031  L16H9 0.0034->0.0034  L20H15 0.0088->0.0093
+   one-based L19H13 (layer0 18, head 12): int8-BF16 -0.005251 (-0.006353 to -0.004090)
+   one-based L16H9 (layer0 15, head 8): int8-BF16 -0.002359 (-0.002952 to -0.001735)
+   one-based L20H15 (layer0 19, head 14): int8-BF16 -0.000052 (-0.000485 to +0.000419)
+
+=== description: are the named heads among the strongest readers of the empty block? (untrained, BF16, rank of 448)
+   L19H13 0-based (19,13): rank 189; 1-based (18,12): rank 3
+   L16H9 0-based (16,9): rank 151; 1-based (15,8): rank 6
+   L20H15 0-based (20,15): rank 92; 1-based (19,14): rank 13
+   top five: L26H10 0.428, L2H7 0.358, L18H12 0.210, L25H2 0.184, L10H6 0.173
+
+=== description: alpha by layer (every fourth hidden state), BF16 cache
+   layer           0        4        8       12       14       16       20       24       28
+   A1            n/a   +0.025   +0.096   +0.465   +0.543   +0.641   +0.728   +0.786   +0.493
+   A2            n/a   +0.133   +0.160   +0.331   +0.359   +0.450   +0.562   +0.745   +0.388
+   A3            n/a   +0.065   +0.100   +0.218   +0.267   +0.304   +0.240   +0.239   -0.279
+   B1            n/a   +0.328   +0.465   +0.810   +0.873   +0.756   +0.348   +0.678   +0.624
+   B2            n/a   +0.270   +0.358   +0.762   +0.834   +0.816   +0.413   +0.690   +0.576
+   B3            n/a   +0.226   +0.378   +0.970   +1.063   +1.183   +1.170   +1.248   -0.205
+   untrained_int8     n/a   +0.147   +0.122   +0.027   +0.013   +0.013   +0.004   +0.013   +0.048
+
+=== our guesses, written before the data, scored
+   (a) all three B above all three A (70%): YES
+   (a) B3 the lowest of B (55%): NO
+   (b) the emulation faithful by the amended line (80%; 75% for the old line): YES
+   (b) alpha under the emulated cache above 0 with its interval (30%): YES
+   (b) two of the three heads weakened (25%): NO

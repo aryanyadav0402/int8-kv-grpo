@@ -1,0 +1,27 @@
+per model (step 44): k2_fix int8, k2_fix bf16, mean|l| int8, alpha
+  A-b1   k2 int8 7.1296e-03  bf16 6.2078e-04  mean|l| int8 0.02863  alpha 0.362
+  AT-b1  k2 int8 9.1192e-03  bf16 7.7794e-04  mean|l| int8 0.03121  alpha 0.164
+  B-b1   k2 int8 8.2442e-02  bf16 4.2880e-03  mean|l| int8 0.07706  alpha 0.810
+  C-b1   k2 int8 6.6131e-03  bf16 5.9275e-04  mean|l| int8 0.02821  alpha 0.458
+  A-b2   k2 int8 9.2664e-03  bf16 7.5268e-04  mean|l| int8 0.03062  alpha 0.224
+  AT-b2  k2 int8 1.0008e-02  bf16 7.7310e-04  mean|l| int8 0.03160  alpha 0.359
+  B-b2   k2 int8 1.6950e-01  bf16 8.4216e-03  mean|l| int8 0.11943  alpha 0.785
+  C-b2   k2 int8 8.7952e-03  bf16 7.9385e-04  mean|l| int8 0.03198  alpha 0.228
+  A-b3   k2 int8 1.1619e-02  bf16 9.3978e-04  mean|l| int8 0.03367  alpha 0.378
+  AT-b3  k2 int8 7.1988e-03  bf16 6.3677e-04  mean|l| int8 0.02840  alpha 0.243
+  B-b3   k2 int8 2.3068e-01  bf16 1.0843e-02  mean|l| int8 0.14565  alpha 0.953
+  C-b3   k2 int8 9.6007e-03  bf16 8.1338e-04  mean|l| int8 0.03196  alpha 0.259
+contrasts, paired by block
+  P1 B - AT, log k2_fix int8                   per block +2.2017, +2.8295, +3.4671; mean +2.8328 (95%, 2 df: +1.2610 to +4.4045)  all three > 0, interval above 0
+  P1 robustness B - AT, log mean|l| int8       per block +0.9037, +1.3295, +1.6349; mean +1.2894 (95%, 2 df: +0.3771 to +2.2016)  all three > 0, interval above 0
+  cache-specific (B minus AT of log int8/bf16) per block +0.4948, +0.4413, +0.6323; mean +0.5228 (95%, 2 df: +0.2781 to +0.7675)  all three > 0, interval above 0
+  B - AT, log k2_fix bf16 (not in the reading) per block +1.7069, +2.3882, +2.8349; mean +2.3100 (95%, 2 df: +0.8989 to +3.7210)  all three > 0, interval above 0
+  B - A, log k2_fix int8                       per block +2.4478, +2.9064, +2.9884; mean +2.7809 (95%, 2 df: +2.0572 to +3.5046)  all three > 0, interval above 0
+  R1 B - AT, alpha                             per block +0.6463, +0.4262, +0.7096; mean +0.5940 (95%, 2 df: +0.2245 to +0.9635)  all three > 0, interval above 0
+  R1 B - A, alpha                              per block +0.4482, +0.5609, +0.5746; mean +0.5279 (95%, 2 df: +0.3556 to +0.7002)  all three > 0, interval above 0
+  R2 AT - A, alpha                             per block -0.1981, +0.1346, -0.1351; mean -0.0662 (95%, 2 df: -0.5053 to +0.3729)
+  R2 AT - A, log k2_fix int8                   per block +0.2461, +0.0770, -0.4788; mean -0.0519 (95%, 2 df: -0.9940 to +0.8902)
+  R5 C - B, alpha                              per block -0.3521, -0.5565, -0.6935; mean -0.5341 (95%, 2 df: -0.9609 to -0.1073)  all three < 0, interval below 0
+  R5 C - B, log k2_fix int8                    per block -2.5230, -2.9586, -3.1792; mean -2.8870 (95%, 2 df: -3.7164 to -2.0575)  all three < 0, interval below 0
+  R5 C - AT, log k2_fix int8                   per block -0.3213, -0.1292, +0.2879; mean -0.0542 (95%, 2 df: -0.8279 to +0.7195)
+  R5 C - A, log k2_fix int8                    per block -0.0752, -0.0522, -0.1908; mean -0.1061 (95%, 2 df: -0.2907 to +0.0785)

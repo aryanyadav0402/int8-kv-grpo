@@ -1,0 +1,82 @@
+=== part 1: did each run load the weights it was meant to?
+untrained-bf16   p1h-sail-bf16-triton-3673893
+                   model in the generation manifest: Qwen/Qwen3-1.7B
+                   config_env.txt MODEL: None | model_sha256.txt: -
+                   kv_cache_dtype=None attention_backend=TRITON_ATTN dtype=bfloat16 quantization=None | rows=1024 prompts=256 samples=4 seed=42 temperature=1.0 max_tokens=4096
+                   prompt file hash 57c5ee48dcab4c3f | READ
+untrained-int8   p1h-sail-int8kv-3673897
+                   model in the generation manifest: Qwen/Qwen3-1.7B
+                   config_env.txt MODEL: None | model_sha256.txt: -
+                   kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN dtype=bfloat16 quantization=None | rows=1024 prompts=256 samples=4 seed=42 temperature=1.0 max_tokens=4096
+                   prompt file hash 57c5ee48dcab4c3f | READ
+b1-int8          p1t-b1-int8kv-3677491
+                   model in the generation manifest: /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs1/global_step_44/actor/huggingface
+                   config_env.txt MODEL: /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs1/global_step_44/actor/huggingface | model_sha256.txt: d8a5b086f0fcd0e0
+                   kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN dtype=bfloat16 quantization=None | rows=1024 prompts=256 samples=4 seed=42 temperature=1.0 max_tokens=4096
+                   prompt file hash 57c5ee48dcab4c3f | READ
+a2-int8          p1t-a2-int8kv-3677492
+                   model in the generation manifest: /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs2/global_step_44/actor/huggingface
+                   config_env.txt MODEL: /disk/scratch/USER/mismatch-lab/ckpt/S0C0-s1-b8192-cmp-rs2/global_step_44/actor/huggingface | model_sha256.txt: 3b0005a6bb445d1c
+                   kv_cache_dtype=int8_per_token_head attention_backend=TRITON_ATTN dtype=bfloat16 quantization=None | rows=1024 prompts=256 samples=4 seed=42 temperature=1.0 max_tokens=4096
+                   prompt file hash 57c5ee48dcab4c3f | READ
+b1-bf16          p1t-b1-bf16-triton-3677493
+                   model in the generation manifest: /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs1/global_step_44/actor/huggingface
+                   config_env.txt MODEL: /disk/scratch/USER/mismatch-lab/ckpt/S2C0-s1-b8192-cmp-rs1/global_step_44/actor/huggingface | model_sha256.txt: d8a5b086f0fcd0e0
+                   kv_cache_dtype=None attention_backend=TRITON_ATTN dtype=bfloat16 quantization=None | rows=1024 prompts=256 samples=4 seed=42 temperature=1.0 max_tokens=4096
+                   prompt file hash 57c5ee48dcab4c3f | READ
+the runs that are read took their prompts from the same file: True
+   (this is the dataset file's hash. That a saved folder's tokenizer renders the prompts as the hub model's does
+    rests on TK-40: the same chat template file and the same largest prompt, 1,363 tokens.)
+
+=== part 2: the job's numbers (primary comparison: trainer log-prob minus writer log-prob of the sampled token)
+run               seqs    tokens nonfin   mean|d|   p99|d|   max|d|         k1         k3    tok>2x  ESSraw  ESS C2 mean len at cap
+untrained-bf16    1024   1409430      0   0.00879   0.1481    2.847  4.874e-04  4.748e-04  7.10e-06  0.3191  0.6032   1376.4     25
+untrained-int8    1024   1403722      0   0.02560   0.3996   33.277  4.483e-03  4.511e-03  6.80e-04  0.0153  0.1654   1370.8     27
+b1-int8           1024   2374581      0   0.05018   1.1501   47.748  2.816e-02  2.781e-02  3.48e-03  0.0056  0.0056   2318.9    252
+a2-int8           1024   1991126      0   0.02802   0.4163   32.862  4.615e-03  4.726e-03  7.40e-04  0.0268  0.1134   1944.5    114
+b1-bf16           1024   2503304      0   0.00957   0.2291   12.478  1.554e-03  1.532e-03  2.83e-04  0.0970  0.2823   2444.6    313
+
+=== part 3: recomputed from the raw per-sequence lists
+untrained-bf16   ESS equal to the job's: True | k1 from the sequence sums 4.8742e-04, equal: True | sequences outside a 2x ratio 56.4% | sequence log ratio: mean -0.67, median -0.57, 1st pct -4.14 | sum of lengths 1409430 vs tokens 1409430
+untrained-int8   ESS equal to the job's: True | k1 from the sequence sums 4.4834e-03, equal: True | sequences outside a 2x ratio 91.0% | sequence log ratio: mean -6.15, median -4.74, 1st pct -27.72 | sum of lengths 1403722 vs tokens 1403722
+b1-int8          ESS equal to the job's: True | k1 from the sequence sums 2.8159e-02, equal: True | sequences outside a 2x ratio 99.6% | sequence log ratio: mean -65.30, median -53.84, 1st pct -218.05 | sum of lengths 2374581 vs tokens 2374581
+a2-int8          ESS equal to the job's: True | k1 from the sequence sums 4.6151e-03, equal: True | sequences outside a 2x ratio 95.6% | sequence log ratio: mean -8.97, median -7.29, 1st pct -37.58 | sum of lengths 1991126 vs tokens 1991126
+b1-bf16          ESS equal to the job's: True | k1 from the sequence sums 1.5539e-03, equal: True | sequences outside a 2x ratio 82.4% | sequence log ratio: mean -3.80, median -2.71, 1st pct -16.26 | sum of lengths 2503304 vs tokens 2503304
+
+=== part 3b: is it a few answers or all of them? k1 of each answer (its log ratio per token, sign turned), added after seeing the three results
+run                    p01       p10    median       p90       p99   answers above the untrained run's 99th / 90th percentile (same engine setting)
+untrained-bf16   -2.21e-03 -7.56e-04  4.87e-04  1.80e-03  3.44e-03   -
+untrained-int8   -2.74e-03  3.94e-04  4.05e-03  1.02e-02  2.52e-02   -
+b1-int8           3.12e-03  1.10e-02  2.61e-02  4.70e-02  9.06e-02   53.3% / 91.4%  (the untrained run's median 4.05e-03, 90th 1.02e-02, 99th 2.52e-02)
+a2-int8          -3.24e-03  8.16e-04  4.31e-03  9.22e-03  2.00e-02   1.0% / 7.5%  (the untrained run's median 4.05e-03, 90th 1.02e-02, 99th 2.52e-02)
+b1-bf16          -1.86e-03 -1.26e-04  1.36e-03  3.20e-03  6.49e-03   8.9% / 36.2%  (the untrained run's median 4.87e-04, 90th 1.80e-03, 99th 3.44e-03)
+
+=== part 4: mean |d| by token position, and by answer length (n, mean sequence log ratio per token)
+untrained-bf16   0-64: 0.01010  64-256: 0.01100  256-1024: 0.00871  1024-4096: 0.00792
+untrained-int8   0-64: 0.03252  64-256: 0.03275  256-1024: 0.02561  1024-4096: 0.02208
+b1-int8          0-64: 0.09870  64-256: 0.05507  256-1024: 0.05078  1024-4096: 0.04691
+a2-int8          0-64: 0.03303  64-256: 0.03432  256-1024: 0.02855  1024-4096: 0.02616
+b1-bf16          0-64: 0.01412  64-256: 0.01068  256-1024: 0.00901  1024-4096: 0.00949
+untrained-bf16   0-64: n=0  64-256: n=3, k1 7.72e-04  256-1024: n=471, k1 5.61e-04  1024-2048: n=349, k1 4.94e-04  2048-4096: n=176, k1 4.51e-04  4096-8192: n=25, k1 4.05e-04
+untrained-int8   0-64: n=0  64-256: n=11, k1 1.30e-02  256-1024: n=463, k1 5.52e-03  1024-2048: n=360, k1 4.31e-03  2048-4096: n=163, k1 3.98e-03  4096-8192: n=27, k1 4.25e-03
+b1-int8          0-64: n=1, k1 5.82e-01  64-256: n=4, k1 4.86e-02  256-1024: n=222, k1 2.89e-02  1024-2048: n=287, k1 2.89e-02  2048-4096: n=258, k1 2.74e-02  4096-8192: n=252, k1 2.83e-02
+a2-int8          0-64: n=0  64-256: n=1, k1 2.71e-02  256-1024: n=288, k1 4.90e-03  1024-2048: n=331, k1 5.13e-03  2048-4096: n=290, k1 4.35e-03  4096-8192: n=114, k1 4.40e-03
+b1-bf16          0-64: n=1, k1 2.42e-03  64-256: n=2, k1 2.34e-03  256-1024: n=217, k1 1.29e-03  1024-2048: n=240, k1 1.54e-03  2048-4096: n=251, k1 1.48e-03  4096-8192: n=313, k1 1.63e-03
+
+=== part 5: TK-44's reading (fixed before the data)
+K3 of B1's weights with the 8-bit cache: 2.781e-02 -> IN THE WEIGHTS (1.0e-2 or more): a fresh engine disagrees with the trainer on B1's weights as the training engine did at the end
+   in training, B1's steps 43 and 44 measured 2.02e-2 and 2.11e-2; our guess was 1.5e-2 to 3e-2: inside
+   untrained weights with the 8-bit cache: 4.511e-03; B1's weights give 6.17 times that
+K3 of B1's weights under BF16 on the same backend: 1.532e-03 -> above 1e-3: the backend, or weights fragile under any rounding; our guess was 4e-4 to 7e-4: OUTSIDE
+   untrained weights under BF16 on the same backend: 4.748e-04; B1's weights give 3.23 times that
+K3 of A2's weights with the 8-bit cache: 4.726e-03 -> near the untrained value: it is B1's weights in particular that disagree more; our guess was 4e-3 to 8e-3: inside
+   B1's weights give 5.89 times A2's under the same 8-bit cache
+
+=== part 6: the analysis job's own per-answer numbers (predict_rejection.py on the cluster; a second script on the same scored files)
+config                  seqs    tokens   K3 of each answer: mean / median / 90th / 99th   outside 2x above the K3   mean length rejected / kept (2x rule)
+p1h-sail-bf16-triton    1024   1409430   5.11e-04 / 4.81e-04 / 7.53e-04 / 1.19e-03           56.4%         2.6%   1581 / 1112
+p1h-sail-int8kv         1024   1403722   4.92e-03 / 3.91e-03 / 8.08e-03 / 2.18e-02           91.0%        99.2%   1420 / 878
+p1t-b1-int8kv           1024   2374581   2.83e-02 / 2.54e-02 / 4.54e-02 / 9.83e-02           99.6%        99.9%   2325 / 717
+p1t-a2-int8kv           1024   1991126   5.01e-03 / 4.15e-03 / 8.08e-03 / 2.03e-02           95.6%        99.4%   1987 / 1019
+p1t-b1-bf16-triton      1024   2503304   1.49e-03 / 1.32e-03 / 2.53e-03 / 4.91e-03           82.4%        67.9%   2657 / 1447
+   'outside 2x': answers whose whole-sequence ratio is outside a factor of 2. 'above the K3': answers the job's K3 rule would reject.

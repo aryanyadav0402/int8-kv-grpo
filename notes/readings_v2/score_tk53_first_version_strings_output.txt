@@ -1,0 +1,3 @@
+untrained_int8: markers among the 30 keys with the largest total down-weighting: none; the highest marker is 'wait' at rank 136 (30th total 103.0, its total 18.2)
+arm B: markers among the 30 keys with the largest total down-weighting: none; the highest marker is 'wait' at rank 45 (30th total 642.0, its total 460.6)
+first-version strings guess (arm B 55%, untrained int8 25%): scored no and no if both lines say none

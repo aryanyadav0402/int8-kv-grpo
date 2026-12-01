@@ -1,0 +1,216 @@
+=== part 0: identity
+   sha256 ok  ~results/v1/results/tk49-think-direction-3678514/per_text.pt  2008490c515f...
+   sha256 ok  ~results/v2/results/tk51-alpha-3688120/per_text.pt  c462ab728e90...
+   sha256 ok  ~results/v2/results/tk53-token-weights-3689623/token_weights.json  ebf5bc77a493...
+   sha256 ok  ~results/v1/results/run-arm-S0C0-s1-b8192-pilot-sail-4k-lr3e6-3675889/metrics-3675889.jsonl  741811aa935d...
+   sha256 ok  ~results/v1/results/run-arm-S0C0-s1-b8192-cmp-rs2-3676626/metrics-3676626.jsonl  df35b033017d...
+   sha256 ok  ~results/v1/results/run-arm-S0C0-s1-b8192-cmp-rs3-3677321/metrics-3677321.jsonl  c5a77101dfec...
+   sha256 ok  ~results/v1/results/run-arm-S2C0-s1-b8192-cmp-rs1-3677310/metrics-3677310.jsonl  0d73932f0308...
+   sha256 ok  ~results/v1/results/run-arm-S2C0-s1-b8192-cmp-rs2-3677464/metrics-3677464.jsonl  9f00aa84bbaf...
+   sha256 ok  ~results/v1/results/run-arm-S2C0-s1-b8192-cmp-rs3-3677475/metrics-3677475.jsonl  da526c3713bf...
+   sha256 ok  ~results/v2/results/run-arm-S2C1-s1-b8192-cmp-rs1-3688056/metrics-3688056.jsonl  a88756ae3823...
+   sha256 ok  ~results/v2/results/run-arm-S2C1-s1-b8192-cmp-rs2-3688074/metrics-3688074.jsonl  64c93ce088d6...
+   sha256 ok  ~results/v2/results/run-arm-S2C1-s1-b8192-cmp-rs3-3688092/metrics-3688092.jsonl  28bc53a9d780...
+   texts: 200, response tokens 132094; same indices and counts in both jobs
+   models: TK-49 ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'untrained']; TK-51 ['C1', 'C2', 'C3', 'untrained']
+   the two jobs' untrained pooled sums agree: largest relative difference 0.00e+00 (limit 1e-5)
+   Gram matrices (pure Python; a few minutes)...
+   alpha recomputed from per_text.pt equals alpha.json for all nine models: largest difference 4.1e-07; its bootstrap interval 3.2e-07 (so the draws are TK-49's); the int8 push's alpha 3.5e-07 (limit 1e-5)
+
+=== part (a): the thinking direction, layer 14 (post hoc; S1, S2 fixed before these numbers)
+   ||v|| = 6.2317 on all 200 texts; cross-fitted <v^E, v^O> = 38.8150
+           alpha alphaAll |       N     Ncf |      cos    coscf |      par    parcf |     orth   orthcf
+   A1     0.5428   0.5433 |  4.5647  4.5635 |   0.7417   0.7418 |   3.3855   3.3852 |   3.0618   3.0604
+   A2     0.3586   0.3589 |  3.7368  3.7357 |   0.5986   0.5987 |   2.2367   2.2365 |   2.9935   2.9922
+   A3     0.2666   0.2668 |  3.3401  3.3389 |   0.4979   0.4980 |   1.6629   1.6626 |   2.8968   2.8955
+   B1     0.8733   0.8740 |  6.8553  6.8538 |   0.7945   0.7946 |   5.4465   5.4458 |   4.1630   4.1614
+   B2     0.8342   0.8349 |  6.8875  6.8860 |   0.7554   0.7555 |   5.2030   5.2025 |   4.5129   4.5113
+   B3     1.0632   1.0641 |  7.5877  7.5861 |   0.8739   0.8740 |   6.6309   6.6302 |   3.6884   3.6863
+   C1     0.4107   0.4110 |  3.9925  3.9913 |   0.6415   0.6416 |   2.5613   2.5608 |   3.0627   3.0615
+   C2     0.1908   0.1909 |  3.2979  3.2968 |   0.3608   0.3609 |   1.1899   1.1898 |   3.0758   3.0746
+   C3     0.4661   0.4665 |  4.8900  4.8885 |   0.5945   0.5946 |   2.9071   2.9064 |   3.9320   3.9306
+   95% intervals (TK-49's 1,000 draws of the texts; conditional on the trained models):
+   A1   N 4.5039 to 4.6427; cos 0.7374 to 0.7459; Ncf 4.5020 to 4.6410; coscf 0.7377 to 0.7462; orth 3.0146 to 3.1193
+   A2   N 3.6985 to 3.7795; cos 0.5906 to 0.6062; Ncf 3.6961 to 3.7770; coscf 0.5908 to 0.6063; orth 2.9499 to 3.0417
+   A3   N 3.3114 to 3.3709; cos 0.4908 to 0.5049; Ncf 3.3079 to 3.3685; coscf 0.4910 to 0.5051; orth 2.8655 to 2.9311
+   B1   N 6.8018 to 6.9165; cos 0.7896 to 0.7993; Ncf 6.7934 to 6.9122; coscf 0.7897 to 0.7994; orth 4.1166 to 4.2193
+   B2   N 6.8239 to 6.9516; cos 0.7500 to 0.7603; Ncf 6.8175 to 6.9484; coscf 0.7502 to 0.7604; orth 4.4594 to 4.5778
+   B3   N 7.4956 to 7.6954; cos 0.8717 to 0.8760; Ncf 7.4900 to 7.6930; coscf 0.8719 to 0.8763; orth 3.6369 to 3.7500
+   C1   N 3.9532 to 4.0371; cos 0.6316 to 0.6504; Ncf 3.9490 to 4.0333; coscf 0.6316 to 0.6505; orth 3.0182 to 3.1124
+   C2   N 3.2547 to 3.3469; cos 0.3493 to 0.3710; Ncf 3.2509 to 3.3449; coscf 0.3492 to 0.3711; orth 3.0295 to 3.1289
+   C3   N 4.8463 to 4.9381; cos 0.5843 to 0.6036; Ncf 4.8406 to 4.9350; coscf 0.5841 to 0.6036; orth 3.8683 to 3.9959
+   S1 (all three B have a larger cos than all three A): full True, cross-fitted True -> made
+   S2 (all three B have a larger N than all three A):   full True, cross-fitted True -> made
+   N     B - A of arm means +3.2296 (+3.1967 to +3.2630); smallest B minus largest A +2.2906 (+2.2203 to +2.3533); 1000 draws
+   Ncf   B - A of arm means +3.2293 (+3.1954 to +3.2607); smallest B minus largest A +2.2903 (+2.2195 to +2.3512); 1000 draws
+   cos   B - A of arm means +0.1952 (+0.1919 to +0.1985); smallest B minus largest A +0.0138 (+0.0095 to +0.0179); 1000 draws
+   coscf B - A of arm means +0.1952 (+0.1918 to +0.1984); smallest B minus largest A +0.0137 (+0.0094 to +0.0178); 1000 draws
+   par   B - A of arm means +3.3318 (+3.2918 to +3.3736); smallest B minus largest A +1.8175 (+1.7504 to +1.8820); 1000 draws
+   orth  B - A of arm means +1.1374 (+1.1165 to +1.1602); smallest B minus largest A +0.6266 (+0.6057 to +0.6489); 1000 draws
+   arm A means: N 3.8806, cos 0.6127, par 2.4284, orth 2.9840, alpha 0.3894
+   arm B means: N 7.1102, cos 0.8079, par 5.7602, orth 4.1215, alpha 0.9236
+   arm C means: N 4.0601, cos 0.5323, par 2.2194, orth 3.3568, alpha 0.3559
+   ratios of arm means, B over A: alpha (all texts) 2.372; N 1.832; cos 1.319 (alpha = N cos / ||v||, per model)
+   random directions (1,000, uniform on the sphere, scaled to ||v||; a geometric reference only):
+   A1   alpha along v 0.5433; |alpha| along random directions: mean 0.0123, 99th percentile 0.0414
+   A2   alpha along v 0.3589; |alpha| along random directions: mean 0.0103, 99th percentile 0.0326
+   A3   alpha along v 0.2668; |alpha| along random directions: mean 0.0092, 99th percentile 0.0303
+   B1   alpha along v 0.8740; |alpha| along random directions: mean 0.0183, 99th percentile 0.0610
+   B2   alpha along v 0.8349; |alpha| along random directions: mean 0.0182, 99th percentile 0.0611
+   B3   alpha along v 1.0641; |alpha| along random directions: mean 0.0201, 99th percentile 0.0676
+   C1   alpha along v 0.4110; |alpha| along random directions: mean 0.0108, 99th percentile 0.0346
+   C2   alpha along v 0.1909; |alpha| along random directions: mean 0.0092, 99th percentile 0.0279
+   C3   alpha along v 0.4665; |alpha| along random directions: mean 0.0133, 99th percentile 0.0422
+   decomposition against A's mean shift (description):
+   A1   against A2+A3: cos(delta, A mean) 0.7537; beta 1.045; alpha 0.5433 = 0.3269 (beta x A mean's 0.3129) + 0.2163 (remainder); remainder's norm 2.9999, its cos with v +0.4494
+   A2   against A1+A3: cos(delta, A mean) 0.7713; beta 0.789; alpha 0.3589 = 0.3195 (beta x A mean's 0.4051) + 0.0395 (remainder); remainder's norm 2.3782, its cos with v +0.1034
+   A3   against A1+A2: cos(delta, A mean) 0.7753; beta 0.676; alpha 0.2668 = 0.3050 (beta x A mean's 0.4511) + -0.0382 (remainder); remainder's norm 2.1094, its cos with v -0.1127
+   B1   against A1+A2+A3: cos(delta, A mean) 0.8196; beta 1.611; alpha 0.8740 = 0.6277 (beta x A mean's 0.3897) + 0.2463 (remainder); remainder's norm 3.9272, its cos with v +0.3909
+   B2   against A1+A2+A3: cos(delta, A mean) 0.8326; beta 1.644; alpha 0.8349 = 0.6406 (beta x A mean's 0.3897) + 0.1943 (remainder); remainder's norm 3.8150, its cos with v +0.3175
+   B3   against A1+A2+A3: cos(delta, A mean) 0.8285; beta 1.802; alpha 1.0641 = 0.7022 (beta x A mean's 0.3897) + 0.3619 (remainder); remainder's norm 4.2494, its cos with v +0.5307
+   C1   against A1+A2+A3: cos(delta, A mean) 0.8320; beta 0.952; alpha 0.4110 = 0.3711 (beta x A mean's 0.3897) + 0.0399 (remainder); remainder's norm 2.2149, its cos with v +0.1124
+   C2   against A1+A2+A3: cos(delta, A mean) 0.7016; beta 0.663; alpha 0.1909 = 0.2585 (beta x A mean's 0.3897) + -0.0675 (remainder); remainder's norm 2.3499, its cos with v -0.1791
+   C3   against A1+A2+A3: cos(delta, A mean) 0.8434; beta 1.182; alpha 0.4665 = 0.4607 (beta x A mean's 0.3897) + 0.0058 (remainder); remainder's norm 2.6276, its cos with v +0.0138
+
+=== part (d): each model's emulated-int8 perturbation on the same 200 texts, layer 14 (post hoc; S3 fixed before)
+   seen before (TK-49 and TK-51 readings): the alpha of each model's int8 push (alpha_e below); not seen: P
+   untrained P 0.77324 (0.75337 to 0.80746), x1.000 of untrained; Pcf 0.76686, x1.000; equal-text P 0.74504, x1.000; P / ||h|| 7.27e-03; alpha_e +0.0128; cos(e, v) +0.1030
+   A1        P 0.75483 (0.73735 to 0.78540), x0.976 of untrained; Pcf 0.74817, x0.976; equal-text P 0.74567, x1.001; P / ||h|| 7.14e-03; alpha_e -0.0086; cos(e, v) -0.0715
+   A2        P 0.77044 (0.75279 to 0.80384), x0.996 of untrained; Pcf 0.76468, x0.997; equal-text P 0.73996, x0.993; P / ||h|| 7.30e-03; alpha_e +0.0041; cos(e, v) +0.0325
+   A3        P 0.76756 (0.75023 to 0.79987), x0.993 of untrained; Pcf 0.76140, x0.993; equal-text P 0.74655, x1.002; P / ||h|| 7.26e-03; alpha_e +0.0020; cos(e, v) +0.0162
+   B1        P 0.74699 (0.73231 to 0.77661), x0.966 of untrained; Pcf 0.73950, x0.964; equal-text P 0.73411, x0.985; P / ||h|| 7.19e-03; alpha_e -0.0163; cos(e, v) -0.1368
+   B2        P 0.73878 (0.72387 to 0.76933), x0.955 of untrained; Pcf 0.73057, x0.953; equal-text P 0.71757, x0.963; P / ||h|| 7.08e-03; alpha_e -0.0143; cos(e, v) -0.1213
+   B3        P 0.72510 (0.71114 to 0.75652), x0.938 of untrained; Pcf 0.71800, x0.936; equal-text P 0.72672, x0.975; P / ||h|| 6.92e-03; alpha_e -0.0004; cos(e, v) -0.0037
+   C1        P 0.74246 (0.72746 to 0.77260), x0.960 of untrained; Pcf 0.73647, x0.960; equal-text P 0.74006, x0.993; P / ||h|| 7.00e-03; alpha_e +0.0136; cos(e, v) +0.1143
+   C2        P 0.76429 (0.74704 to 0.79579), x0.988 of untrained; Pcf 0.75738, x0.988; equal-text P 0.74307, x0.997; P / ||h|| 7.23e-03; alpha_e +0.0078; cos(e, v) +0.0629
+   C3        P 0.76299 (0.74617 to 0.79305), x0.987 of untrained; Pcf 0.75697, x0.987; equal-text P 0.75480, x1.013; P / ||h|| 7.24e-03; alpha_e +0.0157; cos(e, v) +0.1284
+   S3 (all three B have a larger P than all three A): full False, cross-fitted False -> not made
+   P    B - A of arm means -0.02732 (-0.03485 to -0.01874); smallest B minus largest A -0.04534 (-0.05912 to -0.03291)
+   Pcf  B - A of arm means -0.02873 (-0.03659 to -0.02041); smallest B minus largest A -0.04667 (-0.06125 to -0.03410)
+   arm A: P x0.976 to x0.996 of untrained
+   arm B: P x0.938 to x0.966 of untrained
+   arm C: P x0.960 to x0.988 of untrained
+
+=== part (b): entropy in training (verl's actor/entropy; a description)
+   identity: K3 at step 1 per run: A1 4.62e-04, A2 4.71e-04, A3 4.66e-04, B1 4.02e-03, B2 4.10e-03, B3 4.00e-03, C1 4.11e-03, C2 4.22e-03, C3 4.22e-03
+   A1  steps 1-11 0.2290 | 12-22 0.2512 | 23-33 0.2624 | 34-44 0.2695
+   A2  steps 1-11 0.2253 | 12-22 0.2512 | 23-33 0.2751 | 34-44 0.2835
+   A3  steps 1-11 0.2348 | 12-22 0.2450 | 23-33 0.2544 | 34-44 0.2732
+   B1  steps 1-11 0.2269 | 12-22 0.2114 | 23-33 0.1683 | 34-44 0.1131
+   B2  steps 1-11 0.2246 | 12-22 0.2160 | 23-33 0.1698 | 34-44 0.1120
+   B3  steps 1-11 0.2471 | 12-22 0.2696 | 23-33 0.2326 | 34-44 0.1582
+   C1  steps 1-11 0.2467 | 12-22 0.3230 | 23-33 0.3593 | 34-44 0.3740
+   C2  steps 1-11 0.2353 | 12-22 0.2388 | 23-33 0.2278 | 34-44 0.2491
+   C3  steps 1-11 0.2397 | 12-22 0.2583 | 23-33 0.2661 | 34-44 0.2827
+   B - A, steps 34-44: -0.1477; pooled 4-df 95% -0.1916 to -0.1038; Welch (df 2.3) -0.2078 to -0.0875
+   C - A, steps 34-44: +0.0265; pooled 4-df 95% -0.0777 to +0.1308; Welch (df 2.1) -0.1313 to +0.1843
+   C - B, steps 34-44: +0.1742; pooled 4-df 95% +0.0623 to +0.2861; Welch (df 2.6) +0.0358 to +0.3126
+   B - A, steps 1-11:  +0.0031; pooled 4-df 95% -0.0182 to +0.0244; Welch (df 2.6) -0.0236 to +0.0299
+   C - A, steps 1-11:  +0.0108; pooled 4-df 95% -0.0012 to +0.0228; Welch (df 3.9) -0.0014 to +0.0230
+   C - B, steps 1-11:  +0.0077; pooled 4-df 95% -0.0142 to +0.0296; Welch (df 2.8) -0.0183 to +0.0337
+   Spearman, nine final models, entropy (steps 34-44) vs log10 F8: -0.867; leaving one run out: -0.952 to -0.810
+   arm A, by entropy (low to high): A1 < A3 < A2; by F8: A2 < A1 < A3
+   arm B, by entropy (low to high): B2 < B1 < B3; by F8: B3 < B2 < B1
+   arm C, by entropy (low to high): C2 < C3 < C1; by F8: C1 < C2 < C3
+
+=== part (c): the probe's k2 on each model's own outputs, standardised (post hoc; statement fixed before)
+   strata: 20 of 20 in the common support (>= 50 tokens in every probe); reference mass excluded 0.0000%
+   tokens per probe: untrained_int8 1403722, untrained_bf16 1409430, A1 2108980, A2 1991126, A3 2141448, B1 2374581, B2 2452890, B3 2407119, C1 2257858, C2 2045704, C3 2354674
+   bootstrap draws undefined for a probe (an empty support stratum): none
+   probe                  K3        k2       k2*        k1       k1* |   R(K3)   R(k2)  R*(k2)  R*(k1) |  R*eqprm |   r<1/2     r>2
+   untrained_int8  4.511e-03 7.339e-03 7.339e-03 4.483e-03 4.483e-03 |   1.000   1.000   1.000   1.000 |    1.000 |  0.209% 0.0680%
+   untrained_bf16  4.748e-04 4.785e-04 4.762e-04 4.874e-04 4.852e-04 |   0.105   0.065   0.065   0.108 |    0.069 |  0.002% 0.0007%
+   A1              4.747e-03 6.453e-03 6.828e-03 4.741e-03 5.041e-03 |   1.052   0.879   0.930   1.124 |    0.939 |  0.232% 0.0763%
+   A2              4.726e-03 6.835e-03 6.683e-03 4.615e-03 4.491e-03 |   1.048   0.931   0.911   1.002 |    0.930 |  0.215% 0.0740%
+   A3              5.026e-03 7.066e-03 6.689e-03 4.948e-03 4.772e-03 |   1.114   0.963   0.911   1.064 |    0.992 |  0.225% 0.0799%
+   B1              2.781e-02 7.353e-02 1.477e-01 2.816e-02 5.574e-02 |   6.166  10.019  20.131  12.432 |   20.253 |  1.432% 0.3483%
+   B2              2.639e-02 6.526e-02 1.309e-01 2.617e-02 4.888e-02 |   5.852   8.893  17.831  10.902 |   18.068 |  1.365% 0.3374%
+   B3              1.126e-02 2.252e-02 3.555e-02 1.127e-02 1.633e-02 |   2.497   3.069   4.844   3.643 |    4.861 |  0.680% 0.2186%
+   C1              3.943e-03 4.945e-03 3.794e-03 3.955e-03 3.095e-03 |   0.874   0.674   0.517   0.690 |    0.561 |  0.152% 0.0517%
+   C2              5.036e-03 6.925e-03 6.638e-03 4.819e-03 4.754e-03 |   1.116   0.944   0.905   1.060 |    0.971 |  0.228% 0.0799%
+   C3              5.052e-03 6.937e-03 6.685e-03 5.138e-03 4.960e-03 |   1.120   0.945   0.911   1.106 |    1.025 |  0.242% 0.0826%
+   95% intervals of R*(k2) (1,000 draws of the 256 prompts, the same draw for every probe; pi held fixed):
+   untrained_bf16  R*(k2) 0.065 (0.054 to 0.077)
+   A1              R*(k2) 0.930 (0.774 to 1.121)
+   A2              R*(k2) 0.911 (0.732 to 1.116)
+   A3              R*(k2) 0.911 (0.755 to 1.118)
+   B1              R*(k2) 20.131 (16.655 to 23.992)
+   B2              R*(k2) 17.831 (14.775 to 21.320)
+   B3              R*(k2) 4.844 (3.991 to 5.847)
+   C1              R*(k2) 0.517 (0.432 to 0.616)
+   C2              R*(k2) 0.905 (0.784 to 1.046)
+   C3              R*(k2) 0.911 (0.765 to 1.073)
+   statement (all three B have a larger k2* than all three A and the untrained model) -> made: on their own outputs, B's excess remains at matched token probability and position
+   smallest B minus largest A in k2*: 2.872e-02 (2.494e-02 to 3.238e-02)
+   B1 attenuation ratio (R* - 1)/(R - 1), k2: 2.121
+   B2 attenuation ratio (R* - 1)/(R - 1), k2: 2.133
+   B3 attenuation ratio (R* - 1)/(R - 1), k2: 1.858
+   ranking by K3 (stored) (low to high): C1 < A2 < A1 < A3 < C2 < C3 < B3 < B2 < B1
+   ranking by k2          (low to high): C1 < A1 < A2 < C2 < C3 < A3 < B3 < B2 < B1
+   ranking by k2*         (low to high): C1 < C2 < A2 < C3 < A3 < A1 < B3 < B2 < B1
+   ranking by k1          (low to high): C1 < A2 < A1 < C2 < A3 < C3 < B3 < B2 < B1
+   ranking by k1*         (low to high): C1 < A2 < C2 < A3 < C3 < A1 < B3 < B2 < B1
+   share of tokens in each rollout-probability bin [0,.05) [.05,.2) [.2,.5) [.5,.8) [.8,1]:
+   untrained_int8    1.55%   2.96%   5.58%   6.90%  83.01%
+   untrained_bf16    1.55%   2.98%   5.65%   6.92%  82.90%
+   A1                1.64%   3.30%   6.32%   7.73%  81.01%
+   A2                1.75%   3.42%   6.38%   7.69%  80.75%
+   A3                1.81%   3.57%   6.72%   8.15%  79.76%
+   B1                0.31%   0.75%   1.90%   2.86%  94.18%
+   B2                0.30%   0.77%   1.97%   2.97%  93.99%
+   B3                0.55%   1.39%   3.37%   4.82%  89.87%
+   C1                2.63%   4.64%   8.06%   9.31%  75.36%
+   C2                1.69%   3.37%   6.41%   7.85%  80.67%
+   C3                1.77%   3.59%   6.81%   8.37%  79.46%
+   per stratum, each arm's mean l^2/2 (its three models pooled) over the untrained int8 probe's (bins x buckets):
+   arm A, bin 0:   1.50   1.42   0.91   1.03
+   arm A, bin 1:   1.55   0.49   0.85   0.95
+   arm A, bin 2:   2.38   1.33   0.78   0.63
+   arm A, bin 3:   1.04   1.36   1.58   1.21
+   arm A, bin 4:   2.38   0.72   0.67   0.69
+   arm B, bin 0:  13.97   8.21   9.06  13.81
+   arm B, bin 1:  12.76   3.30  13.01  13.30
+   arm B, bin 2:  16.19  12.80  12.54  12.07
+   arm B, bin 3:  14.85  15.02  23.88  26.56
+   arm B, bin 4:  26.82   6.08  12.14  16.73
+   arm C, bin 0:   0.80   1.30   0.81   0.98
+   arm C, bin 1:   0.98   0.40   0.82   0.72
+   arm C, bin 2:   1.48   1.05   0.71   0.70
+   arm C, bin 3:   0.67   1.11   0.96   0.76
+   arm C, bin 4:   0.63   0.56   0.70   0.62
+
+=== numbers as rounded in the paper
+   N: B 6.86 to 7.59; A 3.34 to 4.56; C 3.30 to 4.89
+   cos: B 0.755 to 0.874; A 0.498 to 0.742; C 0.361 to 0.642
+   orth: B 3.69 to 4.51; A 2.90 to 3.06
+   arm means B over A: alpha 2.37, N 1.83 (1.8 times), cos 1.32
+   cos, smallest B minus largest A: 0.014 (0.010 to 0.018)
+   random directions, mean |alpha| for B: 0.018 to 0.020
+   P over untrained: B 0.94 to 0.97; A 0.98 to 1.00; C 0.96 to 0.99
+   P, B - A of arm means: -0.027 (-0.035 to -0.019)
+   entropy, steps 1-11, all nine: 0.225 to 0.247; steps 34-44: B 0.112 to 0.158; A 0.270 to 0.284; C 0.249 to 0.374
+   entropy, steps 34-44, B - A: -0.148 (-0.192 to -0.104)
+   Spearman, entropy vs log10 F8: -0.87
+   top probability bin: B 89.9 to 94.2%; A 79.8 to 81.0%; untrained int8 83.0%
+   B1: weighted k2 ratio 20.1 (16.7 to 24.0); unweighted 10.0; K3 ratio 6.17
+   B2: weighted k2 ratio 17.8 (14.8 to 21.3); unweighted 8.9; K3 ratio 5.85
+   B3: weighted k2 ratio 4.84 (3.99 to 5.85); unweighted 3.1; K3 ratio 2.50
+   weighted k2 ratio: A 0.91 to 0.93; C 0.52 to 0.91
+   P in the state's units: B 0.725 to 0.747; A 0.755 to 0.770; untrained 0.773
+   entropy, steps 34-44, B - A, Welch interval: -0.208 to -0.088
+   run-level B - A, N: +3.230 (+2.028 to +4.431); Welch +1.953 to +4.507
+   run-level B - A, cos: +0.195 (-0.024 to +0.414); Welch -0.060 to +0.450
+   run-level B - A, alpha: +0.534 (+0.235 to +0.833); Welch +0.233 to +0.835
+   int8 push along v (alpha of e_k, cross-fitted): B -0.016, -0.014, -0.000; A -0.009 to +0.004; C +0.008 to +0.016; untrained +0.013
+   decomposition: B beta 1.61 to 1.80, cos with A's mean shift 0.82 to 0.83, remainder's cos with v +0.32 to +0.53; A's own (leave one out) remainder cos -0.11 to +0.45
+   run-level B - A, ||e|| in the state's units: -0.027 (-0.049 to -0.005); Welch -0.050 to -0.004
+   table rows: model, alpha, N, cos, P over untrained, entropy 34-44, F8 over untrained, weighted k2 over untrained
+   row A1 & 0.543 & 4.56 & 0.742 & 0.976 & 0.270 & 1.05 & 0.93
+   row A2 & 0.359 & 3.74 & 0.599 & 0.996 & 0.284 & 1.05 & 0.91
+   row A3 & 0.267 & 3.34 & 0.498 & 0.993 & 0.273 & 1.11 & 0.91
+   row B1 & 0.873 & 6.86 & 0.794 & 0.966 & 0.113 & 6.17 & 20.1
+   row B2 & 0.834 & 6.89 & 0.755 & 0.955 & 0.112 & 5.85 & 17.8
+   row B3 & 1.063 & 7.59 & 0.874 & 0.938 & 0.158 & 2.50 & 4.84
+   row C1 & 0.411 & 3.99 & 0.642 & 0.960 & 0.374 & 0.87 & 0.52
+   row C2 & 0.191 & 3.30 & 0.361 & 0.988 & 0.249 & 1.12 & 0.90
+   row C3 & 0.466 & 4.89 & 0.595 & 0.987 & 0.283 & 1.12 & 0.91

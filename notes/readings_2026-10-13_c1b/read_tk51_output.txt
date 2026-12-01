@@ -1,0 +1,50 @@
+=== part 0: inputs and identity checks
+   F8 C1: model /disk/scratch/USER/mismatch-lab/ckpt/S2C1-s1-b8192-cmp-rs1/global_step_44/actor/huggingface, sha dc5eac1757c5
+   F8 C2: model /disk/scratch/USER/mismatch-lab/ckpt/S2C1-s1-b8192-cmp-rs2/global_step_44/actor/huggingface, sha 60e176509f4e
+   F8 C3: model /disk/scratch/USER/mismatch-lab/ckpt/S2C1-s1-b8192-cmp-rs3/global_step_44/actor/huggingface, sha 1c27b0e44d7b
+   F16 C1: model /disk/scratch/USER/mismatch-lab/ckpt/S2C1-s1-b8192-cmp-rs1/global_step_44/actor/huggingface, sha dc5eac1757c5
+   F16 C2: model /disk/scratch/USER/mismatch-lab/ckpt/S2C1-s1-b8192-cmp-rs2/global_step_44/actor/huggingface, sha 60e176509f4e
+   F16 C3: model /disk/scratch/USER/mismatch-lab/ckpt/S2C1-s1-b8192-cmp-rs3/global_step_44/actor/huggingface, sha 1c27b0e44d7b
+   C1 K3: step 1 0.004113007336854935, step 44 0.003958409186452627, steps present 44
+   C2 K3: step 1 0.0042169406078755856, step 44 0.004670923110097647, steps present 44
+   C3 K3: step 1 0.0042176623828709126, step 44 0.004942929372191429, steps present 44
+   alpha file: primary 14; untrained alpha 0.0 (must be 0)
+   E4     0.7489  0.754  0.7628
+   E8     0.7608  0.7726  0.7914
+   P4     0.5801  0.5762  0.5947
+   P8     0.6616  0.6514  0.6831
+   cut8   0.02441  0.01025  0.05176
+   len8   1597  1451  1620
+   F8     0.003943  0.005036  0.005052
+   F16    0.0004897  0.0005319  0.0005924
+   alpha  0.4107  0.1908  0.4661
+   slope  0.03789  0.02387  0.02178
+
+=== part 1: D21's reading (amended interval rule)
+   weights, log10 F8 (primary)          C-A -0.01694 (-0.1187 to +0.08485), C-B -0.6386 (-1.006 to -0.2717) -> A'S SIDE
+                                        (description: all three at or below 0.007; C 0.003943 0.005036 0.005052)
+   think direction, alpha (primary)     C-A -0.03348 (-0.3579 to +0.291), C-B -0.5677 (-0.8727 to -0.2627) -> A'S SIDE
+                                        (description: all three at or below 0.543; C 0.4107 0.1908 0.4661)
+   length at 8k (secondary)             C-A +50.71 (-98.88 to +200.3), C-B -296.3 (-563 to -29.58) -> A'S SIDE
+                                        (description: neither; C 1597 1451 1620)
+   K3 slope, steps 34-44 (secondary)    C-A -0.0004884 (-0.02264 to +0.02166), C-B -0.3392 (-0.512 to -0.1663) -> A'S SIDE
+                                        (description: all three at or below 0.1; C 0.03789 0.02387 0.02178)
+   OVERALL: TOKEN-LEVEL TIS AT CAP 2 KEPT C WITH BF16 WITHIN 44 STEPS
+   F8 relative to the untrained model: 0.87x, 1.12x, 1.12x
+
+=== part 2: accuracy (description; pooled-SD 95% interval, t = 2.776, 4 df)
+   E4 C-A +0.04 pp (-1.14 to +1.22); C above in 4 of 9, below in 5 of 9
+   E4 C-B +0.86 pp (-0.37 to +2.08); C above in 9 of 9, below in 0 of 9
+   E8 C-A +0.71 pp (-1.78 to +3.20); C above in 6 of 9, below in 3 of 9
+   E8 C-B -0.80 pp (-3.78 to +2.19); C above in 2 of 9, below in 7 of 9
+   P4 C-A +0.57 pp (-2.37 to +3.51); C above in 7 of 9, below in 2 of 9
+   P4 C-B +7.07 pp (+5.00 to +9.13); C above in 9 of 9, below in 0 of 9
+   P8 C-A +0.93 pp (-3.17 to +5.03); C above in 6 of 9, below in 3 of 9
+   P8 C-B +3.26 pp (-0.91 to +7.43); C above in 9 of 9, below in 0 of 9
+   sampled cut-off share at 8k: C 2.4%, 1.0%, 5.2% (A 4.2, 3.3, 2.1; B 14.1, 13.4, 13.6)
+   F16 (BF16 on Triton): C 4.897e-04, 5.319e-04, 5.924e-04
+
+=== part 3: our guesses (D21 as amended), scored
+   weights: A's side 20%, B's side 35%, between 25%, unclear or beyond 20% -> A's side
+   think direction: A's side 15%, B's side 40%, between 25%, unclear or beyond 20% -> A's side
+   overall: both A's side 10%, both B's side 30% -> TOKEN-LEVEL TIS AT CAP 2 KEPT C WITH BF16 WITHIN 44 STEPS

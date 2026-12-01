@@ -1,0 +1,47 @@
+A1 v1/results/run-arm-S0C0-s1-b8192-pilot-sail-4k-lr3e6-3675889 sha256 741811aa935d84ed51fd4e16332af27849798375a90210be8ad97392194f97b3
+A2 v1/results/run-arm-S0C0-s1-b8192-cmp-rs2-3676626 sha256 df35b033017d67aea727be44fe52fdfe071fb85c1c806f0291ab2080d8bb786f
+A3 v1/results/run-arm-S0C0-s1-b8192-cmp-rs3-3677321 sha256 c5a77101dfecc9fa8b6a34ad3cb813873e5f4d5f7065b6332911f461961fd7d7
+B1 v1/results/run-arm-S2C0-s1-b8192-cmp-rs1-3677310 sha256 0d73932f03087109bdfc026976048ba90321769a8d34a380be1dec3878ad2cc5
+B2 v1/results/run-arm-S2C0-s1-b8192-cmp-rs2-3677464 sha256 9f00aa84bbaf2140370eb267da897a42af5d102659622a76eb97298391428fc4
+B3 v1/results/run-arm-S2C0-s1-b8192-cmp-rs3-3677475 sha256 da526c3713bf497c2d71ce1360bcc7787090820e3856bc53f4c865fb7943702c
+C1 v2/cluster_copies/run-arm-S2C1-s1-b8192-cmp-rs1-3688056 sha256 a88756ae382317dc07cf060917dc9684a197d1f76ae9636b9e11db0e90655304
+C2 v2/cluster_copies/run-arm-S2C1-s1-b8192-cmp-rs2-3688074 sha256 64c93ce088d6c466a9daf403c08ba9b439497ed8678e1e62717c55813af36d44
+C3 v2/cluster_copies/run-arm-S2C1-s1-b8192-cmp-rs3-3688092 sha256 28bc53a9d780e28a7eb257ce5f53e0fd82e36499077fb2509aa16bfd316e86b3
+
+A's ms per generated token by bin (runs with >= 2 steps in the bin; None = no such run):
+      0-1450  0.2813
+   1450-1650  0.2997
+   1650-1850  0.3227
+   1850-2050  0.3495
+   2050-2250  0.3631
+   2250-2450  0.3686
+   2450-99999 None
+
+== primary: top bin carries A's 2250-2450 value forward: 0.2813, 0.2997, 0.3227, 0.3495, 0.3631, 0.3686, 0.3686
+  B1 actual 8.07 h, at A's speed 8.22 h: the int8 cache saved +1.96% of the run's time (generation 51% of it; 4 of 44 steps above 2,450 tokens)
+  B2 actual 8.69 h, at A's speed 8.80 h: the int8 cache saved +1.26% of the run's time (generation 52% of it; 11 of 44 steps above 2,450 tokens)
+  B3 actual 8.31 h, at A's speed 8.36 h: the int8 cache saved +0.60% of the run's time (generation 51% of it; 11 of 44 steps above 2,450 tokens)
+  C1 actual 8.15 h, at A's speed 8.30 h: the int8 cache saved +1.83% of the run's time (generation 51% of it; 6 of 44 steps above 2,450 tokens)
+  C2 actual 6.81 h, at A's speed 6.85 h: the int8 cache saved +0.66% of the run's time (generation 49% of it; 0 of 44 steps above 2,450 tokens)
+  C3 actual 8.24 h, at A's speed 8.39 h: the int8 cache saved +1.82% of the run's time (generation 51% of it; 6 of 44 steps above 2,450 tokens)
+  range over the six int8 runs: +0.60% to +1.96%
+
+== sensitivity: top bin from A2's single step there: 0.2813, 0.2997, 0.3227, 0.3495, 0.3631, 0.3686, 0.3832
+  B1 actual 8.07 h, at A's speed 8.25 h: the int8 cache saved +2.22% of the run's time (generation 51% of it; 4 of 44 steps above 2,450 tokens)
+  B2 actual 8.69 h, at A's speed 8.86 h: the int8 cache saved +1.95% of the run's time (generation 52% of it; 11 of 44 steps above 2,450 tokens)
+  B3 actual 8.31 h, at A's speed 8.42 h: the int8 cache saved +1.31% of the run's time (generation 51% of it; 11 of 44 steps above 2,450 tokens)
+  C1 actual 8.15 h, at A's speed 8.33 h: the int8 cache saved +2.22% of the run's time (generation 51% of it; 6 of 44 steps above 2,450 tokens)
+  C2 actual 6.81 h, at A's speed 6.85 h: the int8 cache saved +0.66% of the run's time (generation 49% of it; 0 of 44 steps above 2,450 tokens)
+  C3 actual 8.24 h, at A's speed 8.42 h: the int8 cache saved +2.20% of the run's time (generation 51% of it; 6 of 44 steps above 2,450 tokens)
+  range over the six int8 runs: +0.66% to +2.22%
+
+== sensitivity: every bin from all A steps pooled: 0.2798, 0.2998, 0.3224, 0.3503, 0.3630, 0.3700, 0.3832
+  B1 actual 8.07 h, at A's speed 8.25 h: the int8 cache saved +2.25% of the run's time (generation 51% of it; 4 of 44 steps above 2,450 tokens)
+  B2 actual 8.69 h, at A's speed 8.86 h: the int8 cache saved +1.98% of the run's time (generation 52% of it; 11 of 44 steps above 2,450 tokens)
+  B3 actual 8.31 h, at A's speed 8.42 h: the int8 cache saved +1.32% of the run's time (generation 51% of it; 11 of 44 steps above 2,450 tokens)
+  C1 actual 8.15 h, at A's speed 8.33 h: the int8 cache saved +2.24% of the run's time (generation 51% of it; 6 of 44 steps above 2,450 tokens)
+  C2 actual 6.81 h, at A's speed 6.85 h: the int8 cache saved +0.63% of the run's time (generation 49% of it; 0 of 44 steps above 2,450 tokens)
+  C3 actual 8.24 h, at A's speed 8.42 h: the int8 cache saved +2.24% of the run's time (generation 51% of it; 6 of 44 steps above 2,450 tokens)
+  range over the six int8 runs: +0.63% to +2.25%
+
+roundings for the paper (primary): the int8 cache saved about 0.6 to 2.0% of a run's time

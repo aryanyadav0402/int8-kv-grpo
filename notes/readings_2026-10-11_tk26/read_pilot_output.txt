@@ -1,0 +1,62 @@
+=== inputs
+metrics records: 45  sha256 741811aa935d84ed  equal to the hash paired.json recorded: True
+learning rate the optimiser reported: [3e-06]
+
+=== criterion 1, memory: no out-of-memory error and memstat peak (anon + shmem) <= 80 GiB
+samples 976; peak anon+shmem 43.04 GiB; peak total 64.50 GiB; 'unavailable' lines: 0
+GPU peak allocated 32.07 GiB, reserved 34.43 GiB
+criterion 1: PASS (the log is checked for out-of-memory messages separately)
+
+=== criterion 2, cost: median perf/time_per_step over steps 3-44 <= 9.0 min
+median step 652.3 s = 10.87 min (lr 1e-6 pilot: 483.4 s = 8.06 min); limit 540 s
+steps over 540 s: 31 of 42; sum of all 44 steps 7.71 h (old 5.87 h)
+criterion 2: FAIL
+--- attribution (fixed before the run): answer length, and per-token stage times against the lr 1e-6 pilot
+median answer length, steps 3-44: 1925 tokens (old 1509); the old pilot's fit reaches 540 s at 1,661 tokens
+old pilot's fit applied to this run's median length: 641 s; observed median 652 s
+actor update ms/token, median: 0.2304 vs 0.2276 (+1.21%)
+old-log-prob ms/token, median: 0.06565 vs 0.06511 (+0.82%)
+generation residual against the lr 1e-6 line, mean: -0.36 pp vs +0.09 pp (-0.45 pp)
+per-token times within 5% (5 pp for generation) of the old pilot: True -> the extra time comes from longer answers
+generation residual on the 15 steps with mean length >= 2,000 tokens: -0.95 pp
+stage medians, steps 3-44: generation 337.2 s, actor update 242.4 s, old log-probs 69.4 s
+
+=== criterion 3, learning: mean d >= +3 pp, CI lower bound > 0, no collapse
+job's paired test: kept 1358 prompts; mean d +10.742 pp; 95% bootstrap CI [+9.416, +12.040] pp; counts {'prompts_with_visit_without_eight_rows': 0, 'seen_once': 100, 'seen_three_or_more': 0, 'seen_twice': 1358, 'visits_without_eight_rows': 0}; distinct 1458
+groups.tsv: 2816 groups; steps 1-44; groups per step all 64: True; groups without 8 rows: 0
+our recount: distinct prompts 1458; seen once 100, twice 1358, more 0; pairs 1358
+our recount: mean d +10.742 pp (job +10.742); equal to 1e-12: True
+our own bootstrap (Python random, 10,000 resamples): 95% CI [+9.435, +12.031] pp; SE of mean d 0.667 pp
+share of prompts that improved / unchanged / got worse: 0.520 / 0.277 / 0.203
+unpaired reward, steps 1-22: 0.4545; steps 23-44: 0.5642; difference +10.97 pp
+per-step reward from groups.tsv equals critic/score/mean in the metrics at every step: True
+10-step moving average of reward: step 10 0.4455, step 44 0.5723, max 0.5729 at step 43; lowest ratio to its running max 0.970
+steps with NaN or infinite loss or gradient norm: [] ; gradient norm range 0.118 to 0.191
+collapse: none
+criterion 3: PASS
+
+=== criterion 4, sanity: step-0 val500 within +/-3 pp of V = 0.7025 (337 to 366 correct)
+step-0 validation 0.696 = 348 correct; difference from V -0.65 pp
+criterion 4: PASS
+
+=== reported, not gating
+validation by step: {0: 0.696, 10: 0.698, 20: 0.718, 30: 0.738, 40: 0.742, 44: 0.756}
+  lr 1e-6 pilot:    {0: 0.712, 10: 0.692, 20: 0.724, 30: 0.702, 40: 0.704, 44: 0.698}
+windowed reward: steps 1-10 0.4455 -> steps 35-44 0.5723; clip-adjusted 0.4615 -> 0.7144
+mean answer length   steps 1-10: 1429.4 (old 1433.2);  steps 35-44: 2217.8 (old 1579.4);  steps 1-22: 1594;  steps 23-44: 2111.3
+clip ratio           steps 1-10: 0.033984 (old 0.037109);  steps 35-44: 0.19883 (old 0.061719);  steps 1-22: 0.065962;  steps 23-44: 0.17694
+K3                   steps 1-10: 0.00046505 (old 0.0004676);  steps 35-44: 0.00048853 (old 0.00049292);  steps 1-22: 0.00046915;  steps 23-44: 0.00047821
+entropy              steps 1-10: 0.22927 (old 0.23108);  steps 35-44: 0.26997 (old 0.22708);  steps 1-22: 0.24011;  steps 23-44: 0.26598
+gradient norm        steps 1-10: 0.15496 (old 0.15746);  steps 35-44: 0.13008 (old 0.15385);  steps 1-22: 0.14914;  steps 23-44: 0.1348
+reward               steps 1-10: 0.44551 (old 0.44238);  steps 35-44: 0.57227 (old 0.4668);  steps 1-22: 0.45446;  steps 23-44: 0.56419
+K3 range over the run: 4.37e-04 to 5.44e-04
+groups with all-equal rewards: steps 1-10 0.261 (all right 0.094, all wrong 0.167); steps 35-44 0.291 (all right 0.186, all wrong 0.105); all 44: 0.278
+all-right and all-wrong fractions recounted from groups.tsv equal zero_advantage.json at every step: True
+for comparison, the lr 1e-6 pilot: mean d +2.10 pp, CI [+1.03, +3.16]
+
+=== gate G1'' for TK-26
+criterion 1 (memory): PASS
+criterion 2 (cost): FAIL
+criterion 3 (learning): PASS
+criterion 4 (sanity): PASS
+all four pass: False

@@ -1,0 +1,7 @@
+B  - AT log mean|l| int8: per block +0.9037, +1.3295, +1.6349; mean +1.2894 (95%, 2 df: +0.3771 to +2.2016); rounded +0.90 & +1.33 & +1.63 & +1.29 (+0.38 to +2.20)  [P1's robustness, in the reading]
+C  - B  log mean|l| int8: per block -1.0048, -1.3175, -1.5168; mean -1.2797 (95%, 2 df: -1.9208 to -0.6386); rounded -1.00 & -1.32 & -1.52 & -1.28 (-1.92 to -0.64)  [R5's robustness, in the reading]
+AT - A  log mean|l| int8: per block +0.0865, +0.0317, -0.1702; mean -0.0174 (95%, 2 df: -0.3531 to +0.3184); rounded +0.09 & +0.03 & -0.17 & -0.02 (-0.35 to +0.32)  [R2, not printed by the reading]
+B  - A  log mean|l| int8: per block +0.9902, +1.3611, +1.4647; mean +1.2720 (95%, 2 df: +0.6522 to +1.8918); rounded +0.99 & +1.36 & +1.46 & +1.27 (+0.65 to +1.89)  [beside P1's B - A, not printed by the reading]
+C  - AT log mean|l| int8: per block -0.1011, +0.0120, +0.1181; mean +0.0097 (95%, 2 df: -0.2626 to +0.2819); rounded -0.10 & +0.01 & +0.12 & +0.01 (-0.26 to +0.28)  [not printed by the reading]
+C  - A  log mean|l| int8: per block -0.0147, +0.0437, -0.0521; mean -0.0077 (95%, 2 df: -0.1276 to +0.1122); rounded -0.01 & +0.04 & -0.05 & -0.01 (-0.13 to +0.11)  [not printed by the reading]
+B  - AT log mean|l| int8-bf16: per block +0.3392, +0.3948, +0.4671; mean +0.4004 (95%, 2 df: +0.2410 to +0.5597); rounded +0.34 & +0.39 & +0.47 & +0.40 (+0.24 to +0.56)  [cache-specific (int8 minus BF16), not printed by the reading]

@@ -1,0 +1,1321 @@
+#!/usr/bin/env -S python3 -I
+"""tools/build_tk56_manifest: the manifest of the confirmatory reading, with every folder checked against its model.
+
+Why: notes/readings_v2/read_tk56.py (frozen; its SHA-256 is pinned in CI) reads a manifest that maps each of the 12
+v3 models to its folders. Its gate checks each scoring folder's exit code, completion and file hashes, but not that the
+folder belongs to the model under its key: B-b1's step 44 pointing at A-b1's folder would pass it and change the primary
+contrast. This tool builds the manifest from the records and refuses a folder that belongs to another model.
+
+BLIND. v3 is not read before its confirmatory reading. The tool opens only the files named below and reads only the
+fields named below. It opens alpha.json only to see its keys. It never opens per_prompt.json, scores.tsv, a summary.json,
+a metrics file or end_time.txt: it only tests that they exist. It prints no score, pass rate, K3, alpha or training
+metric, only names, job IDs, paths and SHA-256s. Every read goes through read_text(), which refuses any other file name,
+and the self-test plants a canary in each file that must stay closed.
+
+Usage (standard library only; Python 3.6 or later, so the Mac's 3.9 and the cluster's python3 both run it):
+    python3 -I tools/build_tk56_manifest --base /home/USER/mismatch-lab --reruns RERUNS.json --out MANIFEST.json
+                                         [--require-complete]
+    python3 -I tools/build_tk56_manifest --self-test [DIR]    offline: a fake base in DIR (a temporary folder if none)
+--reruns is {"<superseded job ID>": "<its rerun>"}: today {"3690750": "3743903"}, run 1's P4k; {} for none. A rerun's
+folder is used only if its submission_manifest.json has rerun_of equal to the superseded ID. --out must not exist yet:
+results are append-only.
+
+Inputs, relative to --base (the real files are in tests/fixtures/tk56_records/; fields read in brackets):
+    code/tk56/submissions/chain.json                     [table row 1: run 1, arm S2C1, block 1, seed 11, its jobs]
+    code/tk56/block-submissions-2026-10-29/chain.json    [table rows 2 to 12; jobs: id, role, env; alpha, the alpha job]
+    code/tk56/block-submissions-2026-11-21/chain-2026-11-21.json    [old_to_new_block_ids: the block jobs of runs 2 to 12]
+    code/tk57/submissions/step4-2026-11-21.jsonl         [job_id, role, environment.NAME; desc-* rows are skipped]
+Arm codes: S0C0 = A, S0T0 = AT, S2C0 = B, S2C1 = C. Block b has seed 10 + b. The key is <arm>-b<block>, e.g. AT-b1;
+alpha_key is <code>_s<seed>, e.g. S0T0_s11. Paths are built from the records and never globbed (R is <base>/results):
+    training   R/run-arm-<code>-s<seed>-b8192-v3-<train job>/, with metrics-<train job>.jsonl (runs 2 to 12: the new block job)
+    E4k        R/baseline-v3-<code>-s<seed>-math5000-<job>        P4k   R/pass-rate-p-v3-<code>-s<seed>-<job>
+    F8         R/phase1/p1v3-<code>-s<seed>-int8kv-<job>          F16   R/phase1/p1v3-<code>-s<seed>-bf16-triton-<job>
+                (<code> in lower case for F8 and F16)
+    scoring    R/tk57-<NAME>-<job>, NAME = v3-<code>-s<seed>-step<22|44>      alpha   R/tk56-alpha-<alpha job>/alpha.json
+    sidecars   <base>/models/v3-<code>-s<seed>-step<22|44>.sha256
+
+Checks. Any failure prints REFUSED <model> | <item> | <check> on stderr, writes no manifest and exits 1; all failures are
+printed together.
+  Records: block b has seed 10 + b; the twelve models each once; no job ID twice; a scoring row's role (b11-s44) agrees
+    with its NAME; for runs 2 to 12 each follow-up job's env in the chain record belongs to its model (role, MODEL_FOLDER,
+    MODEL_SIDECAR, and the folder name built from the table row equals the one built from env.BASELINE_ID, RUN_TAG or
+    CONFIG_ID). Run 1's record has no env, so its follow-ups are checked against their own folders only.
+  Sidecar: exactly one line "<sha256>  <path>" names the step's own model.safetensors; its digest is the expected hash
+    (the rule of phase2/run_v3_followup.sh). A malformed sidecar is refused.
+  Follow-up (E4k, P4k, F8, F16): submission_manifest.json has job_id and role as expected, and (a rerun) rerun_of equal
+    to the superseded job; in resolved_submission_environment, MODEL_FOLDER is /disk/scratch/USER/mismatch-lab/ckpt/
+    <code>-s<seed>-b8192-v3/global_step_44/actor/huggingface and MODEL_SIDECAR is the step-44 sidecar; for runs 2 to 12,
+    BASELINE_ID, RUN_TAG or CONFIG_ID equals the record's env; the first token of model_sha256.txt is the step-44 hash.
+  Scoring: corpus.json's scorer_provenance has scorer equal to NAME, folder equal to <base>/models/<NAME>, and
+    weights_sha256["model.safetensors"] equal to that step's hash.
+  Training: manifest.json has arm, seed (an integer there, a string in the records), job_id as expected and exit_code
+    "0:0"; resolved_config_norm_sha256 equals resolved_submission_environment.EXPECT_CONFIG_SHA256 and, where the
+    manifest has a runs list (runs 2 to 12), that list's expected_config_sha256 for the same arm and seed.
+
+Complete. A follow-up is done when its folder has end_time.txt, model_sha256.txt and its result file (scores.tsv for E4k,
+summary.json for P4k, analysis/summary.json for F8 and F16); a scoring job when its folder has corpus.json; a training run
+when manifest.json has exit_code and metrics-<train job>.jsonl exists; the alpha when alpha.json exists and its models
+has every model's key. An item that is not done, or whose sidecar does not exist yet (so it cannot be checked), is left
+out of the manifest and listed as MISSING; a model with no item at all is not in the manifest. --require-complete turns
+every missing item into an error: the confirmatory reading uses it.
+
+Output. The manifest, in read_tk56.py's format, plus expect_model (the step-44 MODEL_FOLDER) and expect_sha (the step-44
+weight hash) for each model, so that read_tk56 checks its probes itself:
+    {"alpha_json": PATH, "models": {"<arm>-b<block>": {"arm", "block", "alpha_key", "fixed_text": {"44": RUN, "22": RUN},
+     "f8", "f16", "e4k", "p4k", "metrics", "expect_model", "expect_sha"}}}
+On stdout: for each model, the items found with the checks passed and the items missing, then alpha, a summary line
+(PARTIAL if anything is missing) and the manifest's path.
+
+Exit status: 0 the manifest was written; 1 refused (a failed check, an unusable input, or --require-complete with a
+missing item); 2 usage error (including an --out that exists).
+
+The self-test builds a fake base from the real records plus fake folders, sidecars and digests, and checks that: a
+complete base gives 12 keys with the exact paths, alpha_keys and expect_* values; a scoring folder whose corpus.json names
+another model is refused; a follow-up whose model_sha256.txt differs is refused; the rerun is used when rerun_of matches
+and refused when it does not; a follow-up without end_time.txt is listed as missing and --require-complete then fails; a
+training folder whose config hash differs from EXPECT_CONFIG_SHA256 or from its runs entry is refused; and more (the
+records, the sidecars, the blind rule, the command line). Expectations are written out separately from the records, not by
+the code under test.
+"""
+import argparse
+import builtins
+import collections
+import contextlib
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+# The repo root, for the self-test's fixtures only. There is no __file__ when the script is piped to python3 -I -.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if "__file__" in globals() else os.getcwd()
+
+RECORD_BASE = "/home/USER/mismatch-lab"  # the base the records were written under
+MODEL_FOLDER = "/disk/scratch/USER/mismatch-lab/ckpt/%s-s%s-b8192-v3/global_step_44/actor/huggingface"
+ARM_CODES = collections.OrderedDict([("A", "S0C0"), ("AT", "S0T0"), ("B", "S2C0"), ("C", "S2C1")])
+ARM_OF = dict((code, arm) for arm, code in ARM_CODES.items())
+KINDS = ("E4k", "P4k", "F8", "F16")
+STEPS = ("44", "22")
+RECORDS = collections.OrderedDict([
+    ("run1", "code/tk56/submissions/chain.json"),
+    ("blocks", "code/tk56/block-submissions-2026-10-29/chain.json"),
+    ("renumbered", "code/tk56/block-submissions-2026-11-21/chain-2026-11-21.json"),
+    ("scoring", "code/tk57/submissions/step4-2026-11-21.jsonl"),
+])
+RESULT_FILES = {"E4k": "scores.tsv", "P4k": "summary.json", "F8": "analysis/summary.json",
+                "F16": "analysis/summary.json"}
+# A follow-up's folder under results/, built from the table row (<code>, <seed>, <job>) and, as a cross-check, from the
+# ID that the job's env carries (BASELINE_ID, RUN_TAG or CONFIG_ID, which the follow-up script names its folder by).
+TABLE_NAME = {"E4k": "baseline-v3-%s-s%s-math5000-%s", "P4k": "pass-rate-p-v3-%s-s%s-%s",
+              "F8": "phase1/p1v3-%s-s%s-int8kv-%s", "F16": "phase1/p1v3-%s-s%s-bf16-triton-%s"}
+ENV_NAME = {"E4k": "baseline-%s-%s", "P4k": "pass-rate-%s-%s", "F8": "phase1/%s-%s", "F16": "phase1/%s-%s"}
+ID_KEY = {"E4k": "BASELINE_ID", "P4k": "RUN_TAG", "F8": "CONFIG_ID", "F16": "CONFIG_ID"}
+SCORING_NAME = re.compile(r"v3-(S0C0|S0T0|S2C0|S2C1)-s(11|12|13)-step(22|44)")
+SCORING_ROLE = re.compile(r"(a|at|b|c)(11|12|13)-s(22|44)")  # arm letter, seed, step: b11-s44
+ROLE_CODE = {"a": "S0C0", "at": "S0T0", "b": "S2C0", "c": "S2C1"}
+# The only files whose content this tool opens (v3 is blind). Everything else is only tested for existence.
+READABLE = frozenset(["chain.json", "chain-2026-11-21.json", "step4-2026-11-21.jsonl", "submission_manifest.json",
+                      "model_sha256.txt", "manifest.json", "corpus.json", "alpha.json"])
+ITEM_FIELDS = ("fixed_text", "f8", "f16", "e4k", "p4k", "metrics")  # in read_tk56's order
+_extra_readable = set()
+
+
+class Refused(Exception):
+    """An input is unusable, or an identity check or --require-complete failed: exit 1. `lines` say what and where."""
+
+    def __init__(self, lines):
+        lines = [lines] if isinstance(lines, str) else list(lines)
+        Exception.__init__(self, "\n".join(lines))
+        self.lines = lines
+
+
+def read_text(path):
+    """The one place that opens a file. A name outside READABLE (and not a sidecar) is a bug, not an input."""
+    if os.path.basename(path) not in READABLE and not path.endswith(".sha256") and path not in _extra_readable:
+        raise RuntimeError("blind rule: %s may not be opened" % path)
+    try:
+        with io.open(path, encoding="utf-8") as stream:
+            return stream.read()
+    except (IOError, OSError) as exc:
+        raise Refused("%s cannot be read (%s)" % (path, exc.strerror or exc))
+
+
+def read_json(path):
+    try:
+        return json.loads(read_text(path))
+    except ValueError as exc:
+        raise Refused("%s is not valid JSON (%s)" % (path, exc))
+
+
+def try_json(path):
+    """(object, None), or (None, why) for a file that cannot be read or is not JSON."""
+    try:
+        return read_json(path), None
+    except Refused as exc:
+        return None, str(exc)
+
+
+def table_name(kind, code, seed, job):
+    return TABLE_NAME[kind] % (code.lower() if kind in ("F8", "F16") else code, seed, job)
+
+
+def job_id(value, where):
+    text = str(value)
+    if not re.fullmatch(r"[0-9]{1,12}", text):
+        raise Refused("%s: %r is not a job ID" % (where, value))
+    return text
+
+
+# ----- the records ---------------------------------------------------------------------------------------------
+
+Run = collections.namedtuple("Run", "key arm code seed block number train jobs envs")
+Plan = collections.namedtuple("Plan", "runs scoring alpha_job follow_ups")
+
+
+def run_from_row(row, where, train, jobs_by_id):
+    for key in ("number", "block", "arm", "seed", "train") + KINDS:
+        if key not in row:
+            raise Refused("%s: a run row has no %r" % (where, key))
+    code = str(row["arm"])
+    if code not in ARM_OF:
+        raise Refused("%s: run %s has the unknown arm %r" % (where, row["number"], code))
+    block, seed = str(row["block"]), str(row["seed"])
+    if block not in ("1", "2", "3") or seed != str(10 + int(block)):
+        raise Refused("%s: run %s has block %r and seed %r; block b has seed 10 + b" % (where, row["number"], block, seed))
+    jobs = collections.OrderedDict((kind, job_id(row[kind], "%s run %s %s" % (where, row["number"], kind))) for kind in KINDS)
+    envs = dict((kind, jobs_by_id.get(jobs[kind])) for kind in KINDS) if jobs_by_id is not None else {}
+    return Run("%s-b%s" % (ARM_OF[code], block), ARM_OF[code], code, seed, int(block), int(row["number"]), train, jobs, envs)
+
+
+def load_plan(base):
+    paths = dict((name, "%s/%s" % (base, rel)) for name, rel in RECORDS.items())
+    run1, blocks, renumbered = (read_json(paths[name]) for name in ("run1", "blocks", "renumbered"))
+    new_ids = renumbered.get("old_to_new_block_ids")
+    if not isinstance(new_ids, dict):
+        raise Refused("%s has no old_to_new_block_ids" % paths["renumbered"])
+    runs = []
+    first = [row for row in run1.get("table", []) if row.get("number") == 1]
+    if len(first) != 1:
+        raise Refused("%s: the table has %d rows with number 1" % (paths["run1"], len(first)))
+    runs.append(run_from_row(first[0], paths["run1"], job_id(first[0].get("train"), "run 1 train"), None))
+    jobs_by_id = dict((str(job.get("id")), job) for job in blocks.get("jobs", []))
+    for row in blocks.get("table", []):
+        old = str(row.get("train"))
+        if old not in new_ids:
+            raise Refused("%s: block job %s of run %s is not in old_to_new_block_ids of %s" % (
+                paths["blocks"], old, row.get("number"), paths["renumbered"]))
+        runs.append(run_from_row(row, paths["blocks"], job_id(new_ids[old], "new block ID"), jobs_by_id))
+    scoring, problems = {}, []
+    for number, line in enumerate(read_text(paths["scoring"]).splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            raise Refused("%s line %d is not JSON" % (paths["scoring"], number))
+        role = str(row.get("role"))
+        if role.startswith("desc-"):
+            continue
+        name = str((row.get("environment") or {}).get("NAME"))
+        match, from_role = SCORING_NAME.fullmatch(name), SCORING_ROLE.fullmatch(role)
+        if not match:
+            raise Refused("%s line %d: role %r has no scoring NAME (NAME is %r)" % (paths["scoring"], number, role, name))
+        if not from_role or (ROLE_CODE[from_role.group(1)], from_role.group(2), from_role.group(3)) != match.groups():
+            problems.append("(records) | scoring | %s line %d: role %r disagrees with NAME %r" % (
+                os.path.basename(paths["scoring"]), number, role, name))
+            continue
+        job = job_id(row.get("job_id"), "scoring line %d" % number)
+        if match.groups() in scoring:
+            problems.append("(records) | scoring | NAME %s appears twice, as jobs %s and %s" % (name, scoring[match.groups()], job))
+        else:
+            scoring[match.groups()] = job
+    alpha_job = job_id(blocks.get("alpha"), "alpha job")
+    problems += check_records(runs, scoring, alpha_job)
+    if problems:
+        raise Refused(problems)
+    follow_ups = set(job for run in runs for job in run.jobs.values())
+    return Plan(runs, scoring, alpha_job, follow_ups)
+
+
+def check_records(runs, scoring, alpha_job):
+    """Slips in the records themselves: a model missing or twice, a job ID used twice, and (runs 2 to 12) a follow-up
+    job whose env in the chain record belongs to another model. The name of a follow-up folder built from the table
+    row (<model>, <job>) must equal the one built from the job's env (BASELINE_ID, RUN_TAG or CONFIG_ID)."""
+    problems, by_key, owners = [], collections.defaultdict(list), collections.defaultdict(list)
+    for run in runs:
+        by_key[run.key].append(run.number)
+        for kind, job in run.jobs.items():
+            owners[job].append("%s %s" % (run.key, kind))
+    for arm in ARM_CODES:
+        for block in (1, 2, 3):
+            key = "%s-b%d" % (arm, block)
+            if key not in by_key:
+                problems.append("%s | records | no run for this model in the records" % key)
+    for key, numbers in sorted(by_key.items()):
+        if len(numbers) > 1:
+            problems.append("%s | records | appears twice, as runs %s" % (key, " and ".join(str(n) for n in numbers)))
+    for (code, seed, step), job in scoring.items():
+        owners[job].append("scoring v3-%s-s%s-step%s" % (code, seed, step))
+    owners[alpha_job].append("alpha")
+    for job, who in sorted(owners.items()):
+        if len(who) > 1:
+            problems.append("(records) | job IDs | job %s appears twice: %s" % (job, " and ".join(who)))
+    for run in runs:
+        if run.number == 1:
+            continue  # run 1's record has no env values: its follow-ups are checked against their own folders only
+        for kind in KINDS:
+            job = run.jobs[kind]
+            entry = run.envs.get(kind)
+            if entry is None:
+                problems.append("%s | %s | record: job %s is not in the jobs list of the chain record" % (run.key, kind, job))
+                continue
+            env = entry.get("env") if isinstance(entry.get("env"), dict) else {}
+            ident = env.get(ID_KEY[kind])
+            from_table, from_env = table_name(kind, run.code, run.seed, job), ENV_NAME[kind] % (ident, job)
+            for check, got, want in (
+                    ("role", entry.get("role"), kind),
+                    ("env.MODEL_FOLDER", env.get("MODEL_FOLDER"), MODEL_FOLDER % (run.code, run.seed)),
+                    ("env.MODEL_SIDECAR", env.get("MODEL_SIDECAR"), "%s/models/v3-%s-s%s-step44.sha256" % (RECORD_BASE, run.code, run.seed))):
+                if str(got) != str(want):
+                    problems.append("%s | %s | record: job %s has %s %r, expected %r" % (run.key, kind, job, check, got, want))
+            if from_env != from_table:
+                problems.append("%s | %s | record: job %s: the folder name from the table row is %r, but from env.%s it is %r" % (
+                    run.key, kind, job, from_table, ID_KEY[kind], from_env))
+    return problems
+
+
+def load_reruns(path, plan):
+    """{superseded job: its rerun}: both are job IDs, and the superseded one is a follow-up job of the records."""
+    reruns = read_json(path)
+    if not isinstance(reruns, dict):
+        raise Refused("--reruns %s must be a JSON object that maps a superseded job ID to its rerun" % path)
+    for old, new in sorted(reruns.items()):
+        job_id(old, "--reruns key")
+        job_id(new, "--reruns %s" % old)
+        if str(old) == str(new):
+            raise Refused("--reruns %s: a job cannot be its own rerun" % old)
+        if str(old) not in plan.follow_ups:
+            raise Refused("--reruns %s: %s is not a follow-up job in the records" % (path, old))
+    return dict((str(old), str(new)) for old, new in reruns.items())
+
+
+def expected_hash(base, code, seed, step):
+    """The step's weight hash from its sidecar, read as phase2/run_v3_followup.sh reads it: lines "<sha256>  <path>"
+    (the path may start with the binary marker *), exactly one of which names the step's own model.safetensors, as
+    compared after realpath. None if the sidecar does not exist yet; Refused if it is malformed or names the weights
+    any other number of times than once."""
+    path = "%s/models/v3-%s-s%s-step%s.sha256" % (base, code, seed, step)
+    if not os.path.isfile(path):
+        return None
+    want = os.path.realpath("%s/models/v3-%s-s%s-step%s/model.safetensors" % (base, code, seed, step))
+    found = []
+    for number, line in enumerate(read_text(path).splitlines(), 1):
+        if not line.strip():
+            continue
+        words = line.split(None, 1)
+        if len(words) != 2:
+            raise Refused("%s line %d is not '<sha256>  <path>'" % (path, number))
+        if not re.fullmatch(r"[0-9a-f]{64}", words[0]):
+            raise Refused("%s line %d: the digest is not 64 lower-case hex digits" % (path, number))
+        name = words[1][1:] if words[1].startswith("*") else words[1]
+        if os.path.realpath(name) == want:
+            found.append(words[0])
+    if len(found) != 1:
+        raise Refused("%s names %s %d times; it must name it exactly once" % (path, want, len(found)))
+    return found[0]
+
+
+# ----- the checks ----------------------------------------------------------------------------------------------
+
+class Report(object):
+    """What a run found, item by item. failures: identity checks that failed. missing: items that are not done."""
+
+    def __init__(self):
+        self.failures, self.missing, self.n_found = [], [], 0
+        self.headers, self.notes = collections.OrderedDict(), {}
+
+    def header(self, model, text):
+        self.headers[model] = text
+        self.notes[model] = []
+
+    def fail(self, model, item, check):
+        self.failures.append("%s | %s | %s" % (model, item, check))
+
+    def miss(self, model, item, why):
+        self.missing.append("%s | %s | %s" % (model, item, why))
+        self.notes[model].append("   %-16s MISSING %s" % (item, why))
+
+    def found(self, model, item, what, checks):
+        self.n_found += 1
+        self.notes[model].append("   %-16s found   %s; checked: %s" % (item, what, ", ".join(checks)))
+
+    def lines(self):
+        out = []
+        for model, header in self.headers.items():
+            out.append("== %s %s" % (model, header))
+            out.extend(self.notes[model])
+        return out
+
+
+def check_scoring(base, run, step, folder, want_sha, report):
+    """corpus.json's scorer_provenance must name this model, its folder and its weights at this step."""
+    item = "scoring step %s" % step
+    name = "v3-%s-s%s-step%s" % (run.code, run.seed, step)
+    corpus, why = try_json(folder + "/corpus.json")
+    if why:
+        report.fail(run.key, item, why)
+        return None
+    provenance = corpus.get("scorer_provenance") if isinstance(corpus, dict) else None
+    if not isinstance(provenance, dict):
+        report.fail(run.key, item, "corpus.json has no scorer_provenance (%s)" % folder)
+        return None
+    weights = provenance.get("weights_sha256")
+    got = {"scorer": provenance.get("scorer"), "folder": provenance.get("folder"),
+           'weights_sha256["model.safetensors"]': weights.get("model.safetensors") if isinstance(weights, dict) else None}
+    want = {"scorer": name, "folder": "%s/models/%s" % (base, name),
+            'weights_sha256["model.safetensors"]': want_sha}
+    ok = True
+    for key in ("scorer", "folder", 'weights_sha256["model.safetensors"]'):
+        if got[key] != want[key]:
+            report.fail(run.key, item, "corpus.json scorer_provenance.%s is %r, expected %r (%s)" % (
+                key, got[key], want[key], folder))
+            ok = False
+    return ["scorer", "folder", "weights = step-%s sidecar" % step] if ok else None
+
+
+def check_followup(base, run, kind, job, original, folder, want_sha, report):
+    """A follow-up folder must be this model's own job: its submission_manifest.json says so (job ID, role, the model
+    folder and sidecar, and for runs 2 to 12 the ID that the chain record's env gives the job), and its
+    model_sha256.txt starts with the step-44 weight hash. A rerun (job is not the original) also says rerun_of.
+    Returns the names of the checks passed, or None."""
+    manifest, why = try_json(folder + "/submission_manifest.json")
+    problems, passed = [], []
+    if why:
+        problems.append(why)
+    elif not isinstance(manifest, dict) or not isinstance(manifest.get("resolved_submission_environment"), dict):
+        problems.append("submission_manifest.json has no resolved_submission_environment")
+    else:
+        env = manifest["resolved_submission_environment"]
+        wanted = [("job_id", manifest.get("job_id"), job), ("role", manifest.get("role"), kind),
+                  ("MODEL_FOLDER", env.get("MODEL_FOLDER"), MODEL_FOLDER % (run.code, run.seed)),
+                  ("MODEL_SIDECAR", env.get("MODEL_SIDECAR"), "%s/models/v3-%s-s%s-step44.sha256" % (base, run.code, run.seed))]
+        if job != original:
+            wanted.append(("rerun_of", manifest.get("rerun_of"), original))
+        record = (run.envs.get(kind) or {}).get("env")
+        if record is not None:
+            wanted.append((ID_KEY[kind], env.get(ID_KEY[kind]), record.get(ID_KEY[kind])))
+        for check, got, want in wanted:
+            if str(got) == str(want):
+                passed.append(check)
+            else:
+                where = "resolved_submission_environment." + check if check in ("MODEL_FOLDER", "MODEL_SIDECAR", ID_KEY[kind]) else check
+                problems.append("submission_manifest.json %s is %r, expected %r" % (where, got, want))
+    sha, why = None, None
+    try:
+        words = read_text(folder + "/model_sha256.txt").split()
+        sha = words[0] if words else None
+    except Refused as exc:
+        why = str(exc)
+    if sha == want_sha:
+        passed.append("model_sha256.txt = step-44 hash")
+    else:
+        problems.append(why or "model_sha256.txt starts with %r, expected the step-44 weight hash %r" % (sha, want_sha))
+    for problem in problems:
+        report.fail(run.key, kind, "%s (%s)" % (problem, folder))
+    return None if problems else passed
+
+
+def check_training(run, folder, report):
+    """manifest.json of the training folder must be this model's: arm, seed (an integer there, a string in the records),
+    job ID and exit code "0:0"; and resolved_config_norm_sha256 must equal resolved_submission_environment.
+    EXPECT_CONFIG_SHA256 and, where the manifest has a runs list, that list's expected_config_sha256 for this arm and
+    seed. Returns ("ok", checks passed), ("unfinished", None) when there is no exit_code yet, or ("failed", None)."""
+    manifest, why = try_json(folder + "/manifest.json")
+    if why:
+        report.fail(run.key, "training", why)
+        return "failed", None
+    if not isinstance(manifest, dict):
+        report.fail(run.key, "training", "manifest.json is not a JSON object (%s)" % folder)
+        return "failed", None
+    problems, passed = [], []
+    got = manifest.get("resolved_config_norm_sha256")
+    env = manifest.get("resolved_submission_environment")
+    wanted = [("arm", manifest.get("arm"), run.code), ("seed", manifest.get("seed"), run.seed),
+              ("job_id", manifest.get("job_id"), run.train)]
+    if "exit_code" in manifest:
+        wanted.append(("exit_code", manifest.get("exit_code"), "0:0"))
+    for key, have, want in wanted:
+        if str(have) == str(want):
+            passed.append(key)
+        else:
+            problems.append("manifest.json %s is %r, expected %r" % (key, have, want))
+    expect = env.get("EXPECT_CONFIG_SHA256") if isinstance(env, dict) else None
+    if isinstance(got, str) and isinstance(expect, str) and got.lower() == expect.lower():
+        passed.append("config hash = EXPECT_CONFIG_SHA256")
+    else:
+        problems.append("manifest.json resolved_config_norm_sha256 %r differs from resolved_submission_environment."
+                        "EXPECT_CONFIG_SHA256 %r" % (got, expect))
+    if "runs" in manifest:
+        entries = [e for e in manifest["runs"] if isinstance(e, dict) and str(e.get("arm")) == run.code
+                   and str(e.get("seed")) == run.seed] if isinstance(manifest["runs"], list) else []
+        if len(entries) != 1:
+            problems.append("manifest.json runs has %d entries for arm %s and seed %s, expected 1" % (len(entries), run.code, run.seed))
+        elif str(entries[0].get("expected_config_sha256")).lower() == str(got).lower():
+            passed.append("runs entry")
+        else:
+            problems.append("manifest.json resolved_config_norm_sha256 %r differs from its runs entry's "
+                            "expected_config_sha256 %r" % (got, entries[0].get("expected_config_sha256")))
+    for problem in problems:
+        report.fail(run.key, "training", "%s (%s)" % (problem, folder))
+    if problems:
+        return "failed", None
+    return ("ok", passed) if "exit_code" in manifest else ("unfinished", None)
+
+
+# ----- the build -----------------------------------------------------------------------------------------------
+
+def build_model(base, run, plan, reruns, report):
+    """The manifest entry of one model: only the items that are done and passed their checks (None if no item is)."""
+    results = base + "/results"
+    report.header(run.key, "(%s, seed %s, block %d)" % (run.code, run.seed, run.block))
+    hashes = {}
+    for step in STEPS:
+        try:
+            hashes[step] = expected_hash(base, run.code, run.seed, step)
+        except Refused as exc:
+            report.fail(run.key, "sidecar step %s" % step, str(exc))
+            hashes[step] = None
+    found = {}
+
+    def needs_sidecar(item, step):
+        report.miss(run.key, item, "no step-%s sidecar to check it against (%s/models/v3-%s-s%s-step%s.sha256)" % (
+            step, base, run.code, run.seed, step))
+
+    folder = "%s/run-arm-%s-s%s-b8192-v3-%s" % (results, run.code, run.seed, run.train)
+    if not os.path.isfile(folder + "/manifest.json"):
+        report.miss(run.key, "training", "no manifest.json (%s)" % folder)
+    else:
+        state, passed = check_training(run, folder, report)
+        if state == "unfinished":
+            report.miss(run.key, "training", "manifest.json has no exit_code: the run has not finished (%s)" % folder)
+        elif state == "ok":
+            metrics = "%s/metrics-%s.jsonl" % (folder, run.train)
+            if os.path.isfile(metrics):
+                found["metrics"] = metrics
+                report.found(run.key, "training", os.path.basename(folder), passed)
+            else:
+                report.miss(run.key, "training", "no metrics-%s.jsonl (%s)" % (run.train, folder))
+    for kind in KINDS:
+        original = run.jobs[kind]
+        job = reruns.get(original, original)
+        folder = "%s/%s" % (results, table_name(kind, run.code, run.seed, job))
+        absent = [f for f in ("end_time.txt", "model_sha256.txt", RESULT_FILES[kind]) if not os.path.isfile("%s/%s" % (folder, f))]
+        if not os.path.isdir(folder):
+            report.miss(run.key, kind, "folder does not exist (%s)" % folder)
+        elif absent:
+            report.miss(run.key, kind, "no %s (%s)" % (", no ".join(absent), folder))
+        elif hashes["44"] is None:
+            needs_sidecar(kind, "44")
+        else:
+            passed = check_followup(base, run, kind, job, original, folder, hashes["44"], report)
+            if passed is not None:
+                found[kind.lower()] = folder
+                report.found(run.key, kind, os.path.basename(folder) + (" (rerun of %s)" % original if job != original else ""), passed)
+    fixed = collections.OrderedDict()
+    for step in STEPS:
+        name = "v3-%s-s%s-step%s" % (run.code, run.seed, step)
+        job = plan.scoring.get((run.code, run.seed, step))
+        folder = "%s/tk57-%s-%s" % (results, name, job)
+        item = "scoring step %s" % step
+        if job is None:
+            report.miss(run.key, item, "no scoring job for this model and step in the scoring record (%s)" % RECORDS["scoring"])
+        elif not os.path.isfile(folder + "/corpus.json"):
+            report.miss(run.key, item, "no corpus.json (%s)" % folder)
+        elif hashes[step] is None:
+            needs_sidecar(item, step)
+        else:
+            passed = check_scoring(base, run, step, folder, hashes[step], report)
+            if passed is not None:
+                fixed[step] = folder
+                report.found(run.key, item, os.path.basename(folder), passed)
+    if fixed:
+        found["fixed_text"] = fixed
+    if not found:
+        return None
+    entry = collections.OrderedDict([("arm", run.arm), ("block", run.block), ("alpha_key", "%s_s%s" % (run.code, run.seed))])
+    for field in ITEM_FIELDS:
+        if field in found:
+            entry[field] = found[field]
+    entry["expect_model"] = MODEL_FOLDER % (run.code, run.seed)
+    if hashes["44"] is not None:
+        entry["expect_sha"] = hashes["44"]
+    return entry
+
+
+def build_alpha(base, plan, report):
+    """The alpha folder's alpha.json, if it is there and has every model's key (only its keys are read)."""
+    path = "%s/results/tk56-alpha-%s/alpha.json" % (base, plan.alpha_job)
+    report.header("alpha", "(alpha.json of job %s; only its keys are read)" % plan.alpha_job)
+    if not os.path.isfile(path):
+        report.miss("alpha", "alpha", "no alpha.json (%s)" % path)
+        return None
+    data, why = try_json(path)
+    models = data.get("models") if isinstance(data, dict) else None
+    if why or not isinstance(models, dict):
+        report.fail("alpha", "alpha", why or "alpha.json has no models object (%s)" % path)
+        return None
+    absent = ["%s_s%s" % (run.code, run.seed) for run in plan.runs if "%s_s%s" % (run.code, run.seed) not in models]
+    if absent:
+        report.miss("alpha", "alpha", "alpha.json lacks the key(s) %s (%s)" % (", ".join(sorted(absent)), path))
+        return None
+    report.found("alpha", "alpha", "alpha.json", ["every model's key is present"])
+    return path
+
+
+def build(base, reruns_path, require_complete=False):
+    """(manifest, report), or Refused with every failed check (and, with require_complete, every missing item)."""
+    base = base.rstrip("/")
+    plan = load_plan(base)
+    reruns = load_reruns(reruns_path, plan)
+    report = Report()
+    models = collections.OrderedDict()
+    for run in sorted(plan.runs, key=lambda r: (r.block, list(ARM_CODES).index(r.arm))):
+        entry = build_model(base, run, plan, reruns, report)
+        if entry is not None:
+            models[run.key] = entry
+    manifest = collections.OrderedDict()
+    alpha = build_alpha(base, plan, report)
+    if alpha is not None:
+        manifest["alpha_json"] = alpha
+    manifest["models"] = models
+    lines = list(report.failures)
+    if require_complete:
+        lines += ["MISSING (--require-complete) %s" % line for line in report.missing]
+    if lines:
+        raise Refused(lines)
+    return manifest, report
+
+
+def write_manifest(path, manifest):
+    """Written in full to a temporary file next to PATH, then moved into place: no half-written manifest."""
+    part = path + ".part"
+    try:
+        with open(part, "x") as stream:
+            json.dump(manifest, stream, indent=2)
+            stream.write("\n")
+        os.rename(part, path)
+    finally:
+        if os.path.exists(part):
+            os.remove(part)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Writes the manifest that notes/readings_v2/read_tk56.py reads, from the "
+                                 "TK-56/57 records, checking that every folder belongs to its model. See the docstring.")
+    ap.add_argument("--base", help="the cluster tree, /home/USER/mismatch-lab")
+    ap.add_argument("--reruns", help='JSON: {"<superseded job ID>": "<its rerun>"}, or {}')
+    ap.add_argument("--out", help="the manifest to write; it must not exist yet")
+    ap.add_argument("--require-complete", action="store_true", help="turn every missing item into an error")
+    ap.add_argument("--self-test", nargs="?", const="", metavar="DIR",
+                    help="offline: a fake base built in DIR (a temporary folder if none) from the real records")
+    args = ap.parse_args(argv)
+    if args.self_test is not None:
+        return self_test(args.self_test or None)
+    for option in ("base", "reruns", "out"):
+        if not getattr(args, option):
+            ap.error("--%s is required" % option)
+    if os.path.lexists(args.out):
+        ap.error("--out %s exists; results are append-only, so give a new name" % args.out)
+    if not os.path.isdir(os.path.dirname(os.path.abspath(args.out))):
+        ap.error("--out %s: its folder does not exist" % args.out)
+    _extra_readable.add(args.reruns)
+    try:
+        manifest, report = build(args.base, args.reruns, args.require_complete)
+    except Refused as exc:
+        for line in exc.lines:
+            print("REFUSED %s" % line, file=sys.stderr)
+        print("no manifest written", file=sys.stderr)
+        return 1
+    write_manifest(args.out, manifest)
+    print("\n".join(report.lines()))
+    total = report.n_found + len(report.missing)
+    print("summary: %d of %d items found, %d missing; %d models in the manifest" % (
+        report.n_found, total, len(report.missing), len(manifest["models"])))
+    if report.missing:
+        print("PARTIAL: the manifest lacks the %d item(s) marked MISSING above; the confirmatory reading needs "
+              "--require-complete" % len(report.missing))
+    print("manifest: %s" % args.out)
+    return 0
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# The self-test: a fake cluster tree built from the REAL records (tests/fixtures/tk56_records/, copied unchanged)
+# plus fake folders, sidecars and digests. The expectations below are written out separately from the records and
+# checked against the decision log (for example B11's E4k is 3691649 and its step-44 scoring job 3743879), so the
+# fake tree and the expected manifest do not come from the code under test.
+# ----------------------------------------------------------------------------------------------------------------
+
+FAKE_FIXTURES = os.path.join(ROOT, "tests", "fixtures", "tk56_records")
+Model = collections.namedtuple("Model", "key arm code seed block train e4k p4k f8 f16 s44 s22")
+# key, code, seed, block, training job, E4k, P4k, F8, F16, step-44 scoring job, step-22 scoring job
+_TABLE = [
+    ("C-b1", "S2C1", 11, 1, "3690747", "3690749", "3690750", "3690751", "3690752", "3743852", "3743876"),
+    ("B-b1", "S2C0", 11, 1, "3743529", "3691649", "3691650", "3691651", "3691652", "3743879", "3743882"),
+    ("A-b1", "S0C0", 11, 1, "3743529", "3691654", "3691655", "3691656", "3691657", "3743880", "3743883"),
+    ("AT-b1", "S0T0", 11, 1, "3743529", "3691659", "3691660", "3691661", "3691662", "3743881", "3743884"),
+    ("C-b2", "S2C1", 12, 2, "3743530", "3691664", "3691665", "3691666", "3691667", "3743885", "3743886"),
+    ("A-b2", "S0C0", 12, 2, "3743530", "3691669", "3691670", "3691671", "3691672", "3743887", "3743888"),
+    ("B-b2", "S2C0", 12, 2, "3743530", "3691674", "3691675", "3691676", "3691677", "3743889", "3743890"),
+    ("AT-b2", "S0T0", 12, 2, "3743530", "3691679", "3691680", "3691681", "3691682", "3743891", "3743892"),
+    ("AT-b3", "S0T0", 13, 3, "3743531", "3691684", "3691685", "3691686", "3691687", "3743893", "3743894"),
+    ("B-b3", "S2C0", 13, 3, "3743531", "3691689", "3691690", "3691691", "3691692", "3743895", "3743896"),
+    ("A-b3", "S0C0", 13, 3, "3743531", "3691694", "3691695", "3691696", "3691697", "3743897", "3743898"),
+    ("C-b3", "S2C1", 13, 3, "3743531", "3691699", "3691700", "3691701", "3691702", "3743899", "3743900"),
+]
+ORACLE = [Model(key, key.split("-")[0], code, str(seed), block, *jobs) for
+          (key, code, seed, block, *jobs) in _TABLE]
+FAKE_ALPHA_JOB = "3691704"
+FAKE_RERUNS = {"3690750": "3743903"}  # run 1's P4k failed (a staging check) and was rerun
+FAKE_CKPT = "/disk/scratch/USER/mismatch-lab/ckpt/%s-s%s-b8192-v3/global_step_44/actor/huggingface"
+CANARY = "CANARY-V3-RESULT-0.31337"  # inside every file the tool must never open: it may not appear in any output
+FAKE_SIDECAR_FILES = ["chat_template.jinja", "config.json", "generation_config.json", "model.safetensors",
+                 "tokenizer.json", "tokenizer_config.json"]
+
+
+def _sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def weight_hash(m, step):
+    return _sha("weights|%s|%s|%s" % (m.code, m.seed, step))
+
+
+def config_hash(m):
+    return _sha("config|%s|%s" % (m.code, m.seed))
+
+
+def write(path, text=""):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as stream:
+        stream.write(text)
+
+
+def write_json(path, obj):
+    write(path, json.dumps(obj, indent=1) + "\n")
+
+
+def away(path):
+    """Moves a fake file or folder out of the way (the repo never deletes; the tool never looks for *.moved)."""
+    os.rename(path, path + ".moved")
+
+
+def edit_json(path, change):
+    with open(path) as stream:
+        obj = json.load(stream)
+    change(obj)
+    write_json(path, obj)
+
+
+class Fake(object):
+    """Paths in a fake base, built the way the issue describes them, not by the code under test."""
+
+    def __init__(self, base):
+        self.base = base
+        self.R = base + "/results"
+
+    def sidecar(self, m, step):
+        return "%s/models/v3-%s-s%s-step%s.sha256" % (self.base, m.code, m.seed, step)
+
+    def train(self, m):
+        return "%s/run-arm-%s-s%s-b8192-v3-%s" % (self.R, m.code, m.seed, m.train)
+
+    def followup(self, m, kind, job=None):
+        job = job or getattr(m, kind.lower())
+        return {
+            "E4k": "%s/baseline-v3-%s-s%s-math5000-%s",
+            "P4k": "%s/pass-rate-p-v3-%s-s%s-%s",
+            "F8": "%s/phase1/p1v3-%s-s%s-int8kv-%s",
+            "F16": "%s/phase1/p1v3-%s-s%s-bf16-triton-%s",
+        }[kind] % (self.R, m.code.lower() if kind in ("F8", "F16") else m.code, m.seed, job)
+
+    def scoring(self, m, step):
+        return "%s/tk57-v3-%s-s%s-step%s-%s" % (self.R, m.code, m.seed, step, getattr(m, "s" + step))
+
+    def alpha(self):
+        return "%s/tk56-alpha-%s/alpha.json" % (self.R, FAKE_ALPHA_JOB)
+
+
+FAKE_RESULT = {"E4k": "scores.tsv", "P4k": "summary.json", "F8": "analysis/summary.json",
+               "F16": "analysis/summary.json"}
+FAKE_ENV_ID = {"E4k": ("BASELINE_ID", "v3-%s-s%s-math5000"), "P4k": ("RUN_TAG", "p-v3-%s-s%s"),
+          "F8": ("CONFIG_ID", "p1v3-%s-s%s-int8kv"), "F16": ("CONFIG_ID", "p1v3-%s-s%s-bf16-triton")}
+
+
+def make_followup(fake, m, kind, job=None, rerun_of=None, done=True):
+    job = job or getattr(m, kind.lower())
+    folder = fake.followup(m, kind, job)
+    env = {"ROLE": kind, "MODEL_FOLDER": FAKE_CKPT % (m.code, m.seed), "MODEL_SIDECAR": fake.sidecar(m, 44)}
+    name, template = FAKE_ENV_ID[kind]
+    env[name] = template % ((m.code.lower() if kind in ("F8", "F16") else m.code), m.seed)
+    manifest = {"job_id": job, "role": kind, "resolved_submission_environment": env}
+    if rerun_of:
+        manifest["rerun_of"] = rerun_of
+    write_json(folder + "/submission_manifest.json", manifest)
+    if done:
+        write(folder + "/end_time.txt", CANARY + "\n")
+        write(folder + "/model_sha256.txt", "%s  %s\n" % (weight_hash(m, 44), FAKE_CKPT % (m.code, m.seed) + "/model.safetensors"))
+        write(folder + "/" + FAKE_RESULT[kind], CANARY + "\n")
+
+
+def make_base(base, tweak=None):
+    """The whole fake tree, complete. `tweak(fake)` may then change one thing."""
+    fake = Fake(base)
+    shutil.copytree(os.path.join(FAKE_FIXTURES, "code"), base + "/code")
+    blocks = collections.OrderedDict()
+    for m in ORACLE:
+        if m.key != "C-b1":
+            blocks.setdefault(m.train, []).append(m)
+    for m in ORACLE:
+        for step in (22, 44):
+            digest = {f: _sha("%s|%s|%s|%s" % (m.key, step, f, "x")) for f in FAKE_SIDECAR_FILES}
+            digest["model.safetensors"] = weight_hash(m, step)
+            folder = "%s/models/v3-%s-s%s-step%s" % (base, m.code, m.seed, step)
+            write(fake.sidecar(m, step), "".join("%s  %s/%s\n" % (digest[f], folder, f) for f in FAKE_SIDECAR_FILES))
+        manifest = {"arm": m.code, "seed": int(m.seed), "job_id": m.train, "exit_code": "0:0",
+                    "job_state": "COMPLETED", "resolved_config_norm_sha256": config_hash(m),
+                    "resolved_submission_environment": {"EXPECT_CONFIG_SHA256": config_hash(m), "ARM": m.code}}
+        if m.key != "C-b1":
+            manifest["runs"] = [{"arm": r.code, "seed": int(r.seed), "expected_config_sha256": config_hash(r)}
+                                for r in blocks[m.train]]
+        write_json(fake.train(m) + "/manifest.json", manifest)
+        write(fake.train(m) + "/metrics-%s.jsonl" % m.train, CANARY + "\n")
+        for kind in ("E4k", "P4k", "F8", "F16"):
+            if m.key == "C-b1" and kind == "P4k":
+                make_followup(fake, m, kind, job="3690750", done=False)  # the failed original: manifest only
+                make_followup(fake, m, kind, job=FAKE_RERUNS["3690750"], rerun_of="3690750")
+            else:
+                make_followup(fake, m, kind)
+        for step in ("44", "22"):
+            name = "v3-%s-s%s-step%s" % (m.code, m.seed, step)
+            write_json(fake.scoring(m, step) + "/corpus.json", {
+                "completed": True, "smoke": False,
+                "scorer_provenance": {"scorer": name, "folder": "%s/models/%s" % (base, name),
+                                      "weights_sha256": {"model.safetensors": weight_hash(m, int(step))}}})
+            write(fake.scoring(m, step) + "/int8/untrained_int8/per_prompt.json", CANARY + "\n")
+    write_json(fake.alpha(), {"models": dict([("untrained", {"alpha": CANARY})] + [
+        ("%s_s%s" % (m.code, m.seed), {"alpha": CANARY}) for m in ORACLE])})
+    write_json(base + "/reruns.json", FAKE_RERUNS)
+    if tweak:
+        tweak(fake)
+    return fake
+
+
+def expected_manifest(fake):
+    models = collections.OrderedDict()
+    for m in ORACLE:
+        p4k_job = FAKE_RERUNS.get(m.p4k, m.p4k)
+        models[m.key] = {
+            "arm": m.arm, "block": m.block, "alpha_key": "%s_s%s" % (m.code, m.seed),
+            "fixed_text": {"44": fake.scoring(m, "44"), "22": fake.scoring(m, "22")},
+            "f8": fake.followup(m, "F8"), "f16": fake.followup(m, "F16"), "e4k": fake.followup(m, "E4k"),
+            "p4k": fake.followup(m, "P4k", p4k_job),
+            "metrics": "%s/metrics-%s.jsonl" % (fake.train(m), m.train),
+            "expect_model": FAKE_CKPT % (m.code, m.seed), "expect_sha": weight_hash(m, 44)}
+    return {"alpha_json": fake.alpha(), "models": models}
+
+
+OPENED = []  # the files the tool opened for reading in the last run_tool call
+LEAKS = []   # runs whose output or manifest carried the canary
+
+
+@contextlib.contextmanager
+def watching_opens():
+    """Records every path opened for reading (io.open and builtins.open) while the tool runs in this process."""
+    real_io_open, real_open = io.open, builtins.open
+
+    def watch(real):
+        def opener(file, mode="r", *args, **kwargs):
+            if isinstance(file, str) and not any(c in mode for c in "wax+"):
+                OPENED.append(file)
+            return real(file, mode, *args, **kwargs)
+        return opener
+    io.open, builtins.open = watch(real_io_open), watch(real_open)
+    try:
+        yield
+    finally:
+        io.open, builtins.open = real_io_open, real_open
+
+
+def run_tool(fake, *extra, out="manifest.json", reruns="reruns.json"):
+    """main() in this process: (exit status, stdout, stderr, manifest or None)."""
+    out_path = os.path.join(fake.base, out)
+    argv = ["--base", fake.base, "--reruns", os.path.join(fake.base, reruns), "--out", out_path] + list(extra)
+    stdout, stderr, status = io.StringIO(), io.StringIO(), 0
+    del OPENED[:]
+    with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr), watching_opens():
+        try:
+            status = main(argv)
+        except SystemExit as exc:
+            status = exc.code
+    manifest, text = None, ""
+    if os.path.exists(out_path):
+        with open(out_path) as stream:
+            text = stream.read()
+        try:
+            manifest = json.loads(text)
+        except ValueError:
+            manifest = None  # a file that was already there, not ours
+    if CANARY in stdout.getvalue() + stderr.getvalue() + text:
+        LEAKS.append(" ".join(argv[-2:]))
+    return status, stdout.getvalue(), stderr.getvalue(), manifest
+
+
+def self_test(directory=None):
+    failures = []
+    cases = [0]
+
+    def expect(case, condition, detail=""):
+        cases[0] += 1
+        if not condition:
+            failures.append("%s: %s" % (case, detail))
+
+    stack = contextlib.ExitStack()
+    work = directory or stack.enter_context(tempfile.TemporaryDirectory(prefix="build_tk56_manifest-"))
+    n = [0]
+
+    def fresh(tweak=None):
+        n[0] += 1
+        return make_base(os.path.join(work, "case%02d" % n[0], "base"), tweak)
+
+    try:
+        # 1. A complete fake base gives a manifest with 12 keys, the exact paths, alpha keys and expect_* values.
+        fake = fresh()
+        status, out, err, manifest = run_tool(fake)
+        expect("complete base", status == 0, "exit %s\n%s%s" % (status, out, err))
+        want = expected_manifest(fake)
+        expect("complete base: 12 keys", manifest is not None and len(manifest["models"]) == 12,
+               "keys: %s" % (sorted(manifest["models"]) if manifest else None))
+        if manifest is not None:
+            expect("complete base: manifest equals the expected one", manifest == want,
+                   "differs at: %s" % [k for k in want["models"] if manifest["models"].get(k) != want["models"][k]]
+                   or "alpha_json")
+            print("self-test complete base: 12 models, alpha %s" % os.path.basename(os.path.dirname(manifest["alpha_json"])))
+
+        # 1b. Blind (v3 is not read before its confirmatory reading): of the files in a fake base, the tool opens only the
+        # ones the issue names; it never opens scores.tsv, per_prompt.json, a summary, a metrics file or end_time.txt;
+        # it opens alpha.json once (for its keys), and no value from any of them reaches its output.
+        names = sorted(set(os.path.basename(p) for p in OPENED))
+        allowed = set(["chain.json", "chain-2026-11-21.json", "step4-2026-11-21.jsonl", "submission_manifest.json",
+                       "model_sha256.txt", "manifest.json", "corpus.json", "alpha.json", "reruns.json"])
+        stray = [n for n in names if n not in allowed and not n.endswith(".sha256")]
+        expect("blind: only the named files are opened", not stray and "alpha.json" in names, "opened: %s" % names)
+        expect("blind: alpha.json is opened once", [os.path.basename(p) for p in OPENED].count("alpha.json") == 1,
+               "opened: %s" % [os.path.basename(p) for p in OPENED])
+        expect("blind: no v3 value in the output or the manifest", not LEAKS, "canary in: %s" % LEAKS)
+        guard = []
+        for name in ("scores.tsv", "per_prompt.json", "summary.json", "per_prompt.jsonl", "metrics-3743529.jsonl",
+                     "end_time.txt", "train.log", "predictions.json"):
+            target = os.path.join(work, "case01", "base", name)
+            write(target, CANARY + "\n")
+            try:
+                read_text(target)
+            except RuntimeError as exc:
+                if "blind" not in str(exc):
+                    guard.append("%s: %s" % (name, exc))
+            else:
+                guard.append("%s: opened" % name)
+        expect("blind: the guard refuses every file that holds results", not guard, "; ".join(guard))
+
+        # 1c. The records themselves, read here without the tool (our cross-check, runs 2 to 12): the folder name
+        # built from a table row equals the one built from the job's env, and the env names the model's own
+        # checkpoint folder and sidecar. If this fails, the expectations above are wrong, not the tool.
+        with open(os.path.join(FAKE_FIXTURES, "code", "tk56", "block-submissions-2026-10-29", "chain.json")) as stream:
+            jobs_of_record = dict((job["id"], job) for job in json.load(stream)["jobs"])
+        env_name = {"E4k": ("BASELINE_ID", "baseline-%s-%s"), "P4k": ("RUN_TAG", "pass-rate-%s-%s"),
+                    "F8": ("CONFIG_ID", "phase1/%s-%s"), "F16": ("CONFIG_ID", "phase1/%s-%s")}
+        wrong = []
+        for m in ORACLE:
+            if m.key == "C-b1":
+                continue  # run 1's record has no env values
+            for kind in ("E4k", "P4k", "F8", "F16"):
+                job = getattr(m, kind.lower())
+                entry = jobs_of_record[job]
+                id_key, template = env_name[kind]
+                from_table = Fake("/b").followup(m, kind)[len("/b/results/"):]
+                if template % (entry["env"][id_key], job) != from_table:
+                    wrong.append("%s %s: name from env %s, from the table row %s" % (
+                        m.key, kind, template % (entry["env"][id_key], job), from_table))
+                if entry["role"] != kind or entry["env"]["MODEL_FOLDER"] != FAKE_CKPT % (m.code, m.seed) or entry[
+                        "env"]["MODEL_SIDECAR"] != "/home/USER/mismatch-lab/models/v3-%s-s%s-step44.sha256" % (m.code, m.seed):
+                    wrong.append("%s %s: role, MODEL_FOLDER or MODEL_SIDECAR of the record" % (m.key, kind))
+        expect("real records: the name from the table row equals the one from env, for 44 jobs", not wrong, "; ".join(wrong))
+
+        def refused(case, tweak, *needles):
+            """The tool must exit 1, write no manifest and name the model, the item and the check."""
+            fake = fresh(tweak)
+            status, out, err, manifest = run_tool(fake)
+            missing = [n for n in needles if n not in err]
+            expect(case, status == 1 and manifest is None and not missing,
+                   "exit %s, manifest written: %s, not named: %s\n%s%s" % (status, manifest is not None, missing, out, err))
+            if status == 1 and not missing:
+                print("self-test %s: refused: %s" % (case, err.strip().splitlines()[0].replace(work, "<tmp>")[:210]))
+
+        by_key = dict((m.key, m) for m in ORACLE)
+        b1, a1, at2 = by_key["B-b1"], by_key["A-b1"], by_key["AT-b2"]
+
+        # 2. A scoring folder whose corpus.json names another model is refused: the slip that read_tk56's gate cannot
+        # see (B-b1's step 44 pointing at A-b1's folder would pass it and change the primary contrast).
+        def provenance(m, step, **changes):
+            def tweak(fake):
+                edit_json(fake.scoring(m, step) + "/corpus.json",
+                          lambda corpus: corpus["scorer_provenance"].update(changes))
+            return tweak
+        other = "v3-S0C0-s11-step44"
+        refused("scoring folder of another model (scorer, folder and weights)", lambda fake: provenance(
+            b1, "44", scorer=other, folder="%s/models/%s" % (fake.base, other),
+            weights_sha256={"model.safetensors": weight_hash(a1, 44)})(fake), "B-b1", "scoring step 44",
+            "scorer_provenance.scorer")
+        refused("scoring folder with another model's folder", lambda fake: provenance(
+            b1, "44", folder="%s/models/%s" % (fake.base, other))(fake), "B-b1", "scoring step 44", "scorer_provenance.folder")
+        refused("scoring folder with another model's weights", provenance(
+            b1, "44", weights_sha256={"model.safetensors": weight_hash(a1, 44)}), "B-b1", "scoring step 44",
+            "weights_sha256")
+        refused("step-22 scoring folder carrying the step-44 weights", provenance(
+            at2, "22", weights_sha256={"model.safetensors": weight_hash(at2, 44)}), "AT-b2", "scoring step 22",
+            "weights_sha256")
+
+        # 3. A follow-up folder must be this model's job: model_sha256.txt, job_id, role, the model folder and its
+        # sidecar, and (runs 2 to 12) the ID that the chain record's env gives it.
+        def manifest_edit(m, kind, change, job=None):
+            return lambda fake: edit_json(fake.followup(m, kind, job) + "/submission_manifest.json", change)
+
+        def env_edit(m, kind, job=None, **changes):
+            return manifest_edit(m, kind, lambda manifest: manifest["resolved_submission_environment"].update(changes),
+                                 job)
+
+        b2, a3, c1 = by_key["B-b2"], by_key["A-b3"], by_key["C-b1"]
+        refused("F8 whose model_sha256.txt is another model's", lambda fake: write(
+            fake.followup(at2, "F8") + "/model_sha256.txt", "%s  /x/model.safetensors\n" % weight_hash(b2, 44)),
+            "AT-b2", "F8", "model_sha256.txt")
+        refused("E4k whose model_sha256.txt is the step-22 hash", lambda fake: write(
+            fake.followup(b1, "E4k") + "/model_sha256.txt", "%s  /x/model.safetensors\n" % weight_hash(b1, 22)),
+            "B-b1", "E4k", "model_sha256.txt")
+        refused("P4k that ran on another model's checkpoint", env_edit(
+            b1, "P4k", MODEL_FOLDER=FAKE_CKPT % (a1.code, a1.seed)), "B-b1", "P4k", "MODEL_FOLDER")
+        refused("F16 that took another model's sidecar", lambda fake: env_edit(
+            a3, "F16", MODEL_SIDECAR=fake.sidecar(b1, 44))(fake), "A-b3", "F16", "MODEL_SIDECAR")
+        refused("run 1's rerun that ran on another model's checkpoint", env_edit(
+            c1, "P4k", job=FAKE_RERUNS["3690750"], MODEL_FOLDER=FAKE_CKPT % (b1.code, b1.seed)),
+            "C-b1", "P4k", "MODEL_FOLDER")
+        refused("E4k with another job's ID", manifest_edit(b2, "E4k", lambda mf: mf.update(job_id=b2.p4k)),
+                "B-b2", "E4k", "job_id")
+        refused("E4k whose role is P4k", manifest_edit(b2, "E4k", lambda mf: mf.update(role="P4k")),
+                "B-b2", "E4k", "role")
+        refused("F16 with the F8 config ID (record env says bf16-triton)", env_edit(
+            a3, "F16", CONFIG_ID="p1v3-s0c0-s13-int8kv"), "A-b3", "F16", "CONFIG_ID")
+        refused("P4k with another model's run tag", env_edit(b1, "P4k", RUN_TAG="p-v3-S0C0-s11"),
+                "B-b1", "P4k", "RUN_TAG")
+        refused("E4k with another model's baseline ID", env_edit(b1, "E4k", BASELINE_ID="v3-S0C0-s11-math5000"),
+                "B-b1", "E4k", "BASELINE_ID")
+
+        # 4. A rerun is used when its manifest's rerun_of is the superseded job (case 1 does that: the failed original
+        # holds only submission_manifest.json), and refused when it is not.
+        rerun = FAKE_RERUNS["3690750"]
+        refused("rerun of another job", manifest_edit(c1, "P4k", lambda mf: mf.update(rerun_of=c1.e4k), rerun),
+                "C-b1", "P4k", "rerun_of")
+        refused("rerun without rerun_of", manifest_edit(c1, "P4k", lambda mf: mf.pop("rerun_of"), rerun),
+                "C-b1", "P4k", "rerun_of")
+
+        def reruns_file(mapping):
+            return lambda fake: write_json(fake.base + "/reruns.json", mapping)
+        refused("--reruns names a job that is no follow-up of the records", reruns_file({"3690750": rerun, "1234567": "7654321"}),
+                "--reruns", "1234567")
+        refused("--reruns maps a job to itself", reruns_file({"3690750": "3690750"}), "--reruns", "3690750")
+
+        # 6. A training folder must be this model's: manifest.json's arm, seed and job ID, exit code "0:0", and its
+        # config hash equal to EXPECT_CONFIG_SHA256 and (runs 2 to 12) to its entry in the manifest's runs list.
+        def train_edit(m, change):
+            return lambda fake: edit_json(fake.train(m) + "/manifest.json", change)
+
+        bad = "0" * 64
+        refused("run 1's config hash differs from EXPECT_CONFIG_SHA256", train_edit(
+            c1, lambda mf: mf.update(resolved_config_norm_sha256=bad)), "C-b1", "training", "EXPECT_CONFIG_SHA256")
+        refused("AT-b2's config hash differs from EXPECT_CONFIG_SHA256", train_edit(
+            at2, lambda mf: mf.update(resolved_config_norm_sha256=bad)), "AT-b2", "training", "EXPECT_CONFIG_SHA256")
+
+        def other_expected(mf):  # EXPECT_CONFIG_SHA256 agrees with the hash, but the runs entry does not
+            mf["resolved_config_norm_sha256"] = bad
+            mf["resolved_submission_environment"]["EXPECT_CONFIG_SHA256"] = bad
+        refused("config hash differs from its runs entry", train_edit(b2, other_expected), "B-b2", "training", "runs")
+
+        def swapped_runs(mf):  # the entry of this arm and seed carries another run's expected hash
+            for entry in mf["runs"]:
+                if entry["arm"] == b2.code and str(entry["seed"]) == b2.seed:
+                    entry["expected_config_sha256"] = config_hash(a1)
+        refused("runs entry with another run's expected hash", train_edit(b2, swapped_runs), "B-b2", "training", "runs")
+        refused("runs list without this arm and seed", train_edit(b2, lambda mf: mf.update(runs=[
+            e for e in mf["runs"] if e["arm"] != b2.code])), "B-b2", "training", "runs")
+        refused("manifest of another arm", train_edit(a3, lambda mf: mf.update(arm="S2C0")), "A-b3", "training", "arm")
+        refused("manifest of another seed", train_edit(a3, lambda mf: mf.update(seed=12)), "A-b3", "training", "seed")
+        refused("manifest of another job", train_edit(a3, lambda mf: mf.update(job_id=b2.train)), "A-b3", "training", "job_id")
+        refused("training that exited non-zero", train_edit(at2, lambda mf: mf.update(exit_code="1:0")), "AT-b2",
+                "training", "exit_code")
+
+        # 5. Items that are not done are left out of the manifest and listed as missing; --require-complete turns
+        # any missing item into an error. A follow-up is done with end_time.txt, model_sha256.txt and its result
+        # file (existence only: the tool never opens scores.tsv or the summaries); a scoring job with corpus.json;
+        # the alpha with alpha.json holding every model's key; a training run with an exit code and its metrics file.
+        def group(out, key):
+            """The report lines of one model: from its '== key' header to the next header."""
+            lines, on = [], False
+            for line in out.splitlines():
+                if line.startswith("== "):
+                    on = line.startswith("== %s " % key)
+                elif on:
+                    lines.append(line)
+            return "\n".join(lines)
+
+        def gone(path):
+            return lambda fake: away(path(fake))
+
+        def incomplete(case, tweak, key, item, field, *words):
+            fake = fresh(tweak)
+            status, out, err, manifest = run_tool(fake)
+            entry = (manifest or {"models": {}})["models"].get(key, {})
+            shown = group(out, key)
+            lines = [l for l in shown.splitlines() if "MISSING" in l and item in l and all(w in l for w in words)]
+            node = entry
+            for part in field.split("."):
+                node = node.get(part) if isinstance(node, dict) else None
+            left_out = (node is None) if field != "alpha_json" else (manifest is not None and "alpha_json" not in manifest)
+            expect(case, status == 0 and left_out and len(lines) == 1,
+                   "exit %s, left out of the manifest: %s, MISSING lines: %s\n%s%s" % (status, left_out, lines, out, err))
+            strict, sout, serr, smanifest = run_tool(fake, "--require-complete", out="strict.json")
+            expect(case + ", --require-complete", strict == 1 and smanifest is None and key in serr and item in serr,
+                   "exit %s, manifest written: %s\n%s%s" % (strict, smanifest is not None, sout, serr))
+            if len(lines) == 1:
+                print("self-test %s: left out; %s" % (case, lines[0].strip().replace(work, "<tmp>")[:210]))
+
+        a2 = by_key["A-b2"]
+        at3, b3 = by_key["AT-b3"], by_key["B-b3"]
+        incomplete("F8 without end_time.txt", gone(lambda fake: fake.followup(a2, "F8") + "/end_time.txt"),
+                   "A-b2", "F8", "f8", "end_time.txt")
+        incomplete("P4k rerun without summary.json", gone(lambda fake: fake.followup(c1, "P4k", FAKE_RERUNS["3690750"]) + "/summary.json"),
+                   "C-b1", "P4k", "p4k", "summary.json")
+        incomplete("E4k without scores.tsv", gone(lambda fake: fake.followup(b3, "E4k") + "/scores.tsv"),
+                   "B-b3", "E4k", "e4k", "scores.tsv")
+        incomplete("F16 without model_sha256.txt", gone(lambda fake: fake.followup(b3, "F16") + "/model_sha256.txt"),
+                   "B-b3", "F16", "f16", "model_sha256.txt")
+        incomplete("E4k whose folder does not exist", lambda fake: away(fake.followup(at3, "E4k")),
+                   "AT-b3", "E4k", "e4k", "does not exist")
+        incomplete("step-22 scoring without corpus.json", gone(lambda fake: fake.scoring(b3, "22") + "/corpus.json"),
+                   "B-b3", "scoring step 22", "fixed_text.22", "corpus.json")
+        incomplete("alpha without alpha.json", gone(lambda fake: fake.alpha()), "alpha", "alpha", "alpha_json", "alpha.json")
+        incomplete("alpha.json without a model's key", lambda fake: edit_json(fake.alpha(), lambda a: a["models"].pop("S0T0_s13")),
+                   "alpha", "alpha", "alpha_json", "S0T0_s13")
+        incomplete("training that has not finished", lambda fake: edit_json(
+            fake.train(a3) + "/manifest.json", lambda mf: mf.pop("exit_code")), "A-b3", "training", "metrics", "exit_code")
+        incomplete("training without its metrics file", gone(lambda fake: fake.train(a3) + "/metrics-%s.jsonl" % a3.train),
+                   "A-b3", "training", "metrics", "metrics-%s.jsonl" % a3.train)
+
+        def no_sidecar(fake):
+            away(fake.sidecar(a2, 44))
+        fake = fresh(no_sidecar)
+        status, out, err, manifest = run_tool(fake)
+        entry = (manifest or {"models": {}})["models"].get("A-b2", {})
+        expect("no step-44 sidecar: nothing that needs its hash is used",
+               status == 0 and not any(f in entry for f in ("e4k", "p4k", "f8", "f16", "expect_sha")) and
+               "44" not in entry.get("fixed_text", {}) and "22" in entry.get("fixed_text", {}) and "metrics" in entry,
+               "exit %s, entry %s\n%s%s" % (status, sorted(entry), out, err))
+
+        def block_3_not_run(fake):
+            for m in ORACLE:
+                if m.block == 3:
+                    for path in [fake.train(m), fake.scoring(m, "44"), fake.scoring(m, "22")] + [
+                            fake.followup(m, k) for k in ("E4k", "P4k", "F8", "F16")] + [
+                            fake.sidecar(m, 22), fake.sidecar(m, 44)]:
+                        away(path)
+            away(fake.alpha())
+        fake = fresh(block_3_not_run)
+        status, out, err, manifest = run_tool(fake)
+        keys = sorted((manifest or {"models": {}})["models"])
+        expect("block 3 not run yet: only blocks 1 and 2 are in the manifest",
+               status == 0 and keys == sorted(m.key for m in ORACLE if m.block < 3) and "alpha_json" not in manifest
+               and "MISSING" in group(out, "C-b3"), "exit %s, keys %s\n%s%s" % (status, keys, out, err))
+
+        # 7. The records themselves: a slip in them (a job ID under the wrong model, a duplicate) is refused even
+        # when no folder is done yet.
+        def edit_records(name, change):
+            path = {"run1": "code/tk56/submissions/chain.json", "blocks": "code/tk56/block-submissions-2026-10-29/chain.json",
+                    "renumbered": "code/tk56/block-submissions-2026-11-21/chain-2026-11-21.json"}[name]
+            return lambda fake: edit_json(os.path.join(fake.base, path), change)
+
+        def edit_scoring(change):
+            def tweak(fake):
+                path = fake.base + "/code/tk57/submissions/step4-2026-11-21.jsonl"
+                with open(path) as stream:
+                    rows = [json.loads(line) for line in stream if line.strip()]
+                change(rows)
+                write(path, "".join(json.dumps(row) + "\n" for row in rows))
+            return tweak
+
+        def row_of(rows, role):
+            return [r for r in rows if r["role"] == role][0]
+
+        def job_entry(chain, job):
+            return [j for j in chain["jobs"] if j["id"] == job][0]
+
+        refused("scoring row whose role says B but whose NAME is A's", edit_scoring(
+            lambda rows: row_of(rows, "b11-s44")["environment"].update(NAME="v3-S0C0-s11-step44")),
+            "b11-s44", "NAME", "step4-2026-11-21.jsonl")
+        refused("scoring row whose role says step 44 but whose NAME says step 22", edit_scoring(
+            lambda rows: row_of(rows, "a12-s44")["environment"].update(NAME="v3-S0C0-s12-step22")), "a12-s44", "NAME")
+        refused("two scoring jobs for one model and step", edit_scoring(
+            lambda rows: rows.append(dict(row_of(rows, "b11-s44"), job_id="3749999"))), "v3-S2C0-s11-step44", "twice")
+        refused("scoring row of no known kind", edit_scoring(
+            lambda rows: row_of(rows, "at13-s22")["environment"].update(NAME="v3-S0T0-s13-step33")), "at13-s22")
+        refused("E4k whose record env belongs to another model", edit_records("blocks", lambda chain: job_entry(
+            chain, b1.e4k)["env"].update(BASELINE_ID="v3-S0C0-s11-math5000")), "B-b1", "E4k", "BASELINE_ID", "record")
+        refused("F8 whose record env names another model's checkpoint", edit_records("blocks", lambda chain: job_entry(
+            chain, a3.f8)["env"].update(MODEL_FOLDER=FAKE_CKPT % (b3.code, b3.seed))), "A-b3", "F8", "MODEL_FOLDER", "record")
+        refused("P4k whose record env names another model's sidecar", edit_records("blocks", lambda chain: job_entry(
+            chain, b2.p4k)["env"].update(MODEL_SIDECAR="/home/USER/mismatch-lab/models/v3-S0C0-s12-step44.sha256")),
+            "B-b2", "P4k", "MODEL_SIDECAR", "record")
+        refused("F16 whose job the record lists under another role", edit_records("blocks", lambda chain: job_entry(
+            chain, a3.f16).update(role="F8")), "A-b3", "F16", "role", "record")
+        refused("a table job that is not in the record's jobs list", edit_records("blocks", lambda chain: chain.update(
+            jobs=[j for j in chain["jobs"] if j["id"] != b3.e4k])), "B-b3", "E4k", "record")
+        refused("two runs share a follow-up job", edit_records("blocks", lambda chain: [r for r in chain["table"] if
+                r["number"] == 3][0].update(E4k=b1.e4k)), "A-b1", "E4k", "twice", b1.e4k)
+        refused("two table rows for one model", edit_records("blocks", lambda chain: chain["table"][4].update(
+            arm=chain["table"][5]["arm"], block=chain["table"][5]["block"], seed=chain["table"][5]["seed"])),
+            "A-b2", "twice")
+        refused("a table without one of the twelve models", edit_records("blocks", lambda chain: chain.update(
+            table=chain["table"][:-1])), "C-b3", "no run")
+        refused("seed that is not 10 + block", edit_records("blocks", lambda chain: chain["table"][0].update(seed="14")),
+                "seed", "14")
+        refused("block job without a new ID", edit_records("renumbered", lambda renum: renum["old_to_new_block_ids"].pop("3691648")),
+                "3691648", "old_to_new_block_ids")
+
+        # 8. The sidecar is read as phase2/run_v3_followup.sh reads it: exactly one line names the step's own
+        # model.safetensors, and its digest is the expected hash.
+        def sidecar_text(m, step, change):
+            def tweak(fake):
+                path = fake.sidecar(m, step)
+                with open(path) as stream:
+                    write(path, change(stream.read(), "%s/models/v3-%s-s%s-step%s" % (fake.base, m.code, m.seed, step)))
+            return tweak
+
+        refused("sidecar that names model.safetensors twice", sidecar_text(
+            b1, 44, lambda text, folder: text + "%s  %s/model.safetensors\n" % (_sha("other"), folder)),
+            "B-b1", "sidecar step 44", "exactly once")
+        refused("sidecar that does not name model.safetensors", sidecar_text(
+            b1, 44, lambda text, folder: "".join(l for l in text.splitlines(True) if "model.safetensors" not in l)),
+            "B-b1", "sidecar step 44", "exactly once")
+        refused("sidecar whose model.safetensors line is another model's", sidecar_text(
+            at2, 22, lambda text, folder: text.replace(folder + "/model.safetensors", folder.replace(
+                "S0T0", "S0C0") + "/model.safetensors")), "AT-b2", "sidecar step 22", "exactly once")
+        refused("sidecar with a line that is not 'digest path'", sidecar_text(
+            b1, 44, lambda text, folder: text + "garbage\n"), "B-b1", "sidecar step 44", "line")
+        refused("sidecar with a line that is a digest and no path", sidecar_text(
+            b1, 44, lambda text, folder: text + _sha("lonely") + "\n"), "B-b1", "sidecar step 44", "<sha256>  <path>")
+        refused("sidecar with a digest that is not 64 lower-case hex digits", sidecar_text(
+            b1, 44, lambda text, folder: text.replace(weight_hash(b1, 44), weight_hash(b1, 44).upper())),
+            "B-b1", "sidecar step 44", "digest")
+        fake = fresh(lambda fake: [sidecar_text(b2, 44, lambda text, folder: text.replace(
+            "  %s/model.safetensors" % folder, " *%s/../v3-%s-s%s-step44/model.safetensors" % (folder, b2.code, b2.seed)))(fake)])
+        status, out, err, manifest = run_tool(fake)
+        expect("sidecar with a binary marker and a '..' path to the same file is accepted",
+               status == 0 and manifest == expected_manifest(fake), "exit %s\n%s%s" % (status, out, err))
+
+        # 9. The command line: --require-complete on a complete base, the summary, usage errors and --out.
+        fake = fresh()
+        status, out, err, manifest = run_tool(fake, "--require-complete")
+        expect("--require-complete passes on a complete base", status == 0 and manifest == expected_manifest(fake),
+               "exit %s\n%s%s" % (status, out, err))
+        expect("complete base: the summary says 85 of 85 items and no PARTIAL",
+               "summary: 85 of 85 items found, 0 missing; 12 models in the manifest" in out and "PARTIAL" not in out,
+               out[-400:])
+        fake = fresh(gone(lambda fake: fake.followup(a2, "F8") + "/end_time.txt"))
+        status, out, err, manifest = run_tool(fake)
+        expect("partial base: the summary counts the missing item and the report says PARTIAL",
+               status == 0 and "summary: 84 of 85 items found, 1 missing; 12 models in the manifest" in out
+               and "PARTIAL" in out and "--require-complete" in out, "exit %s\n%s" % (status, out[-500:]))
+        fake = fresh(reruns_file({}))
+        status, out, err, manifest = run_tool(fake)
+        expect("--reruns without the rerun: the failed original is used, so run 1's P4k is missing",
+               status == 0 and "p4k" not in manifest["models"]["C-b1"] and any(
+                   "MISSING" in l and "P4k" in l and "end_time.txt" in l for l in group(out, "C-b1").splitlines()),
+               "exit %s\n%s" % (status, group(out, "C-b1")))
+
+        fake = fresh()
+        write(os.path.join(fake.base, "taken.json"), "keep me\n")
+        status, out, err, manifest = run_tool(fake, out="taken.json")
+        with open(os.path.join(fake.base, "taken.json")) as stream:
+            kept = stream.read()
+        expect("--out that exists is not overwritten (exit 2)", status == 2 and kept == "keep me\n" and "taken.json" in err,
+               "exit %s, content %r\n%s" % (status, kept, err))
+        status, out, err, manifest = run_tool(fake, out="no-such-folder/manifest.json")
+        expect("--out in a folder that does not exist is a usage error (exit 2)", status == 2 and "no-such-folder" in err,
+               "exit %s\n%s" % (status, err))
+        for missing_option in ("--base", "--reruns", "--out"):
+            argv = ["--base", fake.base, "--reruns", fake.base + "/reruns.json", "--out", fake.base + "/m.json"]
+            del argv[argv.index(missing_option):argv.index(missing_option) + 2]
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                try:
+                    status = main(argv)
+                except SystemExit as exc:
+                    status = exc.code
+            expect("missing %s is a usage error (exit 2)" % missing_option, status == 2 and missing_option in stderr.getvalue(),
+                   "exit %s\n%s" % (status, stderr.getvalue()))
+        status, out, err, manifest = run_tool(Fake(os.path.join(work, "no-such-base")), out=os.path.join(work, "orphan.json"))
+        expect("a --base without the records is refused (exit 1)", status == 1 and "REFUSED" in err and manifest is None
+               and "chain.json" in err, "exit %s\n%s" % (status, err))
+
+        # The real command line, as a user runs it (python3 -I tools/build_tk56_manifest ...).
+        cli = [sys.executable, "-I", os.path.join(ROOT, "tools", "build_tk56_manifest")]
+        fake = fresh()
+        done = subprocess.run(cli + ["--base", fake.base, "--reruns", fake.base + "/reruns.json", "--out",
+                                     fake.base + "/cli.json", "--require-complete"],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+        cli_manifest = None
+        if os.path.exists(fake.base + "/cli.json"):
+            with open(fake.base + "/cli.json") as stream:
+                cli_manifest = json.load(stream)
+        expect("command line: exit 0, the manifest and its path on the last stdout line",
+               done.returncode == 0 and done.stdout.splitlines()[-1] == "manifest: %s/cli.json" % fake.base
+               and cli_manifest == expected_manifest(fake), "exit %s\n%s%s" % (done.returncode, done.stdout[-300:], done.stderr))
+        edit_json(fake.base + "/results/run-arm-S2C0-s11-b8192-v3-3743529/manifest.json", lambda mf: mf.update(seed=12))
+        done = subprocess.run(cli + ["--base", fake.base, "--reruns", fake.base + "/reruns.json", "--out",
+                                     fake.base + "/cli2.json"],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+        expect("command line: a failed check exits 1 and writes no file", done.returncode == 1 and "B-b1" in done.stderr
+               and not os.path.exists(fake.base + "/cli2.json"), "exit %s\n%s%s" % (done.returncode, done.stdout, done.stderr))
+        # 10. Odd inputs are refused or listed, never a traceback.
+        incomplete("scoring job that the scoring record does not list", edit_scoring(
+            lambda rows: rows.remove(row_of(rows, "at13-s22"))), "AT-b3", "scoring step 22", "fixed_text.22", "record")
+        refused("training manifest.json that is not a JSON object", lambda fake: write(
+            fake.train(a3) + "/manifest.json", "[1, 2]\n"), "A-b3", "training", "manifest.json")
+        refused("scoring corpus.json that is not a JSON object", lambda fake: write(
+            fake.scoring(a3, "44") + "/corpus.json", "[1, 2]\n"), "A-b3", "scoring step 44", "scorer_provenance")
+        refused("follow-up submission_manifest.json that is not JSON", lambda fake: write(
+            fake.followup(a3, "E4k") + "/submission_manifest.json", "not json\n"), "A-b3", "E4k", "submission_manifest.json")
+        expect("blind: no run printed or wrote a v3 value", not LEAKS, "canary in runs: %s" % LEAKS)
+    finally:
+        stack.close()
+    if failures:
+        for failure in failures:
+            print("SELF_TEST_FAILED %s" % failure)
+        return 1
+    print("self-test: %d checks" % cases[0])
+    print("SELF_TEST_PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

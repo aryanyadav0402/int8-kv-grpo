@@ -1,0 +1,38 @@
+sha256 cdfb1bda8dcd  ~/Projects/mismatch-lab-results/v1/results/tk49-think-direction-3678514/alpha_layers.json
+sha256 ce35dc7d697c  ~/Projects/mismatch-lab-results/v1/results/tk50-think-block-3678522/alpha.json
+1. layer 14: Q1 0.012801; Q1 - Q2 0.007618 (0.002718 to 0.012031)
+   share of the push carried by the block: 59.5% (interval 21.2% to 94.0%)
+2. the step-0 push against the B - A gap, by layer (Q1 = untrained_int8_paired):
+   layer  1: Q1 -0.0119 (-0.0822 to +0.0602); ||v|| halves 0.034, 0.035; mean B 0.1190, mean A -0.0026, gap +0.1216; Q1 / gap   -9.8%; Q1 above every A: False
+   layer  2: Q1 -0.1775 (-0.1992 to -0.1543); ||v|| halves 0.134, 0.134; mean B 0.1871, mean A 0.0865, gap +0.1006; Q1 / gap -176.4%; Q1 above every A: False
+   layer  3: Q1 +0.1935 (+0.1730 to +0.2128); ||v|| halves 1.072, 1.092; mean B 0.2203, mean A 0.0435, gap +0.1768; Q1 / gap  109.4%; Q1 above every A: True
+   layer  4: Q1 +0.1469 (+0.1306 to +0.1624); ||v|| halves 1.407, 1.431; mean B 0.2746, mean A 0.0743, gap +0.2003; Q1 / gap   73.4%; Q1 above every A: True <- every fourth / primary
+   layer  5: Q1 +0.1199 (+0.1043 to +0.1349); ||v|| halves 1.536, 1.558; mean B 0.3059, mean A 0.0945, gap +0.2115; Q1 / gap   56.7%; Q1 above every A: False
+   layer  6: Q1 +0.1125 (+0.0970 to +0.1273); ||v|| halves 1.731, 1.755; mean B 0.3508, mean A 0.0937, gap +0.2571; Q1 / gap   43.8%; Q1 above every A: False
+   layer  7: Q1 +0.1138 (+0.0993 to +0.1279); ||v|| halves 2.058, 2.086; mean B 0.3715, mean A 0.1019, gap +0.2696; Q1 / gap   42.2%; Q1 above every A: False
+   layer  8: Q1 +0.1223 (+0.1090 to +0.1351); ||v|| halves 2.435, 2.468; mean B 0.4004, mean A 0.1184, gap +0.2821; Q1 / gap   43.4%; Q1 above every A: False <- every fourth / primary
+   layer  9: Q1 +0.1165 (+0.1045 to +0.1278); ||v|| halves 2.726, 2.761; mean B 0.4862, mean A 0.1349, gap +0.3513; Q1 / gap   33.2%; Q1 above every A: False
+   layer 10: Q1 +0.0689 (+0.0594 to +0.0781); ||v|| halves 2.880, 2.914; mean B 0.5686, mean A 0.1905, gap +0.3780; Q1 / gap   18.2%; Q1 above every A: False
+   layer 11: Q1 +0.0204 (+0.0145 to +0.0255); ||v|| halves 5.085, 5.137; mean B 0.7909, mean A 0.3021, gap +0.4888; Q1 / gap    4.2%; Q1 above every A: False
+   layer 12: Q1 +0.0268 (+0.0213 to +0.0318); ||v|| halves 5.454, 5.535; mean B 0.8472, mean A 0.3376, gap +0.5096; Q1 / gap    5.3%; Q1 above every A: False <- every fourth / primary
+   layer 13: Q1 +0.0259 (+0.0204 to +0.0308); ||v|| halves 5.962, 6.060; mean B 0.9058, mean A 0.3664, gap +0.5394; Q1 / gap    4.8%; Q1 above every A: False
+   layer 14: Q1 +0.0128 (+0.0075 to +0.0177); ||v|| halves 6.187, 6.280; mean B 0.9236, mean A 0.3894, gap +0.5342; Q1 / gap    2.4%; Q1 above every A: False <- every fourth / primary
+   layer 15: Q1 +0.0098 (+0.0048 to +0.0146); ||v|| halves 7.669, 7.787; mean B 0.9027, mean A 0.3976, gap +0.5051; Q1 / gap    1.9%; Q1 above every A: False
+   layer 16: Q1 +0.0129 (+0.0087 to +0.0165); ||v|| halves 11.272, 11.513; mean B 0.9182, mean A 0.4652, gap +0.4530; Q1 / gap    2.8%; Q1 above every A: False <- every fourth / primary
+   layer 17: Q1 +0.0123 (+0.0078 to +0.0163); ||v|| halves 14.436, 14.727; mean B 0.9357, mean A 0.4815, gap +0.4542; Q1 / gap    2.7%; Q1 above every A: False
+   layer 18: Q1 +0.0088 (+0.0040 to +0.0136); ||v|| halves 18.111, 18.436; mean B 0.8946, mean A 0.4637, gap +0.4309; Q1 / gap    2.0%; Q1 above every A: False
+   layer 19: Q1 +0.0151 (+0.0100 to +0.0196); ||v|| halves 29.950, 30.477; mean B 0.9444, mean A 0.4997, gap +0.4447; Q1 / gap    3.4%; Q1 above every A: False
+   layer 20: Q1 +0.0045 (-0.0005 to +0.0094); ||v|| halves 41.767, 42.298; mean B 0.6439, mean A 0.5098, gap +0.1341; Q1 / gap    3.4%; Q1 above every A: False <- every fourth / primary
+   layer 21: Q1 +0.0052 (+0.0001 to +0.0101); ||v|| halves 45.749, 46.355; mean B 0.6111, mean A 0.5119, gap +0.0992; Q1 / gap    5.2%; Q1 above every A: False
+   layer 22: Q1 +0.0135 (+0.0081 to +0.0188); ||v|| halves 57.186, 58.043; mean B 0.7432, mean A 0.5539, gap +0.1893; Q1 / gap    7.1%; Q1 above every A: False
+   layer 23: Q1 +0.0143 (+0.0085 to +0.0199); ||v|| halves 69.196, 70.317; mean B 0.6883, mean A 0.5638, gap +0.1245; Q1 / gap   11.5%; Q1 above every A: False
+   layer 24: Q1 +0.0129 (+0.0068 to +0.0187); ||v|| halves 73.351, 74.637; mean B 0.8719, mean A 0.5903, gap +0.2817; Q1 / gap    4.6%; Q1 above every A: False <- every fourth / primary
+   layer 25: Q1 +0.0199 (+0.0138 to +0.0254); ||v|| halves 84.859, 86.237; mean B 0.9745, mean A 0.6147, gap +0.3598; Q1 / gap    5.5%; Q1 above every A: False
+   layer 26: Q1 +0.0227 (+0.0172 to +0.0277); ||v|| halves 114.590, 115.521; mean B 1.0150, mean A 0.6269, gap +0.3881; Q1 / gap    5.8%; Q1 above every A: False
+   layer 27: Q1 +0.0085 (+0.0045 to +0.0124); ||v|| halves 177.977, 182.045; mean B 0.7386, mean A 0.4900, gap +0.2486; Q1 / gap    3.4%; Q1 above every A: False
+   layer 28: Q1 +0.0477 (+0.0395 to +0.0561); ||v|| halves 15.293, 15.808; mean B 0.3315, mean A 0.2008, gap +0.1307; Q1 / gap   36.5%; Q1 above every A: False <- every fourth / primary
+3. numbers as rounded in the paper
+   block share 60%, interval 21% to 94%; point 59.5%
+   layers 3 to 9: 33% to 109% of the gap; layer 4 73%, layer 8 43%; layer 14 2.4%
+   Q1 at layers 1, 2, 3: -0.012, -0.177, +0.194
+   ||v|| (mean of the halves): layer 1 0.03, layer 2 0.13, layer 14 6.2
